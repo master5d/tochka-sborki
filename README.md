@@ -47,4 +47,4 @@
 
 Автоматический через GitHub Actions (`.github/workflows/deploy.yml`): `git push main` → 2 job'а по path-фильтрам (`deploy-hub` = blog + hub, `deploy-mentor`) → CF Pages. Все сборки на Node 24.
 
-> Структура и конвенции репо для AI-ассистентов — в [`CLAUDE.md`](./CLAUDE.md).
+> Структура и конвенции репо для AI-ассистентов — в [`AGENTS.md`](./AGENTS.md).
