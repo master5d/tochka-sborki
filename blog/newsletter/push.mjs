@@ -19,7 +19,9 @@ export function loadConfig() {
 
 /**
  * Shell-сниппет для узла. Без одинарных кавычек внутри python (он идёт в `python3 -c '...'`).
- * Читает JSON выпуска из stdin, находит список по ИМЕНИ, создаёт кампанию (черновик — состояние по
+ * Читает JSON выпуска из stdin, находит список по ИМЕНИ, находит (или один раз заводит) голый шаблон
+ * кампании `{{ template "content" . }}` — без него listmonk оборачивает письмо шаблоном по умолчанию,
+ * создаёт кампанию (черновик — состояние по
  * умолчанию, статус не трогаем), печатает сигнальную строку CAMPAIGN_DRAFT_ID=<n>.
  */
 export function buildRemoteScript(envFile) {
@@ -40,7 +42,17 @@ ids = [l["id"] for l in lists if l["name"] == p["listName"]]
 if len(ids) != 1:
     print("ERR list not found or ambiguous: " + p["listName"])
     sys.exit(3)
+tpls = [t["id"] for t in call("GET", "/api/templates")["data"] if t["name"] == p["templateName"] and t["type"] == "campaign"]
+if len(tpls) > 1:
+    print("ERR template ambiguous: " + p["templateName"])
+    sys.exit(4)
+if len(tpls) == 1:
+    tid = tpls[0]
+else:
+    bare = "{{ template " + chr(34) + "content" + chr(34) + " . }}"
+    tid = call("POST", "/api/templates", {"name": p["templateName"], "type": "campaign", "subject": "", "body": bare})["data"]["id"]
 c = call("POST", "/api/campaigns", {
+    "template_id": tid,
     "name": p["name"], "subject": p["subject"], "lists": ids, "type": "regular",
     "content_type": "html", "body": p["html"], "altbody": p["text"], "messenger": "email", "tags": ["newsletter"],
 })
@@ -82,6 +94,7 @@ export async function createDraft({ lang, issue, run, config = loadConfig(), dry
   const { subject, html, text } = buildIssue(validateIssue(issue, lang))
   const payload = {
     listName,
+    templateName: config.template,
     name: `Выпуск ${String(issue.number).padStart(3, '0')} ${lang}`,
     subject,
     html,

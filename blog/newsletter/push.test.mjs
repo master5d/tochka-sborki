@@ -6,6 +6,7 @@ const config = {
   host: 'hetzner',
   envFile: '/root/sovern/listmonk.env',
   lists: { ru: 'Synergify RU', en: 'Synergify EN' },
+  template: 'Blog letter (bare)',
 }
 
 const issue = JSON.parse(readFileSync(new URL('./issue.ru.json', import.meta.url), 'utf8'))
@@ -37,6 +38,7 @@ describe('createDraft', () => {
     await createDraft({ lang: 'ru', issue, run, config })
     const payload = JSON.parse(seen.stdin)
     expect(payload.listName).toBe('Synergify RU')
+    expect(payload.templateName).toBe('Blog letter (bare)')
     expect(payload.html).toContain('{{ UnsubscribeURL }}')
     expect(payload.subject).toContain('001')
     expect(seen.script).not.toContain('UnsubscribeURL')
@@ -79,6 +81,11 @@ describe('buildRemoteScript', () => {
     expect(s).toContain(`. ${config.envFile}`)
     expect(s).toContain('LISTMONK_API_USER')
   })
+  it('attaches a bare campaign template by id, so the node default wrapper is not applied', () => {
+    const s = buildRemoteScript(config.envFile)
+    expect(s).toContain('/api/templates')
+    expect(s).toContain('template_id')
+  })
   it('refuses an env path that could inject shell', () => {
     expect(() => buildRemoteScript('/x; rm -rf /')).toThrow(/envFile/)
   })
@@ -91,6 +98,7 @@ describe('shipped config', () => {
     expect(c.envFile).toMatch(/^\//)
     expect(c.lists.ru).toBeTruthy()
     expect(c.lists.en).toBeTruthy()
+    expect(c.template).toBeTruthy()
     expect(JSON.stringify(c)).not.toMatch(/token|password|secret/i)
   })
 })
