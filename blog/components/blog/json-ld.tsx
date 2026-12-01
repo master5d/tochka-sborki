@@ -18,6 +18,7 @@ export function BlogPostingLd({ post, locale }: { post: Post; locale: Locale }) 
     publisher: { '@type': 'Person', name: SITE.author },
     inLanguage: r.langTag,
     keywords: post.tags.join(', '),
+    ...(post.category ? { articleSection: post.category } : {}),
     url: r.url,
     ...(post.ogImage ? { image: post.ogImage } : {}),
   }
