@@ -1,0 +1,17 @@
+{
+  "number": 1,
+  "date": "2026-12-01",
+  "lang": "en",
+  "preheader": "Three postures of working with AI, and four more essays from the blog.",
+  "lead": "assembly-point",
+  "numbers": [
+    { "value": "3", "label": "postures of working with AI" }
+  ],
+  "more": [
+    "echo",
+    "the-site-itself",
+    "second-brain",
+    "diagram-canvas"
+  ],
+  "signoff": "If something resonated, just reply to this email, I read everything. — Alexander"
+}
