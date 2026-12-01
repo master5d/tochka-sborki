@@ -30,8 +30,9 @@ const ptSerif = PT_Serif({
 
 
 export const metadata: Metadata = {
-  title: 'Александр Мамаев — AI builder, vibe coder, coach',
-  description: 'Курсы по vibe-кодингу и услуги агентского инжиниринга для бизнеса',
+  metadataBase: new URL('https://mamaev.coach'),
+  title: 'mamaev.coach — self-directed neolab',
+  description: 'Независимая исследовательская лаборатория одного человека и его агентов: проекты, полевые заметки, открытая школа.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

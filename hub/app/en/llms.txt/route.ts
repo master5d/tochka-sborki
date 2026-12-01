@@ -6,10 +6,12 @@ export function GET() {
   const posts = manifestPosts('en')
   const body = `# ${SITE.nameEn}
 
-Personal site: AI Solution Architect, vibe coder, coach; agent engineering as a service for business. Landing, blog, and links to the course "Tochka Sborki" (ai.synergify.com).
+Site of a self-directed neolab: an independent research lab run by Alexander Mamaev with AI agents (since December 2022). Projects, project wikis, field notes (blog), the open school "Tochka Sborki" (ai.synergify.com) and agent engineering for teams.
 
 ## Sections
-- Home: ${SITE.url}/en/
+- Home (the lab): ${SITE.url}/en/
+- Projects: ${SITE.url}/en/projects/
+- Vibe-Street wiki (public edition): ${SITE.url}/en/projects/vibe-street/
 - Blog: ${SITE.url}/en/blog/
 - Course "Tochka Sborki" (external): https://ai.synergify.com/en/
 

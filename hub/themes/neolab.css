@@ -1,0 +1,247 @@
+/* neolab — the lab surface of mamaev.coach (home, /projects/, project wikis).
+   A field-record layer on top of model-kit: mono labels, typed rules under
+   headings, numbered entries, ASCII plates instead of imagery. Tokens only —
+   every colour comes from themes/model-kit.css, so both themes follow. */
+
+.nl { --nl-gutter: 2rem; --nl-measure: 680px; }
+.nl-wrap { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--nl-gutter); }
+.nl-section { padding: var(--section-gap) 0; border-top: 1px solid var(--border-color); }
+
+/* ── mono metadata ───────────────────────────────────────── */
+.nl-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.nl-label--accent { color: var(--text-accent); }
+.nl-meta-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Typed rule under a heading: a row of "=" the width of the text, like a
+   README underline. Drawn by CSS so it never wraps or miscounts. */
+.nl-rule { position: relative; display: inline-block; padding-bottom: 0.9rem; }
+.nl-rule::after {
+  content: "================================================================================================";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  overflow: hidden; white-space: nowrap;
+  font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1;
+  letter-spacing: 0.02em; color: var(--text-accent); opacity: 0.7;
+}
+.nl-rule--dash::after {
+  content: "------------------------------------------------------------------------------------------------";
+  color: var(--text-secondary);
+}
+
+.nl-h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.nl-lead { font-size: var(--text-lg); line-height: 1.65; color: var(--text-secondary); max-width: var(--nl-measure); }
+.nl-body { font-size: var(--text-base); line-height: 1.75; color: var(--text-secondary); max-width: var(--nl-measure); }
+.nl-body + .nl-body { margin-top: 1.1rem; }
+
+.nl-link {
+  font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.04em;
+  color: var(--text-accent);
+}
+.nl-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.8rem 1.2rem; border-radius: var(--radius);
+  background: var(--text-accent); color: var(--text-on-accent);
+}
+.nl-btn:hover { opacity: 0.9; }
+
+/* ── hero ────────────────────────────────────────────────── */
+.nl-hero { padding: 5.5rem 0 3.5rem; position: relative; overflow: hidden; }
+.nl-hero__glow { position: absolute; inset: 0; background: var(--hero-glow); pointer-events: none; }
+.nl-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+.nl-hero h1 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 900; text-transform: uppercase;
+  /* Sized to the hero column, not --display-size: the longest word («ПРАВИЛА.»)
+     must fit whole — a mid-word break was caught on the 1440 render. */
+  font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.9; letter-spacing: -0.04em;
+  color: var(--text-primary); margin: 1.5rem 0 2rem;
+}
+.nl-hero h1 span { display: block; }
+.nl-hero h1 .nl-dim { color: var(--text-secondary); }
+.nl-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 2.25rem; }
+
+/* ── ASCII plate ─────────────────────────────────────────── */
+.nl-plate {
+  border: 1px solid var(--border-color); border-radius: var(--radius);
+  background: var(--bg-secondary);
+}
+.nl-plate__bar {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border-color);
+}
+.nl-plate pre {
+  margin: 0; padding: 1.1rem 0.9rem 0.6rem; overflow-x: auto;
+  font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.35;
+  color: var(--text-accent);
+}
+.nl-plate__cmd { padding: 0 0.9rem 0.4rem; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); }
+.nl-plate__steps {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-color);
+}
+.nl-plate__steps span { padding: 0.6rem 0.9rem; }
+.nl-plate__steps span + span { border-left: 1px solid var(--border-color); }
+.nl-cursor { animation: nl-blink 1.1s steps(1) infinite; }
+@keyframes nl-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nl-cursor { animation: none; } }
+
+.nl-fields { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color); }
+
+/* ── field record (stats) ───────────────────────────────── */
+.nl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border-color); border-radius: var(--radius); }
+.nl-stat { padding: 1.5rem 1.25rem; }
+.nl-stat + .nl-stat { border-left: 1px solid var(--border-color); }
+.nl-stat__value {
+  font-family: var(--font-display), system-ui, sans-serif; font-weight: 900;
+  font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; color: var(--text-primary);
+}
+.nl-stat__label { margin: 0.75rem 0 0.6rem; }
+.nl-stat__note { font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+
+/* ── project entries ────────────────────────────────────── */
+.nl-projects { display: grid; gap: 1rem; }
+.nl-card {
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: start;
+  padding: 1.75rem 1.5rem; color: inherit;
+  border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-primary);
+  transition: border-color 0.4s, background-color 0.4s;
+}
+.nl-card:hover { opacity: 1; border-color: var(--text-accent); background: var(--bg-secondary); }
+.nl-card:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }
+.nl-card__index { font-family: var(--font-mono); font-size: var(--text-xl); color: var(--text-accent); line-height: 1.2; }
+.nl-card__title {
+  font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1; letter-spacing: -0.02em; color: var(--text-primary);
+  margin: 0.5rem 0 0.75rem;
+}
+.nl-card__cmd { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); margin-top: 0.9rem; opacity: 0.8; }
+.nl-card__cta { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-accent); white-space: nowrap; align-self: end; }
+.nl-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius); color: var(--text-secondary);
+}
+.nl-tag--accent { border-color: var(--border-accent); color: var(--text-accent); }
+
+/* ── principles ─────────────────────────────────────────── */
+.nl-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.nl-principle h3 { font-size: var(--text-xl); line-height: 1.25; color: var(--text-primary); margin: 0.75rem 0 0.75rem; letter-spacing: -0.01em; }
+
+/* ── footer ─────────────────────────────────────────────── */
+.nl-footer { border-top: 1px solid var(--border-color); padding: 2rem 0 2.5rem; }
+.nl-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+.nl-footer a { color: var(--text-secondary); }
+.nl-footer a:hover { color: var(--text-accent); opacity: 1; }
+
+/* ── wiki ───────────────────────────────────────────────── */
+.nl-wiki { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.nl-toc { position: sticky; top: 5rem; }
+.nl-toc ol { list-style: none; margin-top: 1rem; display: grid; gap: 0.45rem; }
+.nl-toc a { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-secondary); }
+.nl-toc a:hover { color: var(--text-accent); opacity: 1; }
+.nl-toc__n { color: var(--text-accent); margin-right: 0.5rem; }
+.nl-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border-color); border-radius: var(--radius); margin: 2.5rem 0 1.5rem; }
+.nl-facts > div { padding: 1rem 1.1rem; }
+.nl-facts > div + div { border-left: 1px solid var(--border-color); }
+.nl-facts dd { margin-top: 0.4rem; color: var(--text-primary); font-size: var(--text-sm); }
+.nl-note {
+  border-left: var(--accent-line); padding: 0.9rem 1.1rem; background: var(--bg-secondary);
+  font-size: var(--text-sm); line-height: 1.6; color: var(--text-secondary); max-width: var(--nl-measure);
+}
+.nl-wiki-section { padding: 3rem 0 0.5rem; scroll-margin-top: 4.5rem; }
+.nl-wiki-section h2 { font-size: var(--text-xl); color: var(--text-primary); letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+.nl-wiki-section h2 .nl-toc__n { font-family: var(--font-mono); font-size: var(--text-base); }
+
+.nl-verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 1.75rem 0 0.75rem; max-width: var(--nl-measure); }
+.nl-verdict { padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius); border-top-width: 3px; }
+.nl-verdict__n { font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; color: var(--text-primary); }
+.nl-verdict--survived { border-top-color: var(--text-accent); }
+.nl-verdict--unprovable { border-top-color: var(--phase-3); }
+.nl-verdict--refuted { border-top-color: var(--phase-2); }
+.nl-verdict--dead { border-top-color: var(--crit); }
+.nl-bar { display: flex; height: 0.6rem; border-radius: var(--radius); overflow: hidden; max-width: var(--nl-measure); margin-bottom: 0.5rem; }
+.nl-bar span { display: block; height: 100%; }
+.nl-bar .is-survived { background: var(--text-accent); }
+.nl-bar .is-unprovable { background: var(--phase-3); }
+.nl-bar .is-refuted { background: var(--phase-2); }
+.nl-bar .is-dead { background: var(--crit); }
+
+.nl-cores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border-color); border-radius: var(--radius); max-width: var(--nl-measure); margin-top: 1.5rem; }
+.nl-cores li { list-style: none; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border-color); font-size: var(--text-sm); color: var(--text-secondary); }
+.nl-cores li:nth-child(odd) { border-right: 1px solid var(--border-color); }
+.nl-cores code { font-family: var(--font-mono); color: var(--text-accent); margin-right: 0.5rem; }
+
+.nl-registry { margin-top: 1.5rem; }
+.nl-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.25rem; }
+.nl-filter {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.4rem 0.7rem; border: 1px solid var(--border-color); border-radius: var(--radius);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+}
+.nl-filter[aria-pressed="true"] { border-color: var(--text-accent); color: var(--text-accent); }
+.nl-filter:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; }
+.nl-rows { border-top: 1px solid var(--border-color); }
+.nl-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--border-color); }
+.nl-row__mech { color: var(--text-primary); font-size: var(--text-sm); line-height: 1.5; }
+.nl-row__why { grid-column: 2; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+.nl-row__fam { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); margin-top: 0.3rem; }
+.nl-v { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.nl-v--survived { color: var(--text-accent); }
+.nl-v--unprovable { color: var(--phase-3); }
+.nl-v--refuted { color: var(--text-primary); } /* phase-2 on dark ≈3.4:1 — below AA for 12px text; the colour stays on bars only */
+.nl-v--dead { color: var(--crit); }
+
+/* ── responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nl-hero__grid, .nl-wiki { grid-template-columns: minmax(0, 1fr); }
+  .nl-toc { position: static; }
+  .nl-principles { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .nl-stats, .nl-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nl-stat:nth-child(3), .nl-facts > div:nth-child(3) { border-left: 0; }
+  .nl-stat:nth-child(n+3), .nl-facts > div:nth-child(n+3) { border-top: 1px solid var(--border-color); }
+}
+@media (max-width: 640px) {
+  .nl { --nl-gutter: 1rem; }
+  .nl-hero { padding-top: 3rem; }
+  .nl-card { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem; }
+  .nl-card__cta { margin-top: 1rem; }
+  .nl-verdicts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nl-cores { grid-template-columns: minmax(0, 1fr); }
+  .nl-cores li:nth-child(odd) { border-right: 0; }
+  .nl-row { grid-template-columns: minmax(0, 1fr); }
+  .nl-row__why { grid-column: 1; }
+}
+
+/* ── top bar (components/header-nav.tsx) ────────────────── */
+.nl-head { display: flex; align-items: center; gap: 2rem; min-width: 0; }
+.nl-head__mark {
+  display: inline-flex; align-items: baseline; gap: 0.6rem;
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+.nl-head__sub { color: var(--text-accent); }
+.nl-head__nav { display: flex; gap: 1.25rem; }
+.nl-head__nav a {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.nl-head__nav a:hover, .nl-head__nav a[aria-current="page"] { color: var(--text-accent); opacity: 1; }
+@media (max-width: 640px) {
+  .nl-head__sub { display: none; }
+  /* No room beside EN + theme toggle at phone width: sections are reached from
+     the page itself (hero CTA, project cards, back links). */
+  .nl-head__nav { display: none; }
+}

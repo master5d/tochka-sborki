@@ -1,0 +1,301 @@
+{
+  "asOf": "2026-10-04",
+  "rows": [
+    {
+      "id": "composite-agreement-gate",
+      "mechanism": "agreement gate HMM+funding+GEX+flows as a trader (all lenses must agree)",
+      "family": "composite-gate",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "selective by design: 4-6 trades per instrument on 1D; pooled x5 = 38 trades, win-rate 50% (CI 35-65%) = coin; full floor x refit grid (9 pts) dead, chosen points scatter across instruments, IR < 0 vs hold and sector"
+    },
+    {
+      "id": "composite-gate-4h-bars",
+      "mechanism": "more bars via 4H timeframe to clear the trade floor for the agreement gate",
+      "family": "composite-gate",
+      "verdict": "refuted",
+      "confidence": "high",
+      "why": "gate trades on regime changes and regime changes are calendar time, not bar count: x6 bars did not give x6 trades"
+    },
+    {
+      "id": "hmm-regime-wf",
+      "mechanism": "HMM regime walk-forward as a standalone trader (long-only and long-short)",
+      "family": "hmm-regime",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "FAIL in the suite (README after phase 13: SMA / HMM / composite / SMC all FAIL); OOS rows were judged on a frozen memo position until the phase-31 fix (720d988), eval rerun 2026-09-02 after it"
+    },
+    {
+      "id": "smc-contrarian-sweep",
+      "mechanism": "contrarian liquidity-sweep trader (SMC), window x hold grid, 1D and 4H",
+      "family": "smc-sweep",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "154-968 trades, pooled win-rate 60% (CI 54-66%) above coin, yet DSR 0.00-0.13 and IS IR < 0 in all 10 rows: many small wins, rare large losses, minus fees"
+    },
+    {
+      "id": "rsi-reversion",
+      "mechanism": "RSI (Wilder) oversold entry, exit at 50",
+      "family": "mean-reversion",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "0 survivors on crypto (history from 2017) and on stocks; 176-337 trades, OOS IR negative: enough trades, no edge"
+    },
+    {
+      "id": "bollinger-reversion",
+      "mechanism": "Bollinger band reversion (window x k sigma)",
+      "family": "mean-reversion",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "0 survivors on crypto and stocks; the mean-reversion class is rejected by data, not by an empty sample"
+    },
+    {
+      "id": "macd-cross",
+      "mechanism": "MACD cross (Appel), signal 9",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "medium",
+      "why": "passed on BTC and ETH but it is trend-following with another entry trigger, correlated with the existing trend survivors: not an independent bet"
+    },
+    {
+      "id": "anomaly-stand-aside",
+      "mechanism": "step aside on structurally anomalous bars (robust 3 sigma, window x cool-off)",
+      "family": "regime-break",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "0 PASS of 5; 39-106 trades; OOS Sharpe reversed negative on 4 of 5; drawdown is made of many ordinary red bars, an outlier detector cannot see them (maxDD 77-91% vs 83-94% hold)"
+    },
+    {
+      "id": "liquidity-regime",
+      "mechanism": "long only while stablecoin supply expands (flows lens score thresholds)",
+      "family": "liquidity-regime",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "OOS IR positive on all 5 (+0.33..+0.87) but 16-27 trades in 8 years: trade floor, Wilson CI +-20 p.p.; SOL reached the floor and was 98% one year (2021)"
+    },
+    {
+      "id": "regime-rotation-sw-hw",
+      "mechanism": "software in a stagnant market, hardware in a growing one (SPY SMA regime, 2x2 with inverted control legs)",
+      "family": "regime-rotation",
+      "verdict": "refuted",
+      "confidence": "high",
+      "why": "0 PASS of 106; control leg beats the hypothesis leg on IGV (0.47 vs 0.21); all signal is the 200d trend filter and its OOS IR is negative on all 12 legs"
+    },
+    {
+      "id": "trend-following-equity-indices",
+      "mechanism": "trend-following / breakout canon on broad US index ETFs (SPY, QQQ, IWM, DIA)",
+      "family": "trend-following",
+      "verdict": "dead",
+      "confidence": "high",
+      "why": "0 survivors of 44 verdicts (later 0 of 56, 0 of 106): halves drawdown but Sharpe below buy-and-hold, OOS IR negative on every instrument, DSR deflates as luck"
+    },
+    {
+      "id": "trend-following-crypto-alts",
+      "mechanism": "trend-following / breakout canon on SOL, XRP, DOGE",
+      "family": "trend-following",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "XRP donchian/darvas died on suite-deflated DSR (0.30/0.34 at 55 trials); SOL was IS overfit that reversed out of sample (IS 1.71 -> OOS -0.95); IS IR < 0 on the rest"
+    },
+    {
+      "id": "trend-following-eth-btc",
+      "mechanism": "trend-following on ETH and BTC (sma 5/30, donchian 20/10, darvas 10/vol)",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "medium",
+      "why": "4 of 70 passed all seven gates incl. OOS, but ~2 independent bets (ETH trio correlated 0.87-0.95) and a drawdown-avoidance machine, not alpha; frozen as forward survivors"
+    },
+    {
+      "id": "eth-donchian-forward",
+      "mechanism": "ETH donchian-20/10 forward paper-trade (survivor judged on unseen future bars)",
+      "family": "trend-following",
+      "verdict": "dead",
+      "confidence": "low",
+      "why": "first live forward verdict: dead, -2% over 22 steps (drift rule)"
+    },
+    {
+      "id": "btc-risk-overlay-on-eth",
+      "mechanism": "BTC-risk gate as a drawdown overlay on ETH holding",
+      "family": "cross-asset-risk-gate",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "FAIL on 2 of 4 pre-registered legs: placebo z=1.18 (23/200 random gates as good), and worse than the trivial 200d-SMA control C2 (30.5% vs 42.1% dMaxDD)"
+    },
+    {
+      "id": "funding-overheat-exit",
+      "mechanism": "exit survivors after K=3 days of funding overheat (median-21 >= 0.03%)",
+      "family": "exit-rule",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "0 of 4 bases, but the rule never fired: no funding overheat in the OOS window (zero series since mid-2024); a verdict on the rule cannot be drawn"
+    },
+    {
+      "id": "atr-trailing-exit",
+      "mechanism": "ATR trailing stop 3x14 on top of survivors",
+      "family": "exit-rule",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "0 of 4 bases by the pre-registered criterion; maxDD x0.92-0.98 at placebo z 0.61-1.26: indistinguishable from random de-risking"
+    },
+    {
+      "id": "onchain-daa-lens",
+      "mechanism": "Santiment daily active addresses as a 4th confirming lens of the composite gate",
+      "family": "composite-gate",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "not measurable on our gate: composite-gate makes 1-5 OOS trades, < 3 measurable instruments by the pre-registered rule"
+    },
+    {
+      "id": "macd-cross-warm-oos-2026-10",
+      "mechanism": "MACD cross (Appel), signal 9 — re-judged under warm OOS + embargo (method revision 2026-10-03)",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "revision of macd-cross: under the cold-OOS method it failed OOS on BTC/ETH; with warm OOS + 35/48-bar embargo it passes on BTC, ETH, SOL, DOGE — the BTC/ETH flip comes from moving the OOS start past the warm-up bars, strategy OOS Sharpe barely moved: window-sensitive, still correlated with the trend survivors, forward path only (cand:BTC:macd-12/26, cand:ETH:macd-19/39 declared 2026-10-04)"
+    },
+    {
+      "id": "prop:ETH-USDT:r1:1",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: c > sma(c, 50)",
+      "family": "trend",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "passed the contract gates at declaredTrials=126 on one instrument; LLM-cutoff check fails by construction (LLM-in-the-loop strategy without a declared model knowledge cutoff) — the forward is the only judge, transfer is the owner's call"
+    },
+    {
+      "id": "prop:ETH-USDT:r1:2",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: cross_above(ema(c, 10), ema(c, 30))",
+      "family": "momentum",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "no edge vs buy-and-hold: IR=-0.82 (return) and Sharpe -0.24 vs 0.81 / maxDD 14% vs 94% (risk); no edge vs sector/market buy-and-hold: sector IR=-0.84, Sharpe -0.24 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=126 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r1:3",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: zscore(c, 20) < -1",
+      "family": "reversion",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "no edge vs buy-and-hold: IR=-1.21 (return) and Sharpe -0.34 vs 0.81 / maxDD 93% vs 94% (risk); edge REVERSED out of sample: OOS Sharpe -0.35 (IS selection did not survive unseen data); no edge vs sector/market buy-and-hold: sector IR=-1.16, Sharpe -0.34 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=126 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r1:4",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: c > rolling_max(h, 20)",
+      "family": "volatility-breakout",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "trades=0 < floor 20 — sample is statistically empty (Wilson CI ±50 p.p.); no edge vs buy-and-hold: IR=-0.81 (return) and Sharpe 0.00 vs 0.81 / maxDD 0% vs 94% (risk); no edge out of sample: OOS IR=-0.32, Sharpe 0.00 vs 0.32 / maxDD 0% vs 67%; no edge vs sector/market buy-and-hold: sector IR=-0.82, Sharpe 0.00 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=126 — likely lucky trial / overfit; only 0% of periods profitable (< 34%) — survives on rare outliers"
+    },
+    {
+      "id": "prop:ETH-USDT:r1:5",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: (c > sma(c, 50)) and (vol > sma(vol, 20))",
+      "family": "volume-filter",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "DSR=0.48 < 0.5 at declaredTrials=126 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r2:1",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: ema(c, 10) > ema(c, 50)",
+      "family": "trend",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "DSR=0.43 < 0.5 at declaredTrials=134 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r2:2",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: (c > sma(c, 20)) and (vol > sma(vol, 10))",
+      "family": "trend-volume",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "edge REVERSED out of sample: OOS Sharpe -0.22 (IS selection did not survive unseen data)"
+    },
+    {
+      "id": "prop:ETH-USDT:r2:4",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: (c > rolling_max(h, 10)) and (vol > sma(vol, 20))",
+      "family": "breakout-volume",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "trades=0 < floor 20 — sample is statistically empty (Wilson CI ±50 p.p.); no edge vs buy-and-hold: IR=-0.81 (return) and Sharpe 0.00 vs 0.81 / maxDD 0% vs 94% (risk); no edge out of sample: OOS IR=-0.32, Sharpe 0.00 vs 0.32 / maxDD 0% vs 67%; no edge vs sector/market buy-and-hold: sector IR=-0.82, Sharpe 0.00 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=134 — likely lucky trial / overfit; only 0% of periods profitable (< 34%) — survives on rare outliers"
+    },
+    {
+      "id": "prop:ETH-USDT:r2:5",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: zscore(c, 30) < -1",
+      "family": "reversion",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "no edge vs buy-and-hold: IR=-1.23 (return) and Sharpe -0.41 vs 0.81 / maxDD 93% vs 94% (risk); edge REVERSED out of sample: OOS Sharpe -0.35 (IS selection did not survive unseen data); no edge vs sector/market buy-and-hold: sector IR=-1.19, Sharpe -0.41 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=134 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r2:6",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: (c < sma(c, 100)) and (vol < sma(vol, 20))",
+      "family": "reversion-volume",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "no edge vs buy-and-hold: IR=-1.14 (return) and Sharpe -0.46 vs 0.81 / maxDD 85% vs 94% (risk); no edge vs sector/market buy-and-hold: sector IR=-1.14, Sharpe -0.46 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=134 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:1",
+      "mechanism": "LLM proposer config on ETH-USDT 1D: sma(5, 60)",
+      "family": "trend-following",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "DSR=0.48 < 0.5 at declaredTrials=142 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:2",
+      "mechanism": "LLM proposer config on ETH-USDT 1D: sma(10, 20)",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "passed the contract gates at declaredTrials=142 on one instrument; LLM-cutoff check fails by construction (LLM-in-the-loop strategy without a declared model knowledge cutoff) — the forward is the only judge, transfer is the owner's call"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:3",
+      "mechanism": "LLM proposer config on ETH-USDT 1D: donchian(20, 5)",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "passed the contract gates at declaredTrials=142 on one instrument; LLM-cutoff check fails by construction (LLM-in-the-loop strategy without a declared model knowledge cutoff) — the forward is the only judge, transfer is the owner's call"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:4",
+      "mechanism": "LLM proposer config on ETH-USDT 1D: donchian(10, 10)",
+      "family": "trend-following",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "passed the contract gates at declaredTrials=142 on one instrument; LLM-cutoff check fails by construction (LLM-in-the-loop strategy without a declared model knowledge cutoff) — the forward is the only judge, transfer is the owner's call"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:5",
+      "mechanism": "LLM proposer config on ETH-USDT 1D: macd(12, 17)",
+      "family": "trend-following",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "DSR=0.28 < 0.5 at declaredTrials=142 — likely lucky trial / overfit"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:6",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: c > sma(c, 20)",
+      "family": "trend",
+      "verdict": "survived",
+      "confidence": "low",
+      "why": "passed the contract gates at declaredTrials=142 on one instrument; LLM-cutoff check fails by construction (LLM-in-the-loop strategy without a declared model knowledge cutoff) — the forward is the only judge, transfer is the owner's call"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:7",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: cross_above(ema(c, 20), ema(c, 50))",
+      "family": "momentum",
+      "verdict": "dead",
+      "confidence": "medium",
+      "why": "no edge vs buy-and-hold: IR=-0.82 (return) and Sharpe -0.25 vs 0.81 / maxDD 9% vs 94% (risk); edge REVERSED out of sample: OOS Sharpe -0.35 (IS selection did not survive unseen data); no edge vs sector/market buy-and-hold: sector IR=-0.83, Sharpe -0.25 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=142 — likely lucky trial / overfit; only 30% of periods profitable (< 34%) — survives on rare outliers"
+    },
+    {
+      "id": "prop:ETH-USDT:r3:8",
+      "mechanism": "LLM proposer expr on ETH-USDT 1D: c > rolling_max(h, 50)",
+      "family": "breakout",
+      "verdict": "unprovable",
+      "confidence": "low",
+      "why": "trades=0 < floor 20 — sample is statistically empty (Wilson CI ±50 p.p.); no edge vs buy-and-hold: IR=-0.81 (return) and Sharpe 0.00 vs 0.81 / maxDD 0% vs 94% (risk); no edge out of sample: OOS IR=-0.09, Sharpe 0.00 vs 0.09 / maxDD 0% vs 67%; no edge vs sector/market buy-and-hold: sector IR=-0.82, Sharpe 0.00 vs 0.82; DSR=0.00 < 0.5 at declaredTrials=142 — likely lucky trial / overfit; only 0% of periods profitable (< 34%) — survives on rare outliers"
+    }
+  ]
+}

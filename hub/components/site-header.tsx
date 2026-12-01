@@ -1,7 +1,8 @@
 import { ThemeToggle } from '@desops/ui-kit'
 import { HeaderLangSwitch } from '@/components/header-lang-switch'
+import { HeaderNav } from '@/components/header-nav'
 
-/** Thin top bar: wordmark home-link + EN/RU switch + theme toggle. */
+/** Thin top bar: lab wordmark + section nav + EN/RU switch + theme toggle. */
 export function SiteHeader() {
   return (
     <header
@@ -20,18 +21,7 @@ export function SiteHeader() {
         zIndex: 1000, // Force topmost layer
       }}
     >
-      <a
-        href="/"
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 'var(--text-xs)',
-          letterSpacing: '0.04em',
-          color: 'var(--text-primary)',
-          textDecoration: 'none',
-        }}
-      >
-        mamaev.coach
-      </a>
+      <HeaderNav />
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
         <HeaderLangSwitch />
         <ThemeToggle />

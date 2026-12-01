@@ -1,0 +1,190 @@
+{
+  "project": "hub",
+  "task": "редизайн главной mamaev.coach под self-directed neolab в духе diannt.net (терминальные моно-метки, ASCII, полевой журнал) + раздел проекты и wiki Vibe-Street",
+  "date": "2026-12-01",
+  "mode": "neo4j",
+  "contract_status": "ok",
+  "found": {
+    "doctrine": 7,
+    "owner": 10,
+    "canon": 11,
+    "trend": 11
+  },
+  "accepted": [
+    {
+      "kind": "вкус",
+      "title": "Терминальная сетка и моно-лейблы",
+      "proposal": "Перестроить главную страницу на основе конструктивистского чертежа: использовать JetBrains Mono для всех микролейблов, навигации и меток данных. Заголовки — гигантский гротеск (Inter/Display) с резкими 4px углами. Ввести терминальные ASCII-разделители и полевые журналы как структурные элементы, сохраняя cyan-акцент #00d1ff на тёмной базе.",
+      "why": "Прямое следование контракту (descriptor: конструктивистский чертёж, mono-микролейблы) и доктрине типографики (JetBrains Mono для служебной роли). Сохраняет variance 4 и density 3, не нарушая палитру.",
+      "cites": [
+        {
+          "id": "contract:descriptor",
+          "lane": "contract",
+          "text": "Model kit: конструктивистский чертёж — гигантский гротеск-заголовок, mono-микролейблы, резкие 4px-углы, cyan-акцент; двухтемный (тёмная база + тёплая «модельная бумага»).",
+          "score": null
+        },
+        {
+          "id": "judgment:doctrine:tokens#typography.0",
+          "lane": "doctrine",
+          "status": "accepted",
+          "experiment": "",
+          "text": "typography.font-family.heading = Inter, system-ui, sans-serif\ntypography.font-family.body = Inter, system-ui, sans-serif\ntypography.font-family.mono = JetBrains Mono, monospace",
+          "score": -2.14
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": []
+    },
+    {
+      "kind": "вкус",
+      "title": "Терминальные метки проектов",
+      "proposal": "В разделе 'Проекты' использовать терминальные моно-метки (ASCII-префиксы, статусы) для каждого проекта. Карточки проектов — с резкими 4px углами, минимальным декором, акцентом на текст. Использовать cyan-акцент для активных состояний и hover-эффектов, сохраняя motion 3 (reveal 400 мс).",
+      "why": "Опора на контракт (mono-микролейблы, 4px углы) и доктрину (uniform spatial density). Соответствует задаче 'self-directed neolab' через терминальный интерфейс, не отходя от палитры.",
+      "cites": [
+        {
+          "id": "contract:descriptor",
+          "lane": "contract",
+          "text": "Model kit: конструктивистский чертёж — гигантский гротеск-заголовок, mono-микролейблы, резкие 4px-углы, cyan-акцент; двухтемный (тёмная база + тёплая «модельная бумага»).",
+          "score": null
+        },
+        {
+          "id": "contract:dials",
+          "lane": "contract",
+          "text": "dials {\"variance\": 4, \"motion\": 3, \"density\": 3}",
+          "score": null
+        },
+        {
+          "id": "judgment:doctrine:tokens#rounded.0",
+          "lane": "doctrine",
+          "status": "accepted",
+          "experiment": "",
+          "text": "rounded.sm = 4px\nrounded.md = 8px\nrounded.lg = 12px\nrounded.full = 9999px",
+          "score": 0.46
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": []
+    },
+    {
+      "kind": "вкус",
+      "title": "Двухтемный режим для wiki",
+      "proposal": "Реализовать переключение между тёмной (терминал) и светлой (модельная бумага) темами для раздела wiki. Использовать токены палитры из контракта, сохраняя контрастность и читаемость. Добавить hover-эффекты с reveal 400 мс для карточек wiki.",
+      "why": "Прямое следование контракту (двухтемный режим, motion 3). Соответствует доктрине (uniform spatial density) и задаче 'self-directed neolab' через гибкость интерфейса.",
+      "cites": [
+        {
+          "id": "contract:palette",
+          "lane": "contract",
+          "text": "palette {\"dark\": {\"bg\": \"#0a0a0f\", \"surface\": \"#16161f\", \"text\": \"#f0f0f5\", \"muted\": \"#8e8ea0\", \"accent\": \"#00d1ff\", \"border\": \"#242433\"}, \"light\": {\"bg\": \"#f4f1ea\", \"surface\": \"#fbf9f4\", \"text\": \"#15151a\", \"muted\": \"#5a5a6a\", \"accent\": \"#0063ab\", \"border\": \"#d8d2c6\"}}",
+          "score": null
+        },
+        {
+          "id": "contract:dials",
+          "lane": "contract",
+          "text": "dials {\"variance\": 4, \"motion\": 3, \"density\": 3}",
+          "score": null
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": []
+    },
+    {
+      "kind": "вкус×тренд",
+      "title": "Полевой журнал в стиле Vibe-Street",
+      "proposal": "Создать раздел 'Wiki Vibe-Street' в формате полевого журнала: модульная сетка с чередованием широких и узких колонок (compound grid), использование текстур 'модельной бумаги' (light theme) для фона карточек. Добавить крупные дисплейные заголовки (Big Type) для названий проектов, сохраняя ритм и 'журнальную гравитацию' текста.",
+      "why": "Сочетает owner-вкус (полевой журнал) с трендом на крупную типографику (tr-8b733b51) и каноническим подходом к сеткам (p213.1). Тренд преломляется через существующую двухтемную систему, не заменяя её.",
+      "cites": [
+        {
+          "id": "contract:descriptor",
+          "lane": "contract",
+          "text": "Model kit: конструктивистский чертёж — гигантский гротеск-заголовок, mono-микролейблы, резкие 4px-углы, cyan-акцент; двухтемный (тёмная база + тёплая «модельная бумага»).",
+          "score": null
+        },
+        {
+          "id": "judgment:trends:tr-8b733b51",
+          "lane": "trend",
+          "status": "accepted",
+          "experiment": "",
+          "text": "Крупная типографика как ключевой элемент. Использование крупного кегля гротескных и дисплейных шрифтов, занимающих значительную часть макета, для создания сильного визуального воздействия и акцента.",
+          "score": -3.1
+        },
+        {
+          "id": "judgment:doctrine:performance#1",
+          "lane": "doctrine",
+          "status": "accepted",
+          "experiment": "",
+          "text": "- **Hypermedia Systems:** Design systems should prioritize the hypermedia constraint (Htmx, pure REST) for maximum sovereignty and minimal client-side bloat.\n- **Type Color:** Aim for uniform spatial density in typographic blocks to ensure high legibility and \"journalistic gravitas.\"\n- **The Visual Display of Quantitative Information:** Edward Tufte.",
+          "score": -4.13
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": []
+    },
+    {
+      "kind": "эксперимент",
+      "title": "ASCII-арт как навигационный элемент",
+      "proposal": "Использовать ASCII-арт для визуализации структуры wiki и навигации по разделам. Эксперимент с моноширинным шрифтом для создания 'терминального' ощущения, выходящего за рамки стандартных иконок. Тестировать читаемость на тёмной и светлой темах.",
+      "why": "Тренд на моноширинные шрифты и ASCII (scout:3dda73aec6242f59#vlm2, scout:df3f6e5757a8e173#vlm0) внедряется как эксперимент, не нарушая контракт, но добавляя свежесть. Не меняет палитру или dials.",
+      "cites": [
+        {
+          "id": "judgment:scout:df3f6e5757a8e173#vlm0",
+          "lane": "trend",
+          "status": "draft",
+          "experiment": "",
+          "text": "Цветовая гамма состоит из темных тонов с акцентом на белом, что создает контраст. Шрифт — моноширинный, крупный, легкий, без выключки. Композиция строгая, с использованием сетки и выравнивания. Модельная строка подчеркивает смысл символа, что добавляет информативности и повествовательности.",
+          "score": -3.67
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": []
+    },
+    {
+      "kind": "конфликт",
+      "title": "Яркие акценты vs. узкая палитра",
+      "proposal": "Тренд на яркие контрастные цвета (красный, оранжевый, фиолетовый) противоречит контракту с узкой палитрой (cyan-акцент, тёмная/светлая база). Решение: использовать яркие цвета только в ASCII-арте или декоративных элементах, не нарушая WCAG-AA для текста.",
+      "why": "Конфликт между трендом (scout:cadc501adedc34c1#vlm0, judgment:kak:t-2026-09-04-0014) и контрактом (palette: узкая палитра, cyan-акцент). Обе стороны названы: тренд требует яркости, контракт — сдержанности.",
+      "cites": [
+        {
+          "id": "contract:palette",
+          "lane": "contract",
+          "text": "palette {\"dark\": {\"bg\": \"#0a0a0f\", \"surface\": \"#16161f\", \"text\": \"#f0f0f5\", \"muted\": \"#8e8ea0\", \"accent\": \"#00d1ff\", \"border\": \"#242433\"}, \"light\": {\"bg\": \"#f4f1ea\", \"surface\": \"#fbf9f4\", \"text\": \"#15151a\", \"muted\": \"#5a5a6a\", \"accent\": \"#0063ab\", \"border\": \"#d8d2c6\"}}",
+          "score": null
+        },
+        {
+          "id": "judgment:scout:cadc501adedc34c1#vlm0",
+          "lane": "trend",
+          "status": "draft",
+          "experiment": "",
+          "text": "Цветовая гамма включает в себя яркие оттенки, такие как красный, оранжевый и зелёный, что создает динамичное и энергичное впечатление. Шрифты разнообразны, включая крупные заголовки и более мелкие текстовые элементы, что добавляет структуры и направления. Модульная композиция с использованием сетки и полярных элементов создает упорядоченное и структурированное ощущение.",
+          "score": -0.58
+        },
+        {
+          "id": "judgment:kak:t-2026-09-04-0014",
+          "lane": "owner",
+          "status": "draft",
+          "experiment": "kak",
+          "text": "Цветовая гамма яркая и контрастная, используя красный, оранжевый, синий и зеленый. Шрифты разные, включая заголовки и текст. Модульное построение страницы создает динамичное и интересное впечатление.",
+          "score": -0.36
+        }
+      ],
+      "dont_hits": [],
+      "touches_contract": false,
+      "marks": [
+        "опора на эксперимент «КАК»"
+      ]
+    }
+  ],
+  "rejected": [],
+  "notes": [
+    "углубление по графу: +12 работ-доказательств трендов"
+  ],
+  "aspects": [
+    "типографика: контраст гигантского гротеска и терминальных mono-меток",
+    "цветовая система: двухтемный режим (тёмная база + тёплая бумага) с cyan-акцентом",
+    "структура и ритм: полевой журнал, ASCII-элементы и резкие 4px-углы"
+  ]
+}

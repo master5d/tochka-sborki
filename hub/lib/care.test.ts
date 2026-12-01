@@ -52,8 +52,8 @@ describe('care desk — pages and link', () => {
     expect(readFileSync(join(HUB, 'app', 'en', 'care', 'page.tsx'), 'utf8')).toContain('<CareDesk locale="en" />')
   })
 
-  it('home footer links the care desk in both locales', () => {
-    const home = readFileSync(join(HUB, 'components', 'home-page.tsx'), 'utf8')
+  it('site footer links the care desk in both locales', () => {
+    const home = readFileSync(join(HUB, 'components', 'neolab', 'site-footer.tsx'), 'utf8')
     expect(home).toContain("locale === 'en' ? '/en/care/' : '/care/'")
   })
 

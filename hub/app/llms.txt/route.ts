@@ -6,10 +6,12 @@ export function GET() {
   const posts = manifestPosts('ru')
   const body = `# ${SITE.name}
 
-Личный сайт: AI Solution Architect, vibe coder, coach; агентский инжиниринг — услуга для бизнеса. Лендинг, блог и ссылки на курс «Точка Сборки» (ai.synergify.com).
+Сайт self-directed neolab — независимой исследовательской лаборатории Александра Мамаева и его агентов (с декабря 2022). Проекты, wiki проектов, полевые заметки (блог), открытая школа «Точка Сборки» (ai.synergify.com) и агентский инжиниринг для команд.
 
 ## Разделы
-- Главная: ${SITE.url}/
+- Главная (лаба): ${SITE.url}/
+- Проекты: ${SITE.url}/projects/
+- Wiki Vibe-Street (публичная редакция): ${SITE.url}/projects/vibe-street/
 - Блог: ${SITE.url}/blog/
 - Курс «Точка Сборки» (внешний): https://ai.synergify.com/
 
