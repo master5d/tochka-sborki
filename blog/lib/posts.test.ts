@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getAllPosts, getGraphEntries, getPost, formatDate, postUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
+import { CATEGORIES, getAllPosts, getGraphEntries, getPost, formatDate, postUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
 
 describe('posts registry', () => {
   it('getAllPosts excludes drafts', () => {
@@ -158,4 +158,39 @@ describe('showcase deep-dive contract', () => {
       expect(getAllPosts('en').some(x => x.slug === slug), `${slug} in en index`).toBe(true)
     })
   }
+})
+
+describe('shell fields (category / takeaways / cover)', () => {
+  const base = (over: Partial<Post> = {}): Post => ({
+    slug: 's', title: 'T', description: 'd', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
+  })
+
+  it('CATEGORIES lists the five topics in display order', () => {
+    expect([...CATEGORIES]).toEqual(['ai', 'agents', 'infra', 'practice', 'inner'])
+  })
+
+  it('localizedPost gives an empty takeaways array when the post has none', () => {
+    expect(localizedPost(base(), 'ru').takeaways).toEqual([])
+  })
+
+  it('localizedPost passes ru takeaways, category and cover through', () => {
+    const r = localizedPost(base({ takeaways: ['x'], category: 'infra', cover: '/c.png' }), 'ru')
+    expect(r.takeaways).toEqual(['x'])
+    expect(r.category).toBe('infra')
+    expect(r.cover).toBe('/c.png')
+  })
+
+  it('en takeaways come from the en block, not the ru canon', () => {
+    const p = base({ takeaways: ['ру'], en: { title: 'T', description: 'd', readingTime: '1', takeaways: ['en'] } })
+    expect(localizedPost(p, 'en').takeaways).toEqual(['en'])
+  })
+
+  it('en post without en.takeaways gets an empty array (no ru leak)', () => {
+    const p = base({ takeaways: ['ру'], en: { title: 'T', description: 'd', readingTime: '1' } })
+    expect(localizedPost(p, 'en').takeaways).toEqual([])
+  })
+
+  it('every registry category is a known one', () => {
+    for (const p of posts) if (p.category) expect(CATEGORIES).toContain(p.category)
+  })
 })
