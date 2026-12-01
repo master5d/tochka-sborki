@@ -1,0 +1,94 @@
+import { describe, it, expect } from 'vitest'
+import type { Post } from './posts'
+import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards } from './blog-shell'
+
+const f = (slug: string, over: Partial<Post> = {}): Post => ({
+  slug, title: slug, description: 'x', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
+})
+
+describe('parseTopic', () => {
+  it('unknown value falls back to all', () => {
+    expect(parseTopic('nonsense')).toBe('all')
+    expect(parseTopic(null)).toBe('all')
+    expect(parseTopic(undefined)).toBe('all')
+    expect(parseTopic('')).toBe('all')
+  })
+  it('known category passes through', () => {
+    expect(parseTopic('infra')).toBe('infra')
+  })
+})
+
+describe('filterByTopic', () => {
+  const set = [f('a', { category: 'ai' }), f('b', { category: 'infra' }), f('c')]
+  it('all keeps every post, uncategorised included', () => {
+    expect(filterByTopic(set, 'all').map(p => p.slug)).toEqual(['a', 'b', 'c'])
+  })
+  it('a topic keeps only its posts, order preserved', () => {
+    expect(filterByTopic(set, 'infra').map(p => p.slug)).toEqual(['b'])
+  })
+  it('a topic without posts gives an empty list', () => {
+    expect(filterByTopic(set, 'inner')).toEqual([])
+  })
+})
+
+describe('splitLatest', () => {
+  it('empty input gives no latest', () => {
+    expect(splitLatest([])).toEqual({ latest: null, rest: [] })
+  })
+  it('first is latest, the rest follow', () => {
+    const r = splitLatest([f('a'), f('b'), f('c')])
+    expect(r.latest?.slug).toBe('a')
+    expect(r.rest.map(p => p.slug)).toEqual(['b', 'c'])
+  })
+})
+
+describe('availableTopics', () => {
+  it('lists only topics that have posts, in CATEGORIES order', () => {
+    const set = [f('a', { category: 'practice' }), f('b', { category: 'ai' }), f('c')]
+    expect(availableTopics(set)).toEqual(['ai', 'practice'])
+  })
+  it('no categorised posts gives no topics', () => {
+    expect(availableTopics([f('a')])).toEqual([])
+  })
+})
+
+describe('buildToc', () => {
+  it('slugifies cyrillic and disambiguates duplicates', () => {
+    expect(buildToc(['Один', 'Один', 'Два тут']).map(t => t.id)).toEqual(['один', 'один-2', 'два-тут'])
+  })
+  it('keeps the visible text', () => {
+    expect(buildToc(['Что такое «агент»?'])[0].text).toBe('Что такое «агент»?')
+  })
+  it('drops empty headings', () => {
+    expect(buildToc(['', '   '])).toEqual([])
+  })
+  it('a heading made only of punctuation still gets a stable id', () => {
+    const t = buildToc(['???', '!!!'])
+    expect(t.map(x => x.id)).toEqual(['section', 'section-2'])
+  })
+})
+
+describe('relatedCards', () => {
+  const all = [
+    f('self', { category: 'ai', date: '2026-05-01' }),
+    f('r1', { category: 'infra', date: '2026-01-01' }),
+    f('same1', { category: 'ai', date: '2026-04-01' }),
+    f('same2', { category: 'ai', date: '2026-03-01' }),
+    f('same3', { category: 'ai', date: '2026-02-01' }),
+    f('other', { category: 'inner', date: '2026-06-01' }),
+  ]
+  it('explicit related first, then same-category newest, never itself, max 3', () => {
+    const self = { ...all[0], related: ['r1'] }
+    expect(relatedCards(self, all).map(p => p.slug)).toEqual(['r1', 'same1', 'same2'])
+  })
+  it('does not duplicate an explicit related that is also same-category', () => {
+    const self = { ...all[0], related: ['same1'] }
+    expect(relatedCards(self, all).map(p => p.slug)).toEqual(['same1', 'same2', 'same3'])
+  })
+  it('unknown related slug is skipped; no category and no related gives empty', () => {
+    expect(relatedCards(f('x', { related: ['ghost'] }), all)).toEqual([])
+  })
+  it('respects limit', () => {
+    expect(relatedCards(all[0], all, 1)).toHaveLength(1)
+  })
+})
