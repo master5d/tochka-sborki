@@ -1,6 +1,6 @@
 // blog/lib/blog-shell.ts
 // Чистая логика оболочки блога (фильтр тем, «Latest», оглавление, «По теме»). Без DOM — тестируется vitest.
-import { CATEGORIES, type Category, type Post } from './posts'
+import { CATEGORIES, localizedPost, stripOrigin, type Category, type Locale, type Post } from './posts'
 
 export type Topic = Category | 'all'
 
@@ -9,17 +9,19 @@ export function parseTopic(raw: string | null | undefined): Topic {
   return (CATEGORIES as readonly string[]).includes(raw ?? '') ? (raw as Category) : 'all'
 }
 
-export function filterByTopic(posts: Post[], topic: Topic): Post[] {
+type Categorised = { category?: Category }
+
+export function filterByTopic<T extends Categorised>(posts: T[], topic: Topic): T[] {
   return topic === 'all' ? posts : posts.filter(p => p.category === topic)
 }
 
 /** Первый пост — «Latest», остальные — сетка. Вход уже отсортирован по дате (getAllPosts). */
-export function splitLatest(posts: Post[]): { latest: Post | null; rest: Post[] } {
+export function splitLatest<T>(posts: T[]): { latest: T | null; rest: T[] } {
   return { latest: posts[0] ?? null, rest: posts.slice(1) }
 }
 
 /** Темы, у которых есть хотя бы один пост, в порядке CATEGORIES. */
-export function availableTopics(posts: Post[]): Category[] {
+export function availableTopics(posts: Categorised[]): Category[] {
   return CATEGORIES.filter(c => posts.some(p => p.category === c))
 }
 
@@ -61,4 +63,30 @@ export function relatedCards(post: Post, all: Post[], limit = 3): Post[] {
     for (const p of same) take(p)
   }
   return picked.slice(0, limit)
+}
+
+/** Плоские сериализуемые данные карточки: граница server → client (индекс, «По теме»). */
+export type CardData = {
+  slug: string
+  href: string
+  title: string
+  description: string
+  readingTime: string
+  formattedDate: string
+  category?: Category
+  cover?: string
+}
+
+export function toCardData(post: Post, locale: Locale): CardData {
+  const r = localizedPost(post, locale)
+  return {
+    slug: post.slug,
+    href: stripOrigin(r.url),
+    title: r.title,
+    description: r.description,
+    readingTime: r.readingTime,
+    formattedDate: r.formattedDate,
+    category: r.category,
+    cover: r.cover,
+  }
 }

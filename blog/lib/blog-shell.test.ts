@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Post } from './posts'
-import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards } from './blog-shell'
+import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards, toCardData } from './blog-shell'
 
 const f = (slug: string, over: Partial<Post> = {}): Post => ({
   slug, title: slug, description: 'x', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
@@ -90,5 +90,21 @@ describe('relatedCards', () => {
   })
   it('respects limit', () => {
     expect(relatedCards(all[0], all, 1)).toHaveLength(1)
+  })
+})
+
+describe('toCardData', () => {
+  it('ru: root-relative href with trailing slash, plain serialisable fields', () => {
+    const c = toCardData(f('abc', { category: 'ai', cover: '/c.png' }), 'ru')
+    expect(c.href).toBe('/blog/abc/')
+    expect(c).toMatchObject({ slug: 'abc', category: 'ai', cover: '/c.png', title: 'abc' })
+    expect(JSON.parse(JSON.stringify(c))).toEqual(c)
+  })
+  it('en: href under /en/blog/ and en title', () => {
+    const p = f('abc', { en: { title: 'EN title', description: 'd', readingTime: '2 min' } })
+    const c = toCardData(p, 'en')
+    expect(c.href).toBe('/en/blog/abc/')
+    expect(c.title).toBe('EN title')
+    expect(c.readingTime).toBe('2 min')
   })
 })
