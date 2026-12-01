@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { REGISTRY, registryCounts, vibeStreetWiki } from './vibe-street'
 import { neolab } from '../neolab'
+import { FAMILY_NAMES, REGISTRY_PLAIN } from './vibe-street.registry.plain'
 
 // The vibe-street repo is private for capital sums, positions, lane mandates and
 // council memos. The public edition must carry none of them; this guard reads
@@ -11,7 +12,7 @@ const PRIVATE = [/\$\s?\d/, /\d\s?(usd|usdc|usdt)\b/i, /\biond\b/i, /tailscale|t
 
 function allText(locale: 'ru' | 'en'): string {
   const w = vibeStreetWiki(locale)
-  return JSON.stringify(w) + JSON.stringify(REGISTRY.rows)
+  return JSON.stringify(w) + JSON.stringify(REGISTRY.rows) + JSON.stringify(REGISTRY_PLAIN)
 }
 
 describe('vibe-street public wiki', () => {
@@ -25,6 +26,19 @@ describe('vibe-street public wiki', () => {
       expect(vibeStreetWiki(locale).sections.map((s) => s.id)).toEqual(vibeStreetWiki(other).sections.map((s) => s.id))
     })
   }
+
+  it('every registry row has a plain retelling in both locales and a named family', () => {
+    for (const r of REGISTRY.rows) {
+      for (const locale of ['ru', 'en'] as const) {
+        const p = REGISTRY_PLAIN[r.id]?.[locale]
+        expect(p?.name, `${r.id} ${locale} name`).toBeTruthy()
+        expect(p?.why, `${r.id} ${locale} why`).toBeTruthy()
+        expect(p!.why, `${r.id} ${locale}: no shorthand`).not.toMatch(/\b(IR|DSR|OOS|IS|CI|maxDD|Sharpe)\b/)
+      }
+      expect(FAMILY_NAMES[r.family], r.family).toBeDefined()
+    }
+    expect(Object.keys(REGISTRY_PLAIN).sort()).toEqual(REGISTRY.rows.map((r) => r.id).sort())
+  })
 
   it('registry counts add up and match the home stat', () => {
     const c = registryCounts()

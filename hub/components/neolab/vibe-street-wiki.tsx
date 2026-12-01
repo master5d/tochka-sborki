@@ -92,7 +92,12 @@ export function VibeStreetWiki({ locale }: { locale: Locale }) {
               <section id="registry" className="nl-wiki-section" aria-labelledby="registry-h">
                 <h2 id="registry-h"><span className="nl-toc__n">{n(w.sections.length)}</span>{w.registry.label}</h2>
                 <p className="nl-body">{w.registry.caption}{w.registry.langNote ? ` ${w.registry.langNote}` : ''}</p>
+                <ul className="nl-body" style={{ paddingLeft: '1.25rem', listStyle: 'disc' }}>
+                  {w.registry.legend.map((l) => <li key={l}>{l}</li>)}
+                </ul>
                 <RegistryTable
+                  locale={locale}
+                  modelLabel={w.registry.modelLabel}
                   rows={REGISTRY.rows}
                   order={VERDICT_ORDER}
                   names={w.registry.verdictNames}

@@ -75,6 +75,8 @@ export interface WikiCopy {
     columns: { mechanism: string; family: string; verdict: string; why: string }
     langNote: string
     filterAll: string
+    modelLabel: string
+    legend: string[]
   }
   coresLabel: string
 }
@@ -179,8 +181,15 @@ export function vibeStreetWiki(locale: Locale): WikiCopy {
         caption: `${c.total} hypotheses as of ${asOf}. Each row is a verdict of the honesty contract, not an investment result.`,
         verdictNames: { survived: 'survived', unprovable: 'unprovable', refuted: 'refuted', dead: 'dead' },
         columns: { mechanism: 'Mechanism', family: 'Family', verdict: 'Verdict', why: 'Why' },
-        langNote: '',
+        langNote: 'The registry is kept in research shorthand; here each row is retold in plain words.',
         filterAll: 'All',
+        modelLabel: 'idea proposed by a model',
+        legend: [
+          'Survived — passed every check. That is not yet money: next comes a forward test on future data.',
+          'Unprovable — too few trades to tell skill from luck.',
+          'Refuted — the idea itself was shown wrong.',
+          'Dead — the checks were run and failed.',
+        ],
       },
       coresLabel: 'Core layers',
     }
@@ -280,8 +289,15 @@ export function vibeStreetWiki(locale: Locale): WikiCopy {
       caption: `${c.total} гипотез на ${asOf}. Каждая строка — вердикт контракта честности, а не инвестиционный результат.`,
       verdictNames: { survived: 'выжила', unprovable: 'недоказуемо', refuted: 'опровергнута', dead: 'отвергнута' },
       columns: { mechanism: 'Механизм', family: 'Семейство', verdict: 'Вердикт', why: 'Почему' },
-      langNote: 'Реестр ведётся по-английски — строки даны как есть.',
+      langNote: 'Сам реестр ведётся по-английски исследовательской скорописью; здесь каждая строка пересказана простыми словами.',
       filterAll: 'Все',
+      modelLabel: 'идею предложила модель',
+      legend: [
+        'Выжила — прошла все проверки. Это ещё не деньги: дальше форвард-тест на будущих данных.',
+        'Недоказуемо — сделок слишком мало, чтобы отличить умение от везения.',
+        'Опровергнута — сама идея оказалась неверной.',
+        'Отвергнута — проверки прогнали, и она их не прошла.',
+      ],
     },
     coresLabel: 'Слои ядер',
   }
