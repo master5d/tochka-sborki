@@ -1,0 +1,20 @@
+{
+  "number": 1,
+  "date": "2026-12-01",
+  "lang": "ru",
+  "preheader": "Как за один день решали, пускать ли новую модель в лабораторию, и ещё четыре текста блога.",
+  "lead": "komitet-dlya-odnoy-modeli-kak-solo-laboratoriya-za-odin-den-reshala-puskat-li-v",
+  "leadNote": "Внутри: как выглядела процедура, четыре голоса комитета, которые обязаны не соглашаться, и почему итог «не внедрять» — это честный результат.",
+  "numbers": [
+    { "value": "28", "label": "кейсов в замере" },
+    { "value": "7", "label": "кластеров" },
+    { "value": "0", "label": "внедрений — и это результат" }
+  ],
+  "more": [
+    "odna-dver-v-mashinnyy-zal-kak-ya-perestal-razdavat-ai-klyuchi-kazhdomu-prilozhen",
+    "assembly-point",
+    "echo",
+    "the-site-itself"
+  ],
+  "signoff": "Если откликнулось — просто ответьте на это письмо, я читаю всё. — Александр"
+}

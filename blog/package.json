@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "new:post": "node scripts/new-post.mjs"
+    "new:post": "node scripts/new-post.mjs",
+    "newsletter:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON newsletter/build.mjs",
+    "newsletter:push": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON newsletter/push.mjs"
   },
   "dependencies": {
     "geist": "^1.7.0",

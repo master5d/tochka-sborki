@@ -4,7 +4,12 @@
 
 export type Locale = 'ru' | 'en'
 
-export type Localized = { title: string; description: string; readingTime: string }
+export type Category = 'ai' | 'agents' | 'infra' | 'practice' | 'inner'
+
+/** Ось фильтра индекса; порядок = порядок pill-кнопок. Подписи — lib/blog-strings.ts. */
+export const CATEGORIES: readonly Category[] = ['ai', 'agents', 'infra', 'practice', 'inner']
+
+export type Localized = { title: string; description: string; readingTime: string; takeaways?: string[] }
 
 export type Post = {
   slug: string
@@ -20,6 +25,9 @@ export type Post = {
   kind?: 'note' | 'post'  // default 'post'; 'note' = atomic evergreen note (graph-only, excluded from index/RSS/manifest)
   ogImage?: string        // absolute URL; defaults to the post's own OG route
   en?: Localized          // present ⇒ translated; shown on EN surfaces
+  category?: Category    // тема для фильтра индекса; нет — пост виден только в «Все»
+  takeaways?: string[]   // 3–4 пункта «Главное» (RU canon); нет — блок скрыт
+  cover?: string         // путь к обложке; нет — типографская обложка
   foundryPiece?: number   // Logos Foundry piece id (text canon); CI records the blog distribution by it
 }
 
@@ -51,6 +59,8 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~13 мин',
     tags: ['AI', 'Jev', 'агенты', 'замеры', 'решения'],
+    category: 'agents',
+    takeaways: ['Любопытство к новой модели превратили в процедуру, а процедуру — в замеры.', '28 кейсов и 7 кластеров дали ноль внедрений.', 'Ноль внедрений здесь — результат, а не провал.'],
     related: ['odna-dver-v-mashinnyy-zal-kak-ya-perestal-razdavat-ai-klyuchi-kazhdomu-prilozhen'],
     foundryPiece: 297,
   },
@@ -63,6 +73,8 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~2 мин',
     tags: ['AI', 'LiteLLM', 'gateway', 'observability', 'инфраструктура'],
+    category: 'infra',
+    takeaways: ['Прямой доступ каждого приложения к провайдерам AI — это постоянный контроль ключей, моделей и отказов.', 'Решение — одна дверь в машинный зал вместо ключей у каждого приложения.'],
     related: ['the-site-itself', 'desops-hub'],
     foundryPiece: 296,
   },
@@ -75,6 +87,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~12 мин',
     tags: ['AI', 'спиритуальность', 'Точка Сборки', 'агентский инжиниринг'],
+    category: 'inner',
     related: ['horizons', 'charter'],
     en: { title: 'Tochka Sborki. Prologue', description: "This isn't a programming course. It's a course in reassembling yourself in an age of fragmentation — through the very tool that once felt like the enemy.", readingTime: '~12 min' },
   },
@@ -87,6 +100,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~7 мин',
     tags: ['AI', 'кейсы', 'нетехнари', 'Точка Сборки'],
+    category: 'ai',
     related: ['charter', 'prologue'],
     en: { title: "Horizons: what you can actually do with AI if you're not a techie", description: "You use AI every day and still don't know what it's capable of. Four doors into a room you've never looked into — without a single line of code.", readingTime: '~7 min' },
   },
@@ -99,6 +113,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~6 мин',
     tags: ['AI', 'кейсы', 'агенты', 'устав', 'Точка Сборки'],
+    category: 'practice',
     related: ['horizons', 'prologue'],
     en: { title: 'Your AI meets you from scratch every morning', description: "Re-explaining who you are to an AI every time is exhausting. One seven-block sheet turns a throwaway tool into a partner that remembers your method, your voice, and your red lines.", readingTime: '~6 min' },
   },
@@ -111,6 +126,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~8 мин',
     tags: ['DesOps', 'дизайн', 'агенты', 'инжиниринг', 'SHA'],
+    category: 'agents',
     related: ['charter', 'prologue'],
     en: { title: 'Design without drawing: how to install "taste" into AI agents', description: 'Design has always been the bottleneck for engineers. My report on turning design from "creative agony" into an executable engineering spec through the DesOps Hub.', readingTime: '~8 min' },
   },
@@ -123,6 +139,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~6 мин',
     tags: ['AI', 'воображение', 'задачи', 'нетехнари', 'Точка Сборки'],
+    category: 'inner',
     related: ['horizons', 'prologue'],
     en: { title: "The barrier isn't imagination: why a hundred ideas never get done", description: "You're not stopped by \"no imagination\" — the image of the result is there. You're stopped by imagination that was never translated into a task. Three stages: imagination → task → automation, and the order matters.", readingTime: '~6 min' },
   },
@@ -135,6 +152,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~5 мин',
     tags: ['AI', 'суверенность', 'практика', 'Точка Сборки', 'нарратив'],
+    category: 'inner',
     related: ['prologue', 'imagination'],
     en: { title: "A 1996 prophecy: knowledge at the press of a button — and the strength to hold yourself", description: "Thirty years ago someone predicted a world where knowledge sits one button away — and warned that without inner footing it doesn't free you, it buries you. The answer isn't more knowledge; it's nervous strength and practice.", readingTime: '~5 min' },
   },
@@ -147,6 +165,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~6 мин',
     tags: ['AI', 'Echo', 'диктовка', 'кейсы', 'Точка Сборки'],
+    category: 'ai',
     related: ['horizons', 'prologue'],
     en: { title: 'Echo: voice instead of keyboard — and how I built it myself', description: "Typing always lagged behind the thought. I built an offline dictation app that understands Russian and English mixed together — and even sits in on my meetings. Without a dev team.", readingTime: '~6 min' },
   },
@@ -159,6 +178,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~5 мин',
     tags: ['AI', 'диаграммы', 'кейсы', 'инструменты', 'Точка Сборки'],
+    category: 'ai',
     related: ['horizons', 'prologue'],
     en: { title: 'A canvas that draws the diagrams for me', description: "Diagrams used to eat an hour each: dragging rectangles, fighting alignment — and the idea went cold. I built a canvas where you move meaning and generators draw the diagram in the background.", readingTime: '~5 min' },
   },
@@ -171,6 +191,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~5 мин',
     tags: ['AI', 'Точка Сборки', 'кейсы', 'vibe-coding', 'платформа'],
+    category: 'practice',
     related: ['prologue', 'horizons'],
     en: { title: 'This site is my main proof', description: "A learning product usually needs a team: developers, designers, content. The platform you're on right now I built solo — with the very vibe-coding it teaches.", readingTime: '~5 min' },
   },
@@ -183,6 +204,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~5 мин',
     tags: ['AI', 'знание', 'граф', 'кейсы', 'Точка Сборки'],
+    category: 'ai',
     related: ['horizons', 'prologue'],
     en: { title: 'A second brain: I query my own archive like a person', description: "Notes pile up but you never reread them — ideas drown in the archive. I built a knowledge graph that answers questions from my own notes and finds the connections between them.", readingTime: '~5 min' },
   },
@@ -195,6 +217,7 @@ export const posts: Post[] = [
     author: 'Александр Мамаев',
     readingTime: '~6 мин',
     tags: ['AI', 'практика', 'суверенность', 'Точка Сборки'],
+    category: 'practice',
     related: ['charter', 'prologue', 'nervous-strength'],
     en: {
       title: 'The Assembly Point: from borrowed tools to a sovereign practice',
@@ -261,6 +284,9 @@ export type ResolvedPost = {
   langTag: string
   date: string
   formattedDate: string
+  category?: Category
+  takeaways: string[]
+  cover?: string
 }
 
 /** All locale-dependent post fields resolved in one place. Falls back to ru canon. */
@@ -274,5 +300,9 @@ export function localizedPost(post: Post, locale: Locale): ResolvedPost {
     langTag: langTag(locale),
     date: post.date,
     formattedDate: formatDate(post.date, locale),
+    category: post.category,
+    // EN не берёт RU-пункты: без en.takeaways блок скрыт
+    takeaways: (locale === 'en' && post.en ? post.en.takeaways : post.takeaways) ?? [],
+    cover: post.cover,
   }
 }

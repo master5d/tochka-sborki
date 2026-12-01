@@ -49,4 +49,10 @@ describe('registryStub', () => {
   it('post stub omits the kind line', () => {
     expect(registryStub('essay', 'post')).not.toContain('kind:')
   })
+  it('stub hints the optional shell fields as comments (not active keys)', () => {
+    const s = registryStub('essay', 'post')
+    expect(s).toContain("// category: 'ai'")
+    expect(s).toContain('// takeaways: [')
+    expect(s).not.toMatch(/^ {4}category:/m)
+  })
 })

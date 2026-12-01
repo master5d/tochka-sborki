@@ -18,6 +18,24 @@
 - **Манифест для hub:** `app/posts-manifest.json/route.ts` эмитит `out/posts-manifest.json` — лендинг читает его для whole-site sitemap/llms (данные, не импорт исходников). Не мёржится в публичный сайт.
 - **Общий chrome** (`app/layout.tsx`, `components/site-header.tsx`, `theme-*`, `lang-suggest-banner`, `lib/dictionaries.ts`, `lib/theme-pref.ts`, `app/globals.css`, `themes/model-kit.css`) — **копии из `hub/`**, помеченные `// SHARED CHROME — mirror of hub/...`. Меняешь шапку/тему — синхронь обе копии.
 
+## Оболочка (индекс и пост, с 2026-12-01)
+- **Поля реестра** (`lib/posts.ts`, все необязательные): `category` (`ai|agents|infra|practice|inner`; подписи — `lib/blog-strings.ts`), `takeaways` (3–4 пункта «Главное»; EN — `en.takeaways`), `cover` (путь к обложке; нет — типографская 16:9).
+- **Индекс:** `components/blog/blog-index.tsx` (сервер) → `index-grid.tsx` (клиент: фильтр тем, `?topic=`, «Latest» + сетка). Чистая логика — `lib/blog-shell.ts` (+ тесты).
+- **Пост:** `post-layout.tsx` — тема, мета, обложка, «Главное», «На странице» (`post-toc.tsx`, ≥2 `h2`), тело в `#post-body`, «Обсудить», `author-box.tsx`, «По теме» (`relatedCards`: явные `related`, затем та же тема). Подписка — `BlogFooter` → `SubscribeBlock`.
+- Стили оболочки — `components/blog/blog-shell.module.css` на токенах темы. Общий chrome и `hub/` не трогаются; подписи оболочки живут в `lib/blog-strings.ts`, а не в `lib/dictionaries.ts` (тот — копия hub).
+
+## Письмо из постов (listmonk, с 2026-12-01)
+Выпуск = `newsletter/issue.<ru|en>.json` (номер, дата, прехедер, лид-пост, до 3 цифр, 4 «ещё из блога», приписка) + реестр постов. Все slug проверяются по `lib/posts.ts`; для EN у поста обязан быть `en`-блок.
+```bash
+npm run newsletter:build -- ru              # → newsletter/dist/issue-001.ru.html|.txt (посмотреть в браузере)
+npm run newsletter:push -- ru --dry-run     # что будет создано; ничего не отправляется
+npm run newsletter:push -- ru               # ЧЕРНОВИК кампании в listmonk (список «Synergify RU»/«Synergify EN»)
+```
+- Шаблон — `newsletter/build.mjs` (табличный HTML, инлайн-стили, без картинок; светлая база + `prefers-color-scheme`). Ссылки получают `utm_campaign=issue-NNN`.
+- Доставка — `newsletter/push.mjs`: ssh на hetzner, креды из `/root/sovern/listmonk.env` читаются на узле, выпуск идёт через stdin. Имена списков и env-файл — `newsletter/config.json`.
+- **Запуск кампании — только кнопкой владельца** в админке listmonk (`mail.mamaev.coach/admin`, за CF Access); скрипт кампанию не стартует и не планирует. Тест: в админке «Send test» себе, глазами Gmail/Outlook web.
+- Новый выпуск: скопировать `issue.<lang>.json`, поднять `number`, поменять slug и тексты; цифры брать из самих постов.
+
 ### Добавить пост
 1. Добавить запись в `posts` (`lib/posts.ts`). `draft: true` скрывает из индекса/sitemap/llms/RSS.
 2. Создать тело поста и роут `app/blog/<slug>/page.tsx`, обернув в `<PostLayout post={getPost('<slug>')!}>…</PostLayout>` (+ EN под `app/en/blog/<slug>/`).

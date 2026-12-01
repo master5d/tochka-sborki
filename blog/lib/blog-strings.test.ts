@@ -1,0 +1,25 @@
+import { describe, it, expect } from 'vitest'
+import { CATEGORIES } from './posts'
+import { getShellStrings } from './blog-strings'
+
+describe('shell strings', () => {
+  for (const loc of ['ru', 'en'] as const) {
+    it(`${loc}: every category has a non-empty label`, () => {
+      const s = getShellStrings(loc)
+      for (const c of CATEGORIES) expect(s.categories[c].trim().length, `${loc}/${c}`).toBeGreaterThan(0)
+    })
+
+    it(`${loc}: every UI string is non-empty`, () => {
+      const s = getShellStrings(loc)
+      for (const [k, v] of Object.entries(s)) {
+        if (typeof v === 'string') expect(v.trim().length, `${loc}/${k}`).toBeGreaterThan(0)
+      }
+      expect(s.aboutAuthor.name.length).toBeGreaterThan(0)
+      expect(s.aboutAuthor.line.length).toBeGreaterThan(0)
+    })
+  }
+
+  it('ru and en differ (not copy-pasted)', () => {
+    expect(getShellStrings('ru').allLabel).not.toBe(getShellStrings('en').allLabel)
+  })
+})

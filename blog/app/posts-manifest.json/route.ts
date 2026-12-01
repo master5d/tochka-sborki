@@ -13,6 +13,7 @@ export function GET() {
     date: p.date,
     updated: p.updated ?? null,
     title: p.title,
+    category: p.category ?? null,
     description: p.description,
     en: p.en ? { title: p.en.title, description: p.en.description } : null,
   }))

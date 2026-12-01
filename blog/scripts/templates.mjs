@@ -106,6 +106,8 @@ export function registryStub(slug, kind = 'post') {
     readingTime: '~5 мин',
     tags: ['TODO'],
     related: [],${kindLine}
+    // category: 'ai',   // ai | agents | infra | practice | inner — тема для фильтра индекса
+    // takeaways: ['…', '…', '…'],   // блок «Главное» (RU); EN — en.takeaways
     en: { title: 'TODO', description: 'TODO', readingTime: '~5 min' },
   },`
 }
