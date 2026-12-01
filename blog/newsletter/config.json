@@ -1,0 +1,8 @@
+{
+  "host": "hetzner",
+  "envFile": "/root/sovern/listmonk.env",
+  "lists": {
+    "ru": "Synergify RU",
+    "en": "Synergify EN"
+  }
+}
