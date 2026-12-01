@@ -24,6 +24,11 @@ describe('createDraft', () => {
     await expect(createDraft({ lang: 'ru', issue, run, config })).rejects.toThrow(/ничего не отправлено/)
   })
 
+  it('a failure warns that a draft may already exist (timeout after a successful POST)', async () => {
+    const run = async () => ({ code: 255, stdout: '', stderr: 'timeout' })
+    await expect(createDraft({ lang: 'ru', issue, run, config })).rejects.toThrow(/мог быть создан/)
+  })
+
   it('ssh failure (rc 255) is a failure that says nothing was sent', async () => {
     const run = async () => ({ code: 255, stdout: '', stderr: 'ssh: connect timed out' })
     await expect(createDraft({ lang: 'ru', issue, run, config })).rejects.toThrow(/ничего не отправлено/)

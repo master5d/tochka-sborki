@@ -11,6 +11,12 @@ export function parseTopic(raw: string | null | undefined): Topic {
 
 type Categorised = { category?: Category }
 
+/** Тема из URL, но только если в этой локали у неё есть посты (иначе «Все»: пустая выдача без pill сбивает). */
+export function resolveTopic(raw: string | null | undefined, available: Category[]): Topic {
+  const t = parseTopic(raw)
+  return t === 'all' || available.includes(t) ? t : 'all'
+}
+
 export function filterByTopic<T extends Categorised>(posts: T[], topic: Topic): T[] {
   return topic === 'all' ? posts : posts.filter(p => p.category === topic)
 }
@@ -35,17 +41,27 @@ function slugify(text: string): string {
   return s || 'section'
 }
 
-/** Заголовки h2 → пункты оглавления с уникальными id (повторы получают -2, -3). */
-export function buildToc(headings: string[]): TocItem[] {
+/**
+ * Заголовки h2 → пункты оглавления с уникальными id (повторы получают -2, -3).
+ * `taken` — id, уже стоящие в документе: сгенерированный id их не повторяет.
+ */
+export function buildToc(headings: string[], taken: ReadonlySet<string> = new Set()): TocItem[] {
   const seen = new Map<string, number>()
+  const used = new Set<string>()
   const out: TocItem[] = []
   for (const raw of headings) {
     const text = raw.trim()
     if (!text) continue
     const base = slugify(text)
-    const n = (seen.get(base) ?? 0) + 1
+    let n = (seen.get(base) ?? 0) + 1
+    let id = n === 1 ? base : `${base}-${n}`
+    while (taken.has(id) || used.has(id)) {
+      n += 1
+      id = `${base}-${n}`
+    }
     seen.set(base, n)
-    out.push({ id: n === 1 ? base : `${base}-${n}`, text })
+    used.add(id)
+    out.push({ id, text })
   }
   return out
 }

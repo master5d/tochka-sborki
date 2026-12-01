@@ -1,4 +1,5 @@
 import { SITE, localizedPost, langTag, type Post, type Locale } from '@/lib/posts'
+import { getShellStrings } from '@/lib/blog-strings'
 
 function Ld({ data }: { data: object }) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
@@ -18,7 +19,7 @@ export function BlogPostingLd({ post, locale }: { post: Post; locale: Locale }) 
     publisher: { '@type': 'Person', name: SITE.author },
     inLanguage: r.langTag,
     keywords: post.tags.join(', '),
-    ...(post.category ? { articleSection: post.category } : {}),
+    ...(post.category ? { articleSection: getShellStrings(locale).categories[post.category] } : {}),
     url: r.url,
     ...(post.ogImage ? { image: post.ogImage } : {}),
   }

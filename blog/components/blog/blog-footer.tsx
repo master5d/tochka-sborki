@@ -16,12 +16,12 @@ const linkStyle: React.CSSProperties = {
 }
 
 /** Quiet site-wide footnote for the blog: think-aloud channel + the course. */
-export function BlogFooter({ locale }: { locale: Locale }) {
+export function BlogFooter({ locale, withSubscribe = true }: { locale: Locale; withSubscribe?: boolean }) {
   const d = getDictionary(locale)
   return (
     <>
       {/* Подписка на рассылку Synergify — под статьёй и внизу индекса (BlogFooter — общий низ обеих страниц) */}
-      <SubscribeBlock locale={locale} />
+      {withSubscribe && <SubscribeBlock locale={locale} />}
       <footer
         style={{
           marginTop: '4rem',

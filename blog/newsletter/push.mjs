@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
-import { buildIssue, validateIssue } from './build.mjs'
+import { buildIssue, validateIssue, optArg } from './build.mjs'
 
 const SSH_TIMEOUT_MS = 60_000
 
@@ -107,7 +107,9 @@ export async function createDraft({ lang, issue, run, config = loadConfig(), dry
   const m = /^CAMPAIGN_DRAFT_ID=(\d+)\s*$/m.exec(stdout)
   if (!m) {
     const tail = `${stdout}\n${stderr}`.trim().split('\n').slice(-3).join(' | ').slice(0, 300)
-    throw new Error(`ничего не отправлено: узел не подтвердил черновик (rc ${code}) ${tail}`)
+    throw new Error(
+      `ничего не отправлено: узел не подтвердил черновик (rc ${code}) ${tail}. Если это был обрыв по таймауту, черновик мог быть создан: проверьте админку listmonk, чтобы не получить дубль`,
+    )
   }
   return { campaignId: Number(m[1]) }
 }
@@ -119,9 +121,14 @@ async function main(argv) {
     return 2
   }
   const here = dirname(fileURLToPath(import.meta.url))
-  const i = argv.indexOf('--issue')
-  const issueFile = resolve(i >= 0 ? argv[i + 1] : join(here, `issue.${lang}.json`))
   const dryRun = argv.includes('--dry-run')
+  let issueFile
+  try {
+    issueFile = resolve(optArg(argv, '--issue') ?? join(here, `issue.${lang}.json`))
+  } catch (e) {
+    console.error(`FAIL ${e.message}\nничего не отправлено`)
+    return 2
+  }
   try {
     const config = loadConfig()
     const issue = JSON.parse(readFileSync(issueFile, 'utf8'))

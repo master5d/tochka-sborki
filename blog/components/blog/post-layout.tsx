@@ -11,6 +11,7 @@ import { ReadWithAI } from './read-with-ai'
 import { ReadWithAIDock } from './read-with-ai-dock'
 import { SelectionAsk } from './selection-ask'
 import { PostCover } from './post-cover'
+import { SubscribeBlock } from './subscribe-block'
 import { PostCard } from './post-card'
 import { PostToc } from './post-toc'
 import { AuthorBox, TELEGRAM_URL } from './author-box'
@@ -36,14 +37,14 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
         <div className={styles.postMeta}>
           {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
         </div>
-        <PostCover topicLabel={topic} cover={r.cover} />
+        {(r.cover || topic) && <PostCover topicLabel={topic} cover={r.cover} />}
       </header>
 
       {r.takeaways.length > 0 && (
         <section className={styles.box} aria-label={s.keyTakeaways}>
           <p className={styles.boxLabel}>{s.keyTakeaways}</p>
           <ul className={styles.boxList}>
-            {r.takeaways.map(t => <li key={t}>{t}</li>)}
+            {r.takeaways.map((t, i) => <li key={`${i}-${t}`}>{t}</li>)}
           </ul>
         </section>
       )}
@@ -54,6 +55,8 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
 
       <ReadWithAI url={r.url} title={r.title} />
 
+      <SubscribeBlock locale={locale} />
+
       <section className={styles.discuss} aria-label={s.discussLabel}>
         <p className={styles.sectionLabel}>{s.discussLabel}</p>
         <a className={styles.discussCta} href={TELEGRAM_URL} target="_blank" rel="noopener">{s.discussCta}</a>
@@ -63,10 +66,10 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
 
       {related.length > 0 && (
         <section className={styles.related}>
-          <p className={styles.sectionLabel}>{d.blog.relatedLabel}</p>
+          <h2 className={styles.sectionLabel}>{d.blog.relatedLabel}</h2>
           <ul className={styles.relatedGrid}>
             {related.map(item => (
-              <li key={item.slug}><PostCard item={item} locale={locale} /></li>
+              <li key={item.slug}><PostCard item={item} locale={locale} headingLevel={3} /></li>
             ))}
           </ul>
         </section>
@@ -76,7 +79,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
         <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
       </div>
 
-      <BlogFooter locale={locale} />
+      <BlogFooter locale={locale} withSubscribe={false} />
       <div style={{ height: '2rem' }} /> {/* extra breathing room at the very bottom */}
 
       <ReadWithAIDock url={r.url} title={r.title} />

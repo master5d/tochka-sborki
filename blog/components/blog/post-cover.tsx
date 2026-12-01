@@ -1,7 +1,7 @@
 import styles from './blog-shell.module.css'
 
 /** Обложка 16:9: картинка при `cover`, иначе типографская (градиент токенов + метка + тема; заголовок рядом в карточке, не дублируем). */
-export function PostCover({ topicLabel, cover }: { topicLabel?: string; cover?: string }) {
+export function PostCover({ topicLabel, cover, fallbackTitle }: { topicLabel?: string; cover?: string; fallbackTitle?: string }) {
   return (
     <div className={styles.cover}>
       {cover ? (
@@ -10,7 +10,7 @@ export function PostCover({ topicLabel, cover }: { topicLabel?: string; cover?: 
       ) : (
         <div className={styles.coverTypo} aria-hidden="true">
           <span className={styles.coverMark}>mamaev.coach</span>
-          <span className={styles.coverTopic}>{topicLabel ?? ''}</span>
+          <span className={styles.coverTopic}>{topicLabel ?? fallbackTitle ?? ''}</span>
         </div>
       )}
     </div>

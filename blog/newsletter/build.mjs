@@ -19,6 +19,7 @@ const LABELS = {
     name: 'Письмо с блога',
     tagline: 'Тексты об AI, агентах и практике — раз в пару недель, по делу.',
     issue: 'Выпуск',
+    sign: '№',
     lead: 'Главное',
     read: 'Читать целиком →',
     numbers: 'По цифрам',
@@ -32,6 +33,7 @@ const LABELS = {
     name: 'Letters from the blog',
     tagline: 'Essays on AI, agents and practice — every couple of weeks, to the point.',
     issue: 'Issue',
+    sign: '#',
     lead: 'The lead',
     read: 'Read the full piece →',
     numbers: 'By the numbers',
@@ -65,6 +67,9 @@ export function validateIssue(issue, lang) {
   const numbers = issue.numbers ?? []
   if (!Array.isArray(numbers) || numbers.length > 3) fail('numbers: не больше 3 пунктов')
   for (const n of numbers) if (!n?.value || !n?.label) fail('numbers: у пункта нужны value и label')
+  // listmonk разбирает body/altbody как Go-шаблон: «{{» в наших строках выполнился бы как макрос
+  const texts = [issue.preheader, issue.signoff, issue.leadNote ?? '', ...numbers.flatMap(n => [n.value, n.label])]
+  for (const t of texts) if (String(t).includes('{{')) fail('в тексте выпуска нельзя «{{» (синтаксис шаблонов listmonk)')
   if (!Array.isArray(issue.more) || issue.more.length !== 4) fail('more: ровно 4 slug')
   const slugs = [issue.lead, ...issue.more]
   if (issue.more.includes(issue.lead)) fail('lead повторён в more')
@@ -73,6 +78,8 @@ export function validateIssue(issue, lang) {
     if (!p) fail(`неизвестный slug «${slug}»`)
     if (p.draft) fail(`пост «${slug}» — черновик`)
     if (lang === 'en' && !p.en) fail(`у поста «${slug}» нет EN-версии`)
+    const r = localizedPost(p, lang)
+    if (`${r.title}${r.description}`.includes('{{')) fail(`в заголовке/описании поста «${slug}» есть «{{» (синтаксис шаблонов listmonk)`)
   }
   return issue
 }
@@ -104,13 +111,13 @@ export function buildIssue(issue) {
   const numbers = issue.numbers ?? []
   const blogUrl = lang === 'en' ? `${SITE.url}/en/blog/` : `${SITE.url}/blog/`
   const head = `${L.issue} ${pad3(issue.number)} · ${weekdayDate(issue.date, lang)}`
-  const subject = `${L.name} №${pad3(issue.number)}: ${lead.title}`
+  const subject = `${L.name} ${L.sign}${pad3(issue.number)}: ${lead.title}`
 
   const font = `font-family:Georgia,'Times New Roman',serif;`
   const sans = `font-family:Helvetica,Arial,sans-serif;`
 
   const numbersBlock = numbers.length
-    ? `<tr><td class="card" style="padding:24px 32px;border-top:1px solid ${C.line};">
+    ? `<tr><td class="card" style="background:${C.card};padding:24px 32px;border-top:1px solid ${C.line};">
   <p class="muted" style="${sans}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin:0 0 16px;">${esc(L.numbers)}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${numbers
     .map(
@@ -123,7 +130,7 @@ export function buildIssue(issue) {
 </td></tr>`
     : ''
 
-  const moreBlock = `<tr><td class="card" style="padding:24px 32px;border-top:1px solid ${C.line};">
+  const moreBlock = `<tr><td class="card" style="background:${C.card};padding:24px 32px;border-top:1px solid ${C.line};">
   <p class="muted" style="${sans}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin:0 0 16px;">${esc(L.more)}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${more
     .map(
@@ -149,7 +156,7 @@ export function buildIssue(issue) {
 <style>
 @media (prefers-color-scheme: dark) {
   body, .bg { background:${C.dBg} !important; }
-  .card { background:${C.dCard} !important; }
+  .card { background:${C.dCard} !important; border-color:${C.dLine} !important; }
   .text { color:${C.dText} !important; }
   .muted { color:${C.dMuted} !important; }
   .accent { color:${C.dAccent} !important; }
@@ -225,19 +232,32 @@ ${moreBlock}
   return { subject, html, text }
 }
 
+/** Значение ключа `--name <значение>`; ключ есть, а значения нет (или дальше другой ключ) — Error. */
+export function optArg(argv, name) {
+  const i = argv.indexOf(name)
+  if (i < 0) return undefined
+  const v = argv[i + 1]
+  if (v === undefined || v.startsWith('--')) throw new Error(`ключ ${name} требует значение`)
+  return v
+}
+
 function main(argv) {
   const lang = argv[0]
+  const usage = 'usage: node newsletter/build.mjs <ru|en> [--issue <файл>] [--out <каталог>]'
   if (lang !== 'ru' && lang !== 'en') {
-    console.error('usage: node newsletter/build.mjs <ru|en> [--issue <файл>] [--out <каталог>]')
+    console.error(usage)
     return 2
   }
   const here = dirname(fileURLToPath(import.meta.url))
-  const opt = name => {
-    const i = argv.indexOf(name)
-    return i >= 0 ? argv[i + 1] : undefined
+  let issueFile
+  let outDir
+  try {
+    issueFile = resolve(optArg(argv, '--issue') ?? join(here, `issue.${lang}.json`))
+    outDir = resolve(optArg(argv, '--out') ?? join(here, 'dist'))
+  } catch (e) {
+    console.error(`FAIL ${e.message}\n${usage}`)
+    return 2
   }
-  const issueFile = resolve(opt('--issue') ?? join(here, `issue.${lang}.json`))
-  const outDir = resolve(opt('--out') ?? join(here, 'dist'))
   try {
     const issue = validateIssue(JSON.parse(readFileSync(issueFile, 'utf8')), lang)
     const { subject, html, text } = buildIssue(issue)

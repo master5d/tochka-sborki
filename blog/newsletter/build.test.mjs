@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { validateIssue, buildIssue } from './build.mjs'
+import { validateIssue, buildIssue, optArg } from './build.mjs'
 
 const ru = () => ({
   number: 1,
@@ -106,4 +106,49 @@ describe('shipped issue files', () => {
       expect(() => validateIssue(raw, lang)).not.toThrow()
     })
   }
+})
+
+describe('template-syntax guard (listmonk parses body as a Go template)', () => {
+  for (const field of ['signoff', 'leadNote', 'preheader']) {
+    it(`"{{" in ${field} is rejected`, () => {
+      const i = ru(); i[field] = 'привет {{ .Subscriber.Email }}'
+      expect(() => validateIssue(i, 'ru')).toThrow(/\{\{/)
+    })
+  }
+  it('"{{" in a numbers label is rejected', () => {
+    const i = ru(); i.numbers = [{ value: '1', label: '{{ x }}' }]
+    expect(() => validateIssue(i, 'ru')).toThrow(/\{\{/)
+  })
+})
+
+describe('email layout details', () => {
+  it('every card cell carries an inline background (clients without <style>)', () => {
+    const { html } = buildIssue(validateIssue(ru(), 'ru'))
+    const cells = html.match(/<td class="card"[^>]*>/g) ?? []
+    expect(cells.length).toBeGreaterThanOrEqual(4)
+    for (const c of cells) expect(c).toContain('background:')
+  })
+  it('dark mode recolours the dividers too', () => {
+    const { html } = buildIssue(validateIssue(ru(), 'ru'))
+    expect(html).toMatch(/\.card \{[^}]*border-color/)
+  })
+  it('subject uses № in ru and # in en', () => {
+    expect(buildIssue(validateIssue(ru(), 'ru')).subject).toContain('№001')
+    const s = buildIssue(validateIssue(en(), 'en')).subject
+    expect(s).toContain('#001')
+    expect(s).not.toContain('№')
+  })
+})
+
+describe('optArg', () => {
+  it('absent flag gives undefined', () => {
+    expect(optArg(['ru'], '--issue')).toBeUndefined()
+  })
+  it('returns the value after the flag', () => {
+    expect(optArg(['ru', '--issue', 'f.json'], '--issue')).toBe('f.json')
+  })
+  it('flag without a value throws and names the flag', () => {
+    expect(() => optArg(['ru', '--issue'], '--issue')).toThrow(/--issue/)
+    expect(() => optArg(['ru', '--issue', '--dry-run'], '--issue')).toThrow(/--issue/)
+  })
 })

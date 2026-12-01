@@ -15,7 +15,8 @@ export function PostToc({ containerId, label }: { containerId: string; label: st
     const root = document.getElementById(containerId)
     if (!root) return
     const heads = Array.from(root.querySelectorAll('h2')).filter(h => (h.textContent ?? '').trim() !== '')
-    const toc = buildToc(heads.map(h => h.textContent ?? ''))
+    const taken = new Set(Array.from(document.querySelectorAll('[id]')).map(e => e.id))
+    const toc = buildToc(heads.map(h => h.textContent ?? ''), taken)
     heads.forEach((h, i) => {
       if (!h.id) h.id = toc[i].id
     })

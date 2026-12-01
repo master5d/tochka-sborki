@@ -6,7 +6,7 @@ export type Locale = 'ru' | 'en'
 
 export type Category = 'ai' | 'agents' | 'infra' | 'practice' | 'inner'
 
-/** Ось фильтра индекса; порядок = порядок pill-кнопок. Подписи — lib/dictionaries.ts. */
+/** Ось фильтра индекса; порядок = порядок pill-кнопок. Подписи — lib/blog-strings.ts. */
 export const CATEGORIES: readonly Category[] = ['ai', 'agents', 'infra', 'practice', 'inner']
 
 export type Localized = { title: string; description: string; readingTime: string; takeaways?: string[] }

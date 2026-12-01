@@ -15,7 +15,7 @@ export type ShellStrings = {
   onThisPage: string
   discussLabel: string
   discussCta: string
-  minRead: string
+  shownLabel: string
   aboutAuthor: { name: string; line: string }
 }
 
@@ -31,7 +31,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     onThisPage: 'На странице',
     discussLabel: 'Обсудить',
     discussCta: 'Написать в Telegram',
-    minRead: 'чтения',
+    shownLabel: 'Показано текстов:',
     aboutAuthor: {
       name: 'Александр Мамаев',
       line: 'Vibe coder, AI builder, коуч. Строю agent-системы и учу делать то же самое.',
@@ -48,7 +48,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     onThisPage: 'On this page',
     discussLabel: 'Discuss',
     discussCta: 'Message on Telegram',
-    minRead: 'read',
+    shownLabel: 'Posts shown:',
     aboutAuthor: {
       name: 'Alexander Mamaev',
       line: 'Vibe coder, AI builder, coach. I build agent systems and teach others to do the same.',

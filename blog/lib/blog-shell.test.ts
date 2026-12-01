@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Post } from './posts'
-import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards, toCardData } from './blog-shell'
+import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards, toCardData, resolveTopic } from './blog-shell'
 
 const f = (slug: string, over: Partial<Post> = {}): Post => ({
   slug, title: slug, description: 'x', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
@@ -106,5 +106,27 @@ describe('toCardData', () => {
     expect(c.href).toBe('/en/blog/abc/')
     expect(c.title).toBe('EN title')
     expect(c.readingTime).toBe('2 min')
+  })
+})
+
+describe('resolveTopic', () => {
+  it('a known topic that has posts in this locale stays', () => {
+    expect(resolveTopic('ai', ['ai', 'agents'])).toBe('ai')
+  })
+  it('a known topic without posts in this locale falls back to all', () => {
+    expect(resolveTopic('infra', ['ai', 'agents'])).toBe('all')
+  })
+  it('garbage and empty fall back to all', () => {
+    expect(resolveTopic('zzz', ['ai'])).toBe('all')
+    expect(resolveTopic(null, ['ai'])).toBe('all')
+  })
+})
+
+describe('buildToc with ids already in the document', () => {
+  it('a generated id never reuses a taken one', () => {
+    expect(buildToc(['Setup'], new Set(['setup'])).map(t => t.id)).toEqual(['setup-2'])
+  })
+  it('taken ids and duplicates compose', () => {
+    expect(buildToc(['Setup', 'Setup'], new Set(['setup'])).map(t => t.id)).toEqual(['setup-2', 'setup-3'])
   })
 })

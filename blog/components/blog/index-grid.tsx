@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { availableTopics, filterByTopic, parseTopic, splitLatest, type CardData, type Topic } from '@/lib/blog-shell'
+import { availableTopics, filterByTopic, resolveTopic, splitLatest, type CardData, type Topic } from '@/lib/blog-shell'
 import type { Locale } from '@/lib/posts'
 import { getShellStrings } from '@/lib/blog-strings'
 import { PostCard } from './post-card'
@@ -12,12 +12,14 @@ export function IndexGrid({ items, locale, emptyLabel }: { items: CardData[]; lo
   const s = getShellStrings(locale)
   const [topic, setTopic] = useState<Topic>('all')
 
-  useEffect(() => {
-    setTopic(parseTopic(new URLSearchParams(window.location.search).get('topic')))
-  }, [])
-
   const topics = availableTopics(items)
-  const { latest, rest } = splitLatest(filterByTopic(items, topic))
+
+  useEffect(() => {
+    setTopic(resolveTopic(new URLSearchParams(window.location.search).get('topic'), availableTopics(items)))
+  }, [items])
+
+  const filtered = filterByTopic(items, topic)
+  const { latest, rest } = splitLatest(filtered)
 
   const choose = (next: Topic) => {
     setTopic(next)
@@ -45,6 +47,10 @@ export function IndexGrid({ items, locale, emptyLabel }: { items: CardData[]; lo
           ))}
         </ul>
       )}
+
+      <p className={styles.srOnly} role="status" aria-live="polite">
+        {s.shownLabel} {filtered.length}
+      </p>
 
       {latest === null && <p className={styles.empty}>{topic === 'all' ? emptyLabel : s.noTopicPosts}</p>}
 
