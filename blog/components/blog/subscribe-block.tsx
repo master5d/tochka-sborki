@@ -98,8 +98,10 @@ export function SubscribeBlock({ locale }: { locale: Locale }) {
     <section
       style={{
         marginTop: '2.5rem',
-        paddingTop: '1.25rem',
-        borderTop: '1px solid var(--border-color)',
+        padding: '1.1rem 1.25rem',
+        border: '1px solid var(--border-color)',
+        background: 'var(--bg-surface)',
+        borderRadius: 'var(--radius)',
       }}
     >
       <p style={{ ...monoLabel, margin: '0 0 0.75rem', lineHeight: 1.7 }}>{d.lead}</p>

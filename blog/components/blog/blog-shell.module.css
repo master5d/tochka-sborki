@@ -139,6 +139,7 @@
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .cardText {
@@ -146,6 +147,7 @@
   font-size: var(--text-sm);
   line-height: 1.5;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* «Latest» — на всю ширину, обложка слева */
@@ -365,9 +367,25 @@
 
 .relatedGrid {
   composes: grid;
+  gap: 1rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* колонка поста узкая (680px): карточки «По теме» компактнее индексных */
+.relatedGrid .cardTitle {
+  font-size: var(--text-base);
+  line-height: 1.25;
+}
+
+.relatedGrid .cardText {
+  display: none;
 }
 
 @media (max-width: 800px) {
   .relatedGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.relatedGrid .coverTopic {
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
 }

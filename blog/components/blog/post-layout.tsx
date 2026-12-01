@@ -1,89 +1,79 @@
 'use client'
 
 import Link from 'next/link'
-import { type Post, getPost, localizedPost, stripOrigin, type Locale } from '@/lib/posts'
+import { type Post, SITE, getAllPosts, localizedPost, type Locale } from '@/lib/posts'
+import { relatedCards, toCardData } from '@/lib/blog-shell'
+import { getShellStrings } from '@/lib/blog-strings'
 import { getDictionary } from '@/lib/dictionaries'
 import { BlogPostingLd } from './json-ld'
 import { BlogFooter } from './blog-footer'
 import { ReadWithAI } from './read-with-ai'
 import { ReadWithAIDock } from './read-with-ai-dock'
 import { SelectionAsk } from './selection-ask'
-
-const backLinkStyle: React.CSSProperties = {
-  fontFamily: 'var(--font-mono)',
-  fontSize: 'var(--text-xs)',
-  color: 'var(--text-accent)',
-  textDecoration: 'none',
-  letterSpacing: '0.04em',
-}
+import { PostCover } from './post-cover'
+import { PostCard } from './post-card'
+import { PostToc } from './post-toc'
+import { AuthorBox, TELEGRAM_URL } from './author-box'
+import styles from './blog-shell.module.css'
 
 export function PostLayout({ post, locale, children }: { post: Post; locale: Locale; children: React.ReactNode }) {
   const d = getDictionary(locale)
+  const s = getShellStrings(locale)
   const r = localizedPost(post, locale)
-  const related = post.related.map(getPost).filter((p): p is Post => Boolean(p))
+  const topic = r.category ? s.categories[r.category] : undefined
+  const related = relatedCards(post, getAllPosts(locale)).map(p => toCardData(p, locale))
+  const blogHome = locale === 'en' ? '/en/blog/' : '/blog/'
 
   return (
-    <main style={{ maxWidth: '680px' /* optimized reading column for Type Color */, margin: '0 auto', padding: '2rem 1.5rem 4rem' }}>
+    <main className={styles.post}>
       <BlogPostingLd post={post} locale={locale} />
 
-      <Link href={locale === 'en' ? '/en/blog/' : '/blog/'} style={backLinkStyle}>{d.blog.backToBlog}</Link>
+      <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
 
-      <header style={{ margin: '1.5rem 0 2rem' }}>
-        <h1 style={{
-          fontFamily: 'var(--font-display), system-ui, sans-serif',
-          fontSize: 'clamp(1.75rem, 4vw, 2.75rem)',
-          fontWeight: 900,
-          lineHeight: 1.05,
-          letterSpacing: '-0.03em',
-          color: 'var(--text-primary)',
-          margin: '0 0 0.75rem',
-        }}>
-          {r.title}
-        </h1>
-        <div style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 'var(--text-xs)',
-          color: 'var(--text-secondary)',
-          letterSpacing: '0.04em',
-          opacity: 0.8,
-        }}>
-          {r.formattedDate} · {post.author} · {r.readingTime}
+      <header>
+        {topic && <span className={styles.postTopic}>{topic}</span>}
+        <h1 className={styles.postTitle}>{r.title}</h1>
+        <div className={styles.postMeta}>
+          {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
         </div>
+        <PostCover topicLabel={topic} cover={r.cover} />
       </header>
 
-      {children}
-
-      <ReadWithAI url={r.url} title={r.title} />
-
-      {related.length > 0 && (
-        <section style={{ marginTop: '2.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)' }}>
-          <div style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 'var(--section-label-size)',
-            color: 'var(--text-secondary)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            marginBottom: '0.75rem',
-          }}>
-            {d.blog.relatedLabel}
-          </div>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            {related.map(rp => {
-              const rr = localizedPost(rp, locale)
-              return (
-                <li key={rp.slug}>
-                  <Link href={stripOrigin(rr.url)} style={{ color: 'var(--text-accent)', textDecoration: 'none', fontSize: 'var(--text-sm)' }}>
-                    {rr.title}
-                  </Link>
-                </li>
-              )
-            })}
+      {r.takeaways.length > 0 && (
+        <section className={styles.box} aria-label={s.keyTakeaways}>
+          <p className={styles.boxLabel}>{s.keyTakeaways}</p>
+          <ul className={styles.boxList}>
+            {r.takeaways.map(t => <li key={t}>{t}</li>)}
           </ul>
         </section>
       )}
 
-      <div style={{ marginTop: '2.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)' }}>
-        <Link href={locale === 'en' ? '/en/blog/' : '/blog/'} style={backLinkStyle}>{d.blog.backToBlog}</Link>
+      <PostToc containerId="post-body" label={s.onThisPage} />
+
+      <div id="post-body">{children}</div>
+
+      <ReadWithAI url={r.url} title={r.title} />
+
+      <section className={styles.discuss} aria-label={s.discussLabel}>
+        <p className={styles.sectionLabel}>{s.discussLabel}</p>
+        <a className={styles.discussCta} href={TELEGRAM_URL} target="_blank" rel="noopener">{s.discussCta}</a>
+      </section>
+
+      <AuthorBox locale={locale} />
+
+      {related.length > 0 && (
+        <section className={styles.related}>
+          <p className={styles.sectionLabel}>{d.blog.relatedLabel}</p>
+          <ul className={styles.relatedGrid}>
+            {related.map(item => (
+              <li key={item.slug}><PostCard item={item} locale={locale} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className={styles.discuss}>
+        <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
       </div>
 
       <BlogFooter locale={locale} />
