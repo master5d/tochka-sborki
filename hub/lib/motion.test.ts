@@ -145,3 +145,10 @@ describe('hub↔blog cross-document view transition', () => {
     expect(blog('components/site-header.tsx')).toContain("viewTransitionName: 'site-header'")
   })
 })
+
+describe('hero art must not become the LCP on narrow screens', () => {
+  it('.nl-hero__loop is hidden at max-width 720px (poster was the LCP: 2.0s → 5.3s on slow 3G)', () => {
+    const css = hub('themes/neolab.css')
+    expect(css).toMatch(/@media \(max-width: 720px\) \{\s*\.nl-hero__loop \{ display: none; \}/)
+  })
+})

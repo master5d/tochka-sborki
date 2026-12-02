@@ -26,7 +26,7 @@ describe('hero loop assets', () => {
     expect(existsSync(pub(src))).toBe(true)
     expect(existsSync(pub(poster))).toBe(true)
     expect(statSync(pub(src)).size).toBeLessThanOrEqual(700 * 1024)
-    expect(statSync(pub(poster)).size).toBeLessThanOrEqual(120 * 1024)
+    expect(statSync(pub(poster)).size).toBeLessThanOrEqual(70 * 1024) // постер = LCP-кандидат: лёгкий (замер медленной сети 2026-12-02)
   })
   it('day for light, night for dark', () => {
     expect(loopAssets('light').src).toContain('day')
