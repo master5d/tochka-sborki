@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { SITE, manifestPosts, postUrl } from '@/lib/site'
+import { infoSitemapEntries } from '@/lib/about'
 
 export const dynamic = 'force-static'
 
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/care/`, lastModified: today, alternates: { languages: { en: `${SITE.url}/en/care/` } } },
     { url: `${SITE.url}/blog/`, lastModified: ruPosts[0]?.date ?? today, alternates: { languages: { en: `${SITE.url}/en/blog/` } } },
   ]
+  entries.push(...infoSitemapEntries(today))
   for (const p of ruPosts) {
     entries.push({
       url: postUrl(p.slug, 'ru'),

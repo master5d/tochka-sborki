@@ -24,6 +24,14 @@
 - **Пост:** `post-layout.tsx` — тема, мета, обложка, «Главное», «На странице» (`post-toc.tsx`, ≥2 `h2`), тело в `#post-body`, «Обсудить», `author-box.tsx`, «По теме» (`relatedCards`: явные `related`, затем та же тема). Подписка — `BlogFooter` → `SubscribeBlock`.
 - Стили оболочки — `components/blog/blog-shell.module.css` на токенах темы. Общий chrome и `hub/` не трогаются; подписи оболочки живут в `lib/blog-strings.ts`, а не в `lib/dictionaries.ts` (тот — копия hub).
 
+### Две колонки, FAQ, автор, меню «О нас» (с 2026-12-01)
+- **Пост ≥1024px** — две колонки (`.postGrid` в `blog-shell.module.css`): текст 680px + липкая колонка «На странице» (подсветка активного раздела, `activeSectionId`) и «Обсудить». Ниже 1024px — одна колонка.
+- **FAQ:** `Post.faq?: {q,a}[]` (EN — `en.faq`, RU-вопросы в EN не попадают); секция `post-faq.tsx` стоит внутри `#post-body` (входит в «На странице»), `FAQPage` JSON-LD — `buildFaqJsonLd`. Пусто — ничего не выводится. У трёх новейших постов черновые FAQ (`// DRAFT FAQ`) — владелец ревьюит.
+- **Автор:** заголовок «Об авторе / About the author», имя — ссылка на `/about/team/` (`/en/about/team/`), страница живёт в `hub/`.
+- **Меню «О нас»:** shared chrome — `components/about-menu.tsx`, `about-menu.module.css`, `lib/about-menu.ts` идентичны копиям в `hub/` (тест `hub/lib/about-menu.test.ts` ловит расхождение). Страницы `/about/`, `/about/team/`, `/contact/`, `/book/` (+ `/en/`) — в `hub/` (`lib/about.ts`, `components/about-pages.tsx`).
+- **/book/:** запись — Google Calendar appointment schedule в iframe (`BOOKING.embedUrl`, форма `?gv=true`; короткая ссылка `calendar.app.google` отдаёт `X-Frame-Options: SAMEORIGIN` и не встраивается). Notion Calendar не используется: его страница запрещает встраивание. Отзывы — заглушка до наполнения владельцем.
+- **Favicon:** `metadata.icons.icon = '/icon.svg'` (файл отдаёт hub после merge-blog).
+
 ## Письмо из постов (listmonk, с 2026-12-01)
 Выпуск = `newsletter/issue.<ru|en>.json` (номер, дата, прехедер, лид-пост, до 3 цифр, 4 «ещё из блога», приписка) + реестр постов. Все slug проверяются по `lib/posts.ts`; для EN у поста обязан быть `en`-блок.
 ```bash

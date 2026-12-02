@@ -27,6 +27,8 @@ const themeScript = `(function(){try{` +
 export const metadata: Metadata = {
   title: 'Александр Мамаев — AI builder, vibe coder, coach',
   description: 'Курсы по vibe-кодингу и услуги агентского инжиниринга для бизнеса',
+  // у hub иконку подбирает Next по app/icon.svg; в блоге файла нет, а /icon.svg отдаёт hub после merge-blog
+  icons: { icon: '/icon.svg' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

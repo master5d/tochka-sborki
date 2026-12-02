@@ -1,8 +1,9 @@
 // SHARED CHROME — mirror of hub/components/site-header.tsx. Keep in sync; see docs/superpowers/specs/2026-06-02-blog-split-design.md
 import { ThemeToggle } from '@/components/theme-toggle'
 import { HeaderLangSwitch } from '@/components/header-lang-switch'
+import { AboutMenu } from '@/components/about-menu'
 
-/** Thin top bar: wordmark home-link + EN/RU switch + theme toggle. */
+/** Thin top bar: wordmark home-link + About menu + EN/RU switch + theme toggle. */
 export function SiteHeader() {
   return (
     <header
@@ -21,6 +22,7 @@ export function SiteHeader() {
         zIndex: 1000, // Force topmost layer
       }}
     >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', minWidth: 0 }}>
       <a
         href="/"
         style={{
@@ -33,6 +35,8 @@ export function SiteHeader() {
       >
         mamaev.coach
       </a>
+      <AboutMenu />
+      </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
         <HeaderLangSwitch />
         <ThemeToggle />

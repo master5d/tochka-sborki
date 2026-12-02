@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Post } from './posts'
-import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards, toCardData, resolveTopic } from './blog-shell'
+import { parseTopic, filterByTopic, splitLatest, availableTopics, buildToc, relatedCards, toCardData, resolveTopic, activeSectionId, buildFaqJsonLd } from './blog-shell'
 
 const f = (slug: string, over: Partial<Post> = {}): Post => ({
   slug, title: slug, description: 'x', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
@@ -128,5 +128,35 @@ describe('buildToc with ids already in the document', () => {
   })
   it('taken ids and duplicates compose', () => {
     expect(buildToc(['Setup', 'Setup'], new Set(['setup'])).map(t => t.id)).toEqual(['setup-2', 'setup-3'])
+  })
+})
+
+describe('activeSectionId', () => {
+  const tops = [{ id: 'a', top: -300 }, { id: 'b', top: 40 }, { id: 'c', top: 600 }]
+  it('empty list → null', () => {
+    expect(activeSectionId([], 100)).toBeNull()
+  })
+  it('before the first heading → null', () => {
+    expect(activeSectionId([{ id: 'a', top: 500 }], 100)).toBeNull()
+  })
+  it('picks the last heading at or above the offset', () => {
+    expect(activeSectionId(tops, 100)).toBe('b')
+    expect(activeSectionId(tops, 40)).toBe('b')
+  })
+  it('after the last heading → last id', () => {
+    expect(activeSectionId(tops, 9999)).toBe('c')
+  })
+})
+
+describe('buildFaqJsonLd', () => {
+  it('empty → null', () => {
+    expect(buildFaqJsonLd([])).toBeNull()
+  })
+  it('builds a schema.org FAQPage', () => {
+    const j = buildFaqJsonLd([{ q: 'Q1', a: 'A1' }, { q: 'Q2', a: 'A2' }]) as Record<string, any>
+    expect(j['@context']).toBe('https://schema.org')
+    expect(j['@type']).toBe('FAQPage')
+    expect(j.mainEntity).toHaveLength(2)
+    expect(j.mainEntity[0]).toEqual({ '@type': 'Question', name: 'Q1', acceptedAnswer: { '@type': 'Answer', text: 'A1' } })
   })
 })

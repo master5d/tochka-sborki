@@ -106,3 +106,20 @@ export function toCardData(post: Post, locale: Locale): CardData {
     cover: r.cover,
   }
 }
+
+/** Активный раздел содержания: последний заголовок, чей верх не ниже offset. Нет такого — null. */
+export function activeSectionId(tops: { id: string; top: number }[], offset: number): string | null {
+  let active: string | null = null
+  for (const t of tops) if (t.top <= offset) active = t.id
+  return active
+}
+
+/** schema.org FAQPage из пар вопрос-ответ; пусто — null (JSON-LD не выводится). */
+export function buildFaqJsonLd(faq: { q: string; a: string }[]): Record<string, unknown> | null {
+  if (faq.length === 0) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(i => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  }
+}
