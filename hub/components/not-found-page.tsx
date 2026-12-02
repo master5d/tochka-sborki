@@ -19,7 +19,7 @@ export function NotFoundPage() {
         @keyframes nf-b { 0%,100%{clip-path:inset(0 0 0 0);transform:translate(0)} 93%{clip-path:inset(50% 0 20% 0);transform:translate(-4px,2px)} 96%{clip-path:inset(10% 0 60% 0);transform:translate(4px,-2px)} }
         .nf-404 { position: relative; display: inline-block; animation: nf-skew 5s 1; }
         .nf-404::before, .nf-404::after { content: attr(data-text); position: absolute; inset: 0; }
-        .nf-404::before { color: crimson; animation: nf-r 5s 1; mix-blend-mode: screen; }
+        .nf-404::before { color: var(--glitch-red); animation: nf-r 5s 1; mix-blend-mode: screen; }
         .nf-404::after { color: var(--text-accent); animation: nf-b 5s 1; mix-blend-mode: screen; }
         @media (prefers-reduced-motion: reduce) {
           .nf-404, .nf-404::before, .nf-404::after { animation: none; }

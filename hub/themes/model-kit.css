@@ -39,6 +39,7 @@
   --section-label-size: var(--text-xs);   /* было 0.7rem = 11.2px — вне шкалы */
   --number-size: clamp(5rem, 14vw, 11rem);
   --section-gap: 5rem;
+  --glitch-red: #ff2a50; /* красный канал глитча 404 (токен вместо литерала в разметке) */
   --accent-line: 3px solid var(--text-accent);
   --content-max: 1100px;
 

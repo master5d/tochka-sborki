@@ -39,7 +39,9 @@ export function HeroLoop({ pauseLabel, playLabel }: { pauseLabel: string; playLa
   const toggle = () => {
     const v = video.current
     if (!v) return
-    if (v.paused) { void v.play(); setPaused(false) } else { v.pause(); setPaused(true) }
+    if (v.paused) {
+      v.play().then(() => setPaused(false)).catch(() => setPaused(true)) // политика автоплея/энергосбережения может отказать
+    } else { v.pause(); setPaused(true) }
   }
 
   return (
@@ -63,7 +65,7 @@ export function HeroLoop({ pauseLabel, playLabel }: { pauseLabel: string; playLa
         )}
       </div>
       {active && (
-        <button type="button" className="nl-loop__toggle" onClick={toggle} aria-pressed={paused}>
+        <button type="button" className="nl-loop__toggle" onClick={toggle}>
           {paused ? playLabel : pauseLabel}
         </button>
       )}
