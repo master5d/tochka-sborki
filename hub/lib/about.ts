@@ -247,9 +247,9 @@ export function getAbout(locale: Locale): AboutContent {
   return CONTENT[locale]
 }
 
-export type PageKey = 'about' | 'team' | 'contact' | 'book' | 'intent'
+export type PageKey = 'about' | 'team' | 'contact' | 'book' | 'intent' | 'colab'
 
-const PATHS: Record<PageKey, string> = { about: '/about/', team: '/about/team/', contact: '/contact/', book: '/book/', intent: '/intent/' }
+const PATHS: Record<PageKey, string> = { about: '/about/', team: '/about/team/', contact: '/contact/', book: '/book/', intent: '/intent/', colab: '/colab/' }
 
 const META: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
   about: {
@@ -267,6 +267,10 @@ const META: Record<PageKey, Record<Locale, { title: string; description: string 
   intent: {
     ru: { title: 'Intent — зачем существует лаба — mamaev.coach', description: 'Публичный пересказ намерения лаборатории: зачем она существует, куда движется, что не должно ухудшаться и что побеждает при конфликте.' },
     en: { title: 'Intent — why the lab exists — mamaev.coach', description: 'A public retelling of the lab’s intent: why it exists, where it is heading, what must not get worse and what wins in a conflict.' },
+  },
+  colab: {
+    ru: { title: 'Colab — агентский инжиниринг — mamaev.coach', description: 'Проектирую и собираю production agent-системы: аудит и спецификация, сборка, embedded-инженер, Practice OS для частной практики.' },
+    en: { title: 'Colab — agent engineering — mamaev.coach', description: 'I design and build production agent systems: audit and spec, build and ship, embedded engineer, Practice OS for private practice.' },
   },
   book: {
     ru: { title: 'Забронировать звонок — mamaev.coach', description: 'Бесплатный звонок на 30 минут в Google Meet: разберём задачу и где в ней может помочь AI.' },

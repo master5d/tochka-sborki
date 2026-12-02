@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { aboutMenuLinks, EMAIL, getAbout, TELEGRAM_URL } from '@/lib/about'
 import { getNeolab } from '@/lib/neolab'
 import { getIntent } from '@/lib/intent'
+import { getColab } from '@/lib/colab'
 import type { Locale } from '@/lib/dictionaries'
 import { BookingEmbed } from '@/components/booking-embed'
 import { ContactForm } from '@/components/contact-form'
@@ -286,6 +287,69 @@ export function IntentPage({ locale }: { locale: Locale }) {
         <a href={links.company[0].href} style={ghost}>{t.aboutCta}</a>
         <a href={links.book} style={cta}>{t.bookCta}</a>
       </div>
+    </Page>
+  )
+}
+
+export function ColabPage({ locale }: { locale: Locale }) {
+  const t = getColab(locale)
+  return (
+    <Page wide>
+      <p style={eyebrow}>{t.eyebrow}</p>
+      <h1 style={{ ...h1, marginTop: '0.5rem' }}>
+        {t.titleLines.map(l => (
+          <span key={l} style={{ display: 'block' }}>{l}</span>
+        ))}
+      </h1>
+      <p style={lead}>
+        {t.subtitleLead}
+        <strong style={{ color: 'var(--text-primary)' }}>{t.subtitleBold}</strong>
+        {t.subtitleTail}
+      </p>
+      <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: '1.75rem 0 0' }}>
+        <a href={t.contact.mailto} style={cta}>{t.ctaPrimary}</a>
+        <a href={t.ctaSecondary.href} style={ghost}>{t.ctaSecondary.label}</a>
+      </p>
+
+      <section style={{ marginTop: '3.5rem' }} aria-labelledby="colab-services">
+        <p style={eyebrow}>{t.servicesLabel}</p>
+        <h2 id="colab-services" style={{ ...h2, margin: '0.5rem 0 1.25rem' }}>{t.servicesHeading}</h2>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))' }}>
+          {t.services.map(s => (
+            <li key={s.label} style={card}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{s.label}</span>
+              <h3 style={{ margin: '0.25rem 0 0.5rem', fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>{s.title}</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>{s.body}</p>
+              <p style={{ margin: '0.75rem 0 0', color: 'var(--text-primary)', fontSize: 'var(--text-sm)' }}>{s.deliverable}</p>
+              <p style={{ margin: '0.25rem 0 0', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)' }}>{s.duration}</p>
+              {s.href && s.hrefLabel ? (
+                <p style={{ margin: '0.75rem 0 0' }}>
+                  <a href={s.href} style={{ color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{s.hrefLabel}</a>
+                </p>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section style={{ marginTop: '3.5rem', borderTop: '1px solid var(--border-color)', paddingTop: '2rem' }} aria-labelledby="colab-process">
+        <p style={eyebrow}>{t.processLabel}</p>
+        <h2 id="colab-process" style={{ ...h2, margin: '0.5rem 0 1.25rem' }}>{t.processHeading}</h2>
+        <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))' }}>
+          {t.process.map(([n, text]) => (
+            <li key={n} style={card}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{n}</span>
+              <p style={{ margin: '0.25rem 0 0', color: 'var(--text-primary)', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section style={{ marginTop: '3.5rem', ...card }} aria-labelledby="colab-contact">
+        <h2 id="colab-contact" style={{ ...h2, margin: '0 0 0.5rem' }}>{t.contact.heading}</h2>
+        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 1.25rem' }}>{t.contact.body}</p>
+        <a href={t.contact.mailto} style={cta}>{t.contact.cta}</a>
+      </section>
     </Page>
   )
 }
