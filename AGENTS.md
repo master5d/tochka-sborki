@@ -72,5 +72,6 @@ mc_hub/                   — корень монорепо
 cd hub  && npm test      # vitest
 cd blog && npm test
 npm run build            # в hub/ и blog/: next build; «зелёная сборка» = страница реально существует
+node scripts/merge-blog.mjs # из КОРНЯ репо (не из hub/): после обоих build, собирает blog/out в hub/out; проверять страницы в hub/out
 ```
 Дизайн — `lint-design` и `test-identity.ps1` из NAUTILUS/core/desops (см. `AGENTS.md` «Дизайн-контур»).
