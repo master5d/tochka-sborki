@@ -38,13 +38,13 @@
 |-------|---------|--------|
 | `hub/` | Личный лендинг + магазин + events + care | `mamaev.coach` (CF Pages `mamaev-coach-hub`) |
 | `blog/` | Блог — отдельный Next-апп, при деплое мёржится в `hub/out` | `mamaev.coach/blog/*` (тот же CF-проект) |
-| `mentor/` | B2B agent-engineering | `mentor.mamaev.coach` (CF Pages `mamaev-coach-mentor`) |
+| `redirects/mentor/` | редирект припаркованного сабдомена (оффер переехал на `/colab/`) | `mentor.mamaev.coach` → `mamaev.coach` (CF Pages `mamaev-coach-mentor`) |
 | `feedback/` | Triage-конвейер: `feedback.jsonl` + `board.canvas` (skill `/triage`) | — |
 | `docs/superpowers/` | Spec'ы и планы (brainstorming, writing-plans) | — |
 | `skills/` | Claude Code skills | — |
 
 ## Деплой
 
-Автоматический через GitHub Actions (`.github/workflows/deploy.yml`): `git push main` → 2 job'а по path-фильтрам (`deploy-hub` = blog + hub, `deploy-mentor`) → CF Pages. Все сборки на Node 24.
+Автоматический через GitHub Actions (`.github/workflows/deploy.yml`): `git push main` → 2 job'а по path-фильтрам (`deploy-hub` = blog + hub, `deploy-mentor` = редирект) → CF Pages. Все сборки на Node 24.
 
 > Структура и конвенции репо для AI-ассистентов — в [`AGENTS.md`](./AGENTS.md).

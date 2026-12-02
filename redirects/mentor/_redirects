@@ -1,0 +1,4 @@
+# mentor.mamaev.coach упразднён (2026-12-02): оффер живёт на https://mamaev.coach/colab/.
+# Сабдомен припаркован под будущие лендинги; пока всё уходит на главную. Порядок важен: сначала /en/*.
+/en/* https://mamaev.coach/en/ 301
+/* https://mamaev.coach/ 301
