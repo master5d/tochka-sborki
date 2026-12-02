@@ -21,7 +21,7 @@ export function HeaderLangSwitch() {
   return (
     <Link
       href={href}
-      aria-label={isEn ? 'Switch to Russian' : 'Переключить на английский'}
+      aria-label={`${label}, ${isEn ? 'switch to Russian' : 'переключить на английский'}`}
       style={{
         fontFamily: 'var(--font-mono)',
         fontSize: 'var(--text-xs)',

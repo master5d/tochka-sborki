@@ -21,7 +21,7 @@ export function HeaderNav() {
   const t = getNeolab(isEn ? 'en' : 'ru')
   return (
     <div className="nl-head">
-      <a href={`${base}/`} className="nl-head__mark" aria-label="mamaev.coach — home">
+      <a href={`${base}/`} className="nl-head__mark" aria-label={`${t.mark.name} ${t.mark.sub} — ${isEn ? 'home' : 'на главную'}`}>
         <span>{t.mark.name}</span>
         <span className="nl-head__sub">{t.mark.sub}</span>
       </a>
