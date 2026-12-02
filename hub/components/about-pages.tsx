@@ -51,8 +51,8 @@ function Page({ children, wide }: { children: ReactNode; wide?: boolean }) {
   )
 }
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section style={{ marginTop: '3rem' }}>
+const Section = ({ title, children, reveal }: { title: string; children: ReactNode; reveal?: boolean }) => (
+  <section className={reveal ? 'nl-reveal' : undefined} style={{ marginTop: '3rem' }}>
     <h2 style={{ ...h2, margin: '0 0 1rem' }}>{title}</h2>
     {children}
   </section>
@@ -79,7 +79,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <a href={links.book} style={ghost}>{t.bookCta}</a>
       </div>
 
-      <Section title={n.principles.label}>
+      <Section reveal title={n.principles.label}>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))' }}>
           {n.principles.items.map(p => (
             <li key={p.title} style={card}>
@@ -90,7 +90,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </ul>
       </Section>
 
-      <Section title={`${n.record.label} · ${n.record.range}`}>
+      <Section reveal title={`${n.record.label} · ${n.record.range}`}>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(11rem, 1fr))' }}>
           {n.record.stats.map(st => (
             <li key={st.label} style={card}>
@@ -102,7 +102,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </ul>
       </Section>
 
-      <Section title={n.projects.label}>
+      <Section reveal title={n.projects.label}>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
           {n.projects.items.map(p => (
             <li key={p.slug} style={card}>
@@ -117,7 +117,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <p style={{ margin: '1rem 0 0' }}><a href={projectsHref} style={{ color: 'var(--text-accent)' }}>{t.projectsCta}</a></p>
       </Section>
 
-      <Section title={`${n.operator.label}: ${n.operator.heading}`}>
+      <Section reveal title={`${n.operator.label}: ${n.operator.heading}`}>
         {n.operator.paragraphs.map(p => <p key={p} style={{ ...body, marginBottom: '0.75rem' }}>{p}</p>)}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
           <a href={links.team} style={ghost}>{t.teamCta}</a>

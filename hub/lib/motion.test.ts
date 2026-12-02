@@ -81,3 +81,47 @@ describe('hover, menu, cursor, 404 on tokens (finite, WCAG 2.2.2)', () => {
     expect(hub('components/theme-cycle.tsx')).not.toContain('startViewTransition')
   })
 })
+
+describe('hero entrance and section reveal (CSS only; reading pages stay calm)', () => {
+  const neolab = hub('themes/neolab.css')
+  const pages = hub('components/about-pages.tsx')
+  const fn = (name: string, next: string) => pages.slice(pages.indexOf(`export function ${name}`), pages.indexOf(`export function ${next}`))
+  it('keyframes nl-rise (transform) and nl-fade (opacity only) exist', () => {
+    expect(neolab).toMatch(/@keyframes nl-rise \{[^}]*translateY\(var\(--motion-distance-lg\)\)/)
+    expect(neolab).toMatch(/@keyframes nl-fade \{[^}]*opacity/)
+  })
+  it('hero children enter with hero tokens and capped stagger; reduce uses nl-fade', () => {
+    expect(neolab).toContain('var(--motion-duration-hero)')
+    expect(neolab).toContain('var(--motion-ease-hero)')
+    expect(neolab).toMatch(/min\(calc\(var\(--motion-stagger\) \* \d\), var\(--motion-stagger-cap\)\)/)
+    const reduceAt = neolab.lastIndexOf('prefers-reduced-motion: reduce')
+    expect(neolab.slice(reduceAt)).toContain('nl-fade')
+  })
+  it('.nl-reveal uses view() timeline only under @supports and no-preference', () => {
+    const at = neolab.indexOf('.nl-reveal')
+    expect(at).toBeGreaterThan(-1)
+    const mediaAt = neolab.lastIndexOf('prefers-reduced-motion: no-preference', at)
+    const supportsAt = neolab.lastIndexOf('@supports (animation-timeline: view())', at)
+    expect(mediaAt).toBeGreaterThan(-1)
+    expect(supportsAt).toBeGreaterThan(mediaAt) // @supports вложен в no-preference
+    expect(neolab).toContain('animation-timeline: view()')
+  })
+  it('home sections and the About page reveal; reading pages do not', () => {
+    expect(hub('components/neolab/neolab-home.tsx')).toContain('nl-reveal')
+    expect(hub('components/neolab/projects-index.tsx')).toContain('nl-reveal')
+    expect(fn('AboutPage', 'TeamPage')).toContain('reveal')
+    expect(fn('TeamPage', 'ContactPage')).not.toMatch(/reveal/)
+    expect(fn('ContactPage', 'BookPage')).not.toMatch(/reveal/)
+    expect(fn('BookPage', 'IntentPage')).not.toMatch(/reveal/)
+    expect(pages.slice(pages.indexOf('export function IntentPage'))).not.toMatch(/reveal/)
+  })
+  it('blog post body and layout carry no nl-reveal; only title and takeaways rise', () => {
+    const layout = blog('components/blog/post-layout.tsx')
+    expect(layout).not.toContain('nl-reveal')
+    expect(layout).toContain('styles.rise')
+    const css = blog('components/blog/blog-shell.module.css')
+    const at = css.indexOf('.rise')
+    expect(at).toBeGreaterThan(-1)
+    expect(css.slice(Math.max(0, at - 200), at)).toContain('prefers-reduced-motion: no-preference')
+  })
+})

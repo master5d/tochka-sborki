@@ -31,6 +31,12 @@ COUNT_TRANSFORM = """() => document.getAnimations().filter(a => {
 }).length"""
 
 
+ACTIVE = """() => document.getAnimations().filter(a => {
+  const p = a.effect.getComputedTiming().progress;
+  return p !== null && p > 0 && p < 1;
+}).length"""  # анимации, реально идущие в кадре (не заполненные scroll-driven вне диапазона)
+
+
 def js_gzip_bytes():
     total = 0
     for p in OUT_DIR.rglob("*.js"):
@@ -57,7 +63,7 @@ def run_once(browser, base, path, theme, vp, mode):
     while y < height:
         page.evaluate(f"window.scrollTo(0, {y})")
         page.wait_for_timeout(120)
-        anim_max = max(anim_max, page.evaluate("document.getAnimations().length"))
+        anim_max = max(anim_max, page.evaluate(ACTIVE))
         y += h // 2
     page.evaluate("window.scrollTo(0, 0)")
     reduce_transform = page.evaluate(COUNT_TRANSFORM) if mode == "reduce" else None
@@ -91,7 +97,7 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="msedge")
             for path in PAGES:
-                if a.only and a.only not in path:
+                if a.only and path not in a.only.split(","):
                     continue
                 for theme in THEMES:
                     for vp in VIEWPORTS:
