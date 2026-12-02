@@ -240,11 +240,22 @@
   color: var(--text-secondary);
 }
 .nl-head__nav a:hover, .nl-head__nav a[aria-current="page"] { color: var(--text-accent); opacity: 1; }
-@media (max-width: 640px) {
-  .nl-head__sub { display: none; }
-  /* No room beside EN + theme toggle at phone width: sections are reached from
-     the page itself (hero CTA, project cards, back links). */
+.nl-subnav { display: none; }
+@media (max-width: 640px) { .nl-head__sub { display: none; } }
+@media (max-width: 899px) {
+  /* Ниже 900px шесть разделов не помещаются в одну строку рядом с «О нас», EN и темой: они уходят
+     второй строкой липкой шапки, одной прокручиваемой полосой (HeaderSubnav). */
   .nl-head__nav { display: none; }
+  .nl-subnav {
+    display: flex; flex: 1 0 100%; gap: 1.25rem; overflow-x: auto; scrollbar-width: none;
+    padding: 0.15rem 0 0.2rem; margin: 0 -1.5rem; padding-inline: 1.5rem; /* до краёв экрана, под gutter шапки */
+  }
+  .nl-subnav::-webkit-scrollbar { display: none; }
+  .nl-subnav a {
+    flex: none; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-secondary); padding: 0.35rem 0;
+  }
+  .nl-subnav a:hover, .nl-subnav a[aria-current="page"] { color: var(--text-accent); opacity: 1; }
 }
 
 /* ── Движение: hero-появление и reveal разделов (токены — themes/motion.css) ── */
