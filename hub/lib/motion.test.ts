@@ -72,7 +72,14 @@ describe('hover, menu, cursor, 404 on tokens (finite, WCAG 2.2.2)', () => {
   it('about-menu applies panelIn only for pointer-opened menu', () => {
     const tsx = hub('components/about-menu.tsx')
     expect(tsx).toContain('styles.panelIn')
-    expect(tsx).toContain('byPointer')
+    expect(tsx).toContain('animateIn')
+  })
+  it('about-menu does not read a ref during render and tells mouse from touch/keyboard', () => {
+    const tsx = hub('components/about-menu.tsx')
+    expect(tsx).not.toContain('byPointer') // ref читался в render (React 19 purity)
+    expect(tsx).toMatch(/useState\(false\)[^\n]*animateIn|animateIn[^\n]*useState\(false\)/)
+    expect(tsx).toContain("pointerType === 'mouse'") // e.detail>0 истинно и для тапа
+    expect(tsx).not.toMatch(/e\.detail\s*>\s*0\s*\)?\s*\n?\s*(?:setAnimateIn|byPointer)/)
   })
   it('theme switch crossfades colours on html under no-preference, without a view-transition', () => {
     const at = motion.indexOf('prefers-reduced-motion: no-preference')
@@ -150,5 +157,23 @@ describe('hero art must not become the LCP on narrow screens', () => {
   it('.nl-hero__loop is hidden at max-width 720px (poster was the LCP: 2.0s → 5.3s on slow 3G)', () => {
     const css = hub('themes/neolab.css')
     expect(css).toMatch(/@media \(max-width: 720px\) \{\s*\.nl-hero__loop \{ display: none; \}/)
+  })
+})
+describe('review minors (2026-12-02)', () => {
+  it('404 glitch red channel is a token, not a literal colour', () => {
+    const nf = hub('components/not-found-page.tsx')
+    expect(nf).not.toMatch(/color:\s*crimson/)
+    expect(nf).toContain('var(--glitch-red)')
+    expect(hub('themes/model-kit.css')).toMatch(/--glitch-red:\s*#/)
+  })
+  it('site-header old snapshot is hidden and new one does not animate (no overlap blur)', () => {
+    expect(motion).toContain('::view-transition-old(site-header) { display: none; }')
+    expect(motion).toContain('::view-transition-new(site-header) { animation: none; }')
+  })
+  it('hero loop: play() rejection is handled and the toggle label is not double-announced', () => {
+    const tsx = hub('components/neolab/hero-loop.tsx')
+    expect(tsx).not.toContain('void v.play()')
+    expect(tsx).toContain('.catch(')
+    expect(tsx).not.toContain('aria-pressed')
   })
 })
