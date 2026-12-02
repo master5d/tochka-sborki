@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTheme } from '@/components/theme-provider'
 import { nextTheme, themeButtonText } from '@/lib/theme-cycle'
+import { withThemeTransition } from '@/lib/page-motion'
 
 const buttonStyle: CSSProperties = {
   display: 'inline-flex',
@@ -32,7 +33,7 @@ export function ThemeToggle() {
 
   const { glyph, label } = themeButtonText(locale, pref)
   return (
-    <button type="button" aria-label={label} title={label} onClick={() => setPref(nextTheme(pref))} style={buttonStyle}>
+    <button type="button" aria-label={label} title={label} onClick={() => withThemeTransition(() => setPref(nextTheme(pref)))} style={buttonStyle}>
       <span aria-hidden="true">{glyph}</span>
     </button>
   )

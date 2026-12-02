@@ -167,7 +167,7 @@ describe('review minors (2026-12-02)', () => {
     expect(hub('themes/model-kit.css')).toMatch(/--glitch-red:\s*#/)
   })
   it('site-header old snapshot is hidden and new one does not animate (no overlap blur)', () => {
-    expect(motion).toContain('::view-transition-old(site-header) { display: none; }')
+    expect(motion).toContain('::view-transition-old(site-header) { display: none; }') // под :root:not(.theme-switching)
     expect(motion).toContain('::view-transition-new(site-header) { animation: none; }')
   })
   it('hero loop: play() rejection is handled and the toggle label is not double-announced', () => {

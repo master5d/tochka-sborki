@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { LangSuggestBanner } from '../components/lang-suggest-banner'
 import { ThemeProvider, MaterialThemeProvider } from '@desops/ui-kit'
+import { PAGEREVEAL_SCRIPT } from '../lib/page-motion'
 import { SiteHeader } from '../components/site-header'
 import './globals.css'
 
@@ -46,6 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${medeoSans.variable} ${medeoMono.variable} ${medeoDisplay.variable} ${medeoSerif.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PAGEREVEAL_SCRIPT }} />
+      </head>
       <body className="bg-background text-on-background min-h-screen">
         {/* attribute ОБЯЗАН быть data-theme: токены в themes/model-kit.css живут в
             [data-theme="dark"]/[data-theme="light"]. С attribute="class" провайдер
