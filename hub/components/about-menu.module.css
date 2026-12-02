@@ -1,0 +1,164 @@
+/* SHARED CHROME — identical copy lives in blog/components/about-menu.module.css. Tokens only. */
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.trigger:hover,
+.trigger[aria-expanded='true'] {
+  color: var(--text-accent);
+}
+
+.trigger:focus-visible,
+.link:focus-visible,
+.button:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+}
+
+.caret {
+  font-size: 0.7em;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1100;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  width: min(44rem, calc(100vw - 2rem));
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+/* невидимый «мост» над панелью: курсор не теряет hover на зазоре под кнопкой */
+.panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.75rem;
+  height: 0.75rem;
+}
+
+.col {
+  min-width: 0;
+}
+
+.colTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.person {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.role {
+  margin: 0.15rem 0 0.9rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.45rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--text-accent);
+  border-color: var(--text-accent);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+
+.link:hover {
+  color: var(--text-accent);
+}
+
+/* карточка «Забронировать»: тёмная в светлой теме и наоборот — инверсия токенов */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.cardTitle {
+  font-weight: 900;
+  font-size: var(--text-base);
+}
+
+.cardNote {
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+
+.cardCta {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 720px) {
+  .panel {
+    position: fixed;
+    top: 3.5rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+}

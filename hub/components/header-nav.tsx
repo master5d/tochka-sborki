@@ -1,6 +1,7 @@
 'use client'
 import { usePathname } from 'next/navigation'
 import { getNeolab } from '@/lib/neolab'
+import { AboutMenu } from '@/components/about-menu'
 
 /** Top-bar wordmark + section nav. Locale comes from the path: the shared
  *  header in app/layout.tsx has no locale prop. Plain <a> on purpose: the home
@@ -28,6 +29,7 @@ export function HeaderNav() {
           </a>
         ))}
       </nav>
+      <AboutMenu />
     </div>
   )
 }
