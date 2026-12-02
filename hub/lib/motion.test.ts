@@ -41,3 +41,43 @@ describe('motion tokens (shared chrome hub+blog)', () => {
     expect(reduceBlock).toContain('--motion-duration-hero: 200ms;')
   })
 })
+
+describe('hover, menu, cursor, 404 on tokens (finite, WCAG 2.2.2)', () => {
+  const neolab = hub('themes/neolab.css')
+  it('.nl-card transition uses motion tokens, no literal 0.4s', () => {
+    const rule = neolab.slice(neolab.indexOf('.nl-card {'), neolab.indexOf('.nl-card:hover'))
+    expect(rule).toContain('var(--motion-duration-ui)')
+    expect(rule).toContain('var(--motion-ease-ui)')
+    expect(rule).not.toContain('0.4s')
+  })
+  it('.nl-cursor blink is finite', () => {
+    const line = neolab.split('\n').find(l => l.startsWith('.nl-cursor {'))!
+    expect(line).toBeDefined()
+    expect(line).not.toContain('infinite')
+  })
+  it('404 glitch runs once per mount, never infinite', () => {
+    const nf = hub('components/not-found-page.tsx')
+    expect(nf).not.toContain('infinite')
+    expect(nf).toMatch(/animation: nf-skew 5s 1/)
+  })
+  it('about-menu panel entry animation lives under no-preference; copies identical', () => {
+    const css = hub('components/about-menu.module.css')
+    const at = css.indexOf('prefers-reduced-motion: no-preference')
+    expect(at).toBeGreaterThan(-1)
+    expect(css.slice(at)).toContain('.panelIn')
+    expect(css.slice(at)).toContain('menuIn')
+    expect(blog('components/about-menu.module.css')).toBe(css)
+    expect(blog('components/about-menu.tsx')).toBe(hub('components/about-menu.tsx'))
+  })
+  it('about-menu applies panelIn only for pointer-opened menu', () => {
+    const tsx = hub('components/about-menu.tsx')
+    expect(tsx).toContain('styles.panelIn')
+    expect(tsx).toContain('byPointer')
+  })
+  it('theme switch crossfades colours on html under no-preference, without a view-transition', () => {
+    const at = motion.indexOf('prefers-reduced-motion: no-preference')
+    expect(at).toBeGreaterThan(-1)
+    expect(motion.slice(at)).toMatch(/html\s*\{[^}]*transition:[^}]*background-color var\(--motion-duration-ui\)/)
+    expect(hub('components/theme-cycle.tsx')).not.toContain('startViewTransition')
+  })
+})

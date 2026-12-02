@@ -32,3 +32,10 @@
     --motion-stagger: 0ms;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Смена темы: мягкий переход цветов, без полноэкранного view-transition */
+  html {
+    transition: background-color var(--motion-duration-ui) var(--motion-ease-ui), color var(--motion-duration-ui) var(--motion-ease-ui);
+  }
+}

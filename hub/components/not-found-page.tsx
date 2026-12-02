@@ -17,10 +17,10 @@ export function NotFoundPage() {
         @keyframes nf-skew { 0%,100%{transform:skewX(0)} 92%{transform:skewX(0)} 94%{transform:skewX(-7deg)} 96%{transform:skewX(5deg)} 98%{transform:skewX(0)} }
         @keyframes nf-r { 0%,100%{clip-path:inset(0 0 0 0);transform:translate(0)} 93%{clip-path:inset(20% 0 30% 0);transform:translate(4px,-2px)} 96%{clip-path:inset(60% 0 10% 0);transform:translate(-4px,2px)} }
         @keyframes nf-b { 0%,100%{clip-path:inset(0 0 0 0);transform:translate(0)} 93%{clip-path:inset(50% 0 20% 0);transform:translate(-4px,2px)} 96%{clip-path:inset(10% 0 60% 0);transform:translate(4px,-2px)} }
-        .nf-404 { position: relative; display: inline-block; animation: nf-skew 5s infinite; }
+        .nf-404 { position: relative; display: inline-block; animation: nf-skew 5s 1; }
         .nf-404::before, .nf-404::after { content: attr(data-text); position: absolute; inset: 0; }
-        .nf-404::before { color: #ff0044; animation: nf-r 5s infinite; mix-blend-mode: screen; }
-        .nf-404::after { color: var(--text-accent); animation: nf-b 5s infinite; mix-blend-mode: screen; }
+        .nf-404::before { color: crimson; animation: nf-r 5s 1; mix-blend-mode: screen; }
+        .nf-404::after { color: var(--text-accent); animation: nf-b 5s 1; mix-blend-mode: screen; }
         @media (prefers-reduced-motion: reduce) {
           .nf-404, .nf-404::before, .nf-404::after { animation: none; }
           .nf-404::before, .nf-404::after { display: none; }

@@ -95,7 +95,7 @@
 }
 .nl-plate__steps span { padding: 0.6rem 0.9rem; }
 .nl-plate__steps span + span { border-left: 1px solid var(--border-color); }
-.nl-cursor { animation: nl-blink 1.1s steps(1) infinite; }
+.nl-cursor { animation: nl-blink 1.1s steps(1) 5; } /* конечный: ~5.5 с, WCAG 2.2.2 */
 @keyframes nl-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nl-cursor { animation: none; } }
 
@@ -118,7 +118,7 @@
   display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: start;
   padding: 1.75rem 1.5rem; color: inherit;
   border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-primary);
-  transition: border-color 0.4s, background-color 0.4s;
+  transition: border-color var(--motion-duration-ui) var(--motion-ease-ui), background-color var(--motion-duration-ui) var(--motion-ease-ui);
 }
 .nl-card:hover { opacity: 1; border-color: var(--text-accent); background: var(--bg-secondary); }
 .nl-card:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }
