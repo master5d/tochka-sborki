@@ -14,7 +14,7 @@ export function ProjectsIndex({ locale }: { locale: Locale }) {
           <div className="nl-wrap" style={{ position: 'relative' }}>
             <div className="nl-meta-row" style={{ marginBottom: 0 }}>
               <span className="nl-label nl-label--accent">{p.label}</span>
-              <span className="nl-label">{t.projects.items.length} / {t.mark.sub}</span>
+              <span className="nl-label">{t.projects.items.length + t.projects.tools.length} / {t.mark.sub}</span>
             </div>
             <h1 className="nl-rule">{p.heading}</h1>
             <p className="nl-lead" style={{ marginTop: '1.5rem' }}>{p.lead}</p>
@@ -24,7 +24,8 @@ export function ProjectsIndex({ locale }: { locale: Locale }) {
           <div className="nl-wrap">
             <span className="nl-label">{p.filterLabel}</span>
             <FieldFilter
-              items={t.projects.items}
+              items={[...t.projects.items, ...t.projects.tools]}
+              closedTag={p.closedTag}
               fieldNames={p.fieldNames}
               label={p.filterLabel}
               allLabel={locale === 'en' ? 'All' : 'Все'}
