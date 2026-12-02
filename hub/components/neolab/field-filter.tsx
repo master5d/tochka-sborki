@@ -9,11 +9,12 @@ interface Props {
   label: string
   allLabel: string
   newTab: string
+  closedTag?: string
 }
 
 /** Filter chips with counts over the project list. Without JS every card is
  *  visible (the initial state is "all"), so the static export stays complete. */
-export function FieldFilter({ items, fieldNames, label, allLabel, newTab }: Props) {
+export function FieldFilter({ items, fieldNames, label, allLabel, newTab, closedTag }: Props) {
   const [field, setField] = useState<ProjectField | 'all'>('all')
   const fields = [...new Set(items.map((p) => p.field))]
   const shown = field === 'all' ? items : items.filter((p) => p.field === field)
@@ -33,7 +34,7 @@ export function FieldFilter({ items, fieldNames, label, allLabel, newTab }: Prop
       </div>
       <div className="nl-projects">
         {shown.map((p) => (
-          <ProjectCard key={p.slug} project={p} fieldName={fieldNames[p.field]} wikiTag="wiki" newTab={newTab} />
+          <ProjectCard key={p.slug} project={p} fieldName={fieldNames[p.field]} wikiTag="wiki" newTab={newTab} closedTag={closedTag} />
         ))}
       </div>
     </>

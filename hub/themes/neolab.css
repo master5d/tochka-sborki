@@ -122,6 +122,7 @@
   transition: border-color var(--motion-duration-ui) var(--motion-ease-ui), background-color var(--motion-duration-ui) var(--motion-ease-ui);
 }
 .nl-card:hover { opacity: 1; border-color: var(--text-accent); background: var(--bg-secondary); }
+.nl-card--closed:hover { border-color: var(--border-color); background: var(--bg-primary); } /* закрытый репо: не ссылка, на hover не светится */
 .nl-card:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 3px; }
 .nl-card__index { font-family: var(--font-mono); font-size: var(--text-xl); color: var(--text-accent); line-height: 1.2; }
 .nl-card__title {

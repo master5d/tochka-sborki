@@ -6,7 +6,7 @@
 // counter. Private lab internals (hosts, paths, sums, positions) never appear.
 import type { Locale } from './dictionaries'
 
-export type ProjectField = 'cooperation' | 'research' | 'education' | 'services' | 'writing'
+export type ProjectField = 'cooperation' | 'research' | 'education' | 'services' | 'writing' | 'tools'
 
 export interface NeolabProject {
   slug: string
@@ -23,6 +23,8 @@ export interface NeolabProject {
   cta: string
   /** Wiki lives on this site. */
   hasWiki?: boolean
+  /** Закрытый репо: карточка без ссылки (href пустой). */
+  closed?: boolean
 }
 
 export interface Stat {
@@ -52,7 +54,8 @@ export interface NeolabContent {
   ascii: { command: string; steps: [string, string, string] }
   fields: string[]
   record: { label: string; range: string; stats: Stat[] }
-  projects: { label: string; count: string; all: string; items: NeolabProject[] }
+  /** items — главная и индекс; tools — только индекс /projects/ (кейсы бывшего mentor). */
+  projects: { label: string; count: string; all: string; items: NeolabProject[]; tools: NeolabProject[] }
   principles: { label: string; items: Principle[] }
   operator: { label: string; heading: string; paragraphs: string[] }
   channel: { label: string; heading: string; body: string; links: { label: string; href: string }[] }
@@ -65,8 +68,115 @@ export interface NeolabContent {
     lead: string
     filterLabel: string
     fieldNames: Record<ProjectField, string>
+    closedTag: string
   }
 }
+
+const TOOLS_RU: NeolabProject[] = [
+  {
+    slug: 'viberuler',
+    index: '06',
+    title: 'VIBERULER',
+    field: 'tools',
+    years: 'опубликованный CLI-инструмент', // у инструментов в этом слоте — тип, а не период
+    blurb: 'Бенчмарк для тех, кто кодит с ИИ: читает локальные транскрипты сессий и считает, как на самом деле шла работа. По умолчанию — ноль сетевых вызовов; при отправке результата показывает точный JSON и спрашивает разрешение. Опубликован в npm, ставится одной командой.',
+    command: '$ TypeScript · npm · CF Worker_',
+    href: 'https://github.com/master5d/viberuler',
+    external: true,
+    cta: 'GitHub ↗',
+  },
+  {
+    slug: 'astrolabe',
+    index: '07',
+    title: 'ASTROLABE',
+    field: 'tools',
+    years: 'мультидвижковый монорепо', // у инструментов в этом слоте — тип, а не период
+    blurb: '16 независимых движков интерпретации под одним зонтиком: детерминированный расчёт отдельно, LLM-объяснение поверх него. Правило governance жёсткое — без найденных источников модель не вызывается вовсе, поэтому система не выдумывает доктрину. Общий RAG-слой и единый шлюз к моделям.',
+    command: '$ Python · RAG (BM25 + bge-m3) · uv-workspace_',
+    href: '',
+    external: false,
+    cta: '',
+    closed: true,
+  },
+  {
+    slug: 'echo',
+    index: '08',
+    title: 'ECHO',
+    field: 'tools',
+    years: 'локальная речь-в-текст', // у инструментов в этом слоте — тип, а не период
+    blurb: 'Двуязычная диктовка, работающая на своём железе: русский и английский, в том числе вперемешку в одной фразе. Распознавание идёт на устройстве и печатает текст прямо в активное приложение — без облака, аккаунта и телеметрии. Windows, macOS, Linux.',
+    command: '$ Whisper/Parakeet · GPU · desktop_',
+    href: 'https://github.com/master5d/Echo',
+    external: true,
+    cta: 'GitHub ↗',
+  },
+  {
+    slug: 'openyoga',
+    index: '09',
+    title: 'OPENYOGA',
+    field: 'tools',
+    years: 'desktop-тьютор по корпусу', // у инструментов в этом слоте — тип, а не период
+    blurb: 'Монорепо вокруг корпуса первоисточников: конвертация в чистый Markdown, типизированный SDK для валидации и поиска, и десктоп-тьютор, который ведёт практику и читает уроки поверх этого корпуса. Работает офлайн; архитектура развязана от конкретной традиции.',
+    command: '$ Tauri v2 · TypeScript · npm-workspaces_',
+    href: '',
+    external: false,
+    cta: '',
+    closed: true,
+  },
+]
+
+const TOOLS_EN: NeolabProject[] = [
+  {
+    slug: 'viberuler',
+    index: '06',
+    title: 'VIBERULER',
+    field: 'tools',
+    years: 'published CLI tool', // у инструментов в этом слоте — тип, а не период
+    blurb: 'A benchmark for people who code with AI: it reads local session transcripts and measures how the work actually went. The default run makes zero network calls; before anything is submitted it prints the exact JSON and asks. Published on npm, one command to run.',
+    command: '$ TypeScript · npm · CF Worker_',
+    href: 'https://github.com/master5d/viberuler',
+    external: true,
+    cta: 'GitHub ↗',
+  },
+  {
+    slug: 'astrolabe',
+    index: '07',
+    title: 'ASTROLABE',
+    field: 'tools',
+    years: 'multi-engine monorepo', // у инструментов в этом слоте — тип, а не период
+    blurb: 'Sixteen independent interpretation engines under one umbrella: deterministic calculation first, LLM explanation on top. The governance rule is strict — with no retrieved sources the model is never called, so the system cannot invent doctrine. Shared RAG layer, single gateway to the models.',
+    command: '$ Python · RAG (BM25 + bge-m3) · uv workspace_',
+    href: '',
+    external: false,
+    cta: '',
+    closed: true,
+  },
+  {
+    slug: 'echo',
+    index: '08',
+    title: 'ECHO',
+    field: 'tools',
+    years: 'local speech-to-text', // у инструментов в этом слоте — тип, а не период
+    blurb: 'Bilingual dictation that runs on your own hardware: Russian and English, including both mixed inside one sentence. Recognition happens on-device and types straight into whatever app is in front of you — no cloud, no account, no telemetry. Windows, macOS, Linux.',
+    command: '$ Whisper/Parakeet · GPU · desktop_',
+    href: 'https://github.com/master5d/Echo',
+    external: true,
+    cta: 'GitHub ↗',
+  },
+  {
+    slug: 'openyoga',
+    index: '09',
+    title: 'OPENYOGA',
+    field: 'tools',
+    years: 'desktop tutor over a corpus', // у инструментов в этом слоте — тип, а не период
+    blurb: 'A monorepo built around a source corpus: conversion into clean Markdown, a typed SDK for validating and querying it, and a desktop tutor that runs practices and reads lessons over that corpus. Works offline; the architecture is decoupled from any single tradition.',
+    command: '$ Tauri v2 · TypeScript · npm workspaces_',
+    href: '',
+    external: false,
+    cta: '',
+    closed: true,
+  },
+]
 
 const PROJECTS_RU: NeolabProject[] = [
   {
@@ -228,7 +338,7 @@ export const neolab: Record<Locale, NeolabContent> = {
         { value: '37', label: 'гипотез на суде', note: 'Реестр Vibe-Street: 8 выжили, 29 — нет. Это проверки, а не доходность.' },
       ],
     },
-    projects: { label: 'Проекты', count: '05', all: 'Все проекты →', items: PROJECTS_RU },
+    projects: { label: 'Проекты', count: '05', all: 'Все проекты →', items: PROJECTS_RU, tools: TOOLS_RU },
     principles: {
       label: 'Как работает лаба',
       items: [
@@ -259,7 +369,8 @@ export const neolab: Record<Locale, NeolabContent> = {
       heading: 'Проекты',
       lead: 'Всё, что лаба показывает наружу. Внутренние контуры — шлюз, память, флот — работают на эти проекты и описаны в них, а не отдельными витринами.',
       filterLabel: 'По полям',
-      fieldNames: { cooperation: 'Кооперация', research: 'Исследование', education: 'Школа', services: 'Услуги', writing: 'Тексты' },
+      fieldNames: { cooperation: 'Кооперация', research: 'Исследование', education: 'Школа', services: 'Услуги', tools: 'Инструменты', writing: 'Тексты' },
+      closedTag: 'закрытый репо',
     },
   },
   en: {
@@ -287,7 +398,7 @@ export const neolab: Record<Locale, NeolabContent> = {
         { value: '37', label: 'hypotheses judged', note: 'Vibe-Street registry: 8 survived, 29 did not. These are verdicts, not returns.' },
       ],
     },
-    projects: { label: 'Projects', count: '05', all: 'All projects →', items: PROJECTS_EN },
+    projects: { label: 'Projects', count: '05', all: 'All projects →', items: PROJECTS_EN, tools: TOOLS_EN },
     principles: {
       label: 'How the lab works',
       items: [
@@ -318,7 +429,8 @@ export const neolab: Record<Locale, NeolabContent> = {
       heading: 'Projects',
       lead: 'Everything the lab shows to the outside. The internal contours — gateway, memory, fleet — serve these projects and are described inside them, not as separate showcases.',
       filterLabel: 'By field',
-      fieldNames: { cooperation: 'Cooperation', research: 'Research', education: 'School', services: 'Services', writing: 'Writing' },
+      fieldNames: { cooperation: 'Cooperation', research: 'Research', education: 'School', services: 'Services', tools: 'Tools', writing: 'Writing' },
+      closedTag: 'private repo',
     },
   },
 }
