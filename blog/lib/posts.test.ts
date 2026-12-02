@@ -238,3 +238,15 @@ describe('draft FAQs of the three newest posts', () => {
     })
   }
 })
+
+describe('Jev committee FAQ answers the day outcome (fact-checked against the post text 2026-12-02)', () => {
+  const p = getPost('komitet-dlya-odnoy-modeli-kak-solo-laboratoriya-za-odin-den-reshala-puskat-li-v')!
+  const outcome = p.faq!.find(f => f.q.startsWith('Чем закончился день'))!
+  it('says the final result: nothing adopted, Jev frozen', () => {
+    expect(outcome.a).toContain('0 внедрений')
+    expect(outcome.a).toContain('заморожен')
+  })
+  it('names the condition to return', () => {
+    expect(outcome.a).toContain('трёхсот')
+  })
+})
