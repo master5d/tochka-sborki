@@ -67,3 +67,7 @@ npm run build   # static export → out/
 npm test        # vitest (lib/posts.test.ts, lib/ai-prompt.test.ts)
 ```
 Полная сборка сайта: собрать blog, затем hub, затем `node ../scripts/merge-blog.mjs` из корня репо.
+
+## Движение (с 2026-12-01)
+
+Токены --motion-* — 	hemes/motion.css (идентичная копия hub). В блоге двигаются только заголовок поста и блок «Главное» (.rise, старт с opacity .35), текст статьи — нет. Переход hub↔blog — cross-document view-transition (@view-transition), шапка названа site-header и остаётся на месте. Под prefers-reduced-motion: reduce — без анимаций.

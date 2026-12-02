@@ -1,0 +1,286 @@
+{
+  "js_gzip_bytes": 767994,
+  "runs": 3,
+  "cases": {
+    "/|light|desktop|motion": {
+      "lcp_ms": 116,
+      "cls": 0.0366,
+      "inp_ms": 24,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/|light|desktop|reduce": {
+      "lcp_ms": 344,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/|light|mobile|motion": {
+      "lcp_ms": 592,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/|light|mobile|reduce": {
+      "lcp_ms": 544,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/|dark|desktop|motion": {
+      "lcp_ms": 116,
+      "cls": 0.0366,
+      "inp_ms": 32,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/|dark|desktop|reduce": {
+      "lcp_ms": 312,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/|dark|mobile|motion": {
+      "lcp_ms": 396,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/|dark|mobile|reduce": {
+      "lcp_ms": 584,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/en/|light|desktop|motion": {
+      "lcp_ms": 112,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/en/|light|desktop|reduce": {
+      "lcp_ms": 352,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/en/|light|mobile|motion": {
+      "lcp_ms": 364,
+      "cls": 0,
+      "inp_ms": 56,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/en/|light|mobile|reduce": {
+      "lcp_ms": 516,
+      "cls": 0,
+      "inp_ms": 64,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/en/|dark|desktop|motion": {
+      "lcp_ms": 112,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/en/|dark|desktop|reduce": {
+      "lcp_ms": 300,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/en/|dark|mobile|motion": {
+      "lcp_ms": 372,
+      "cls": 0,
+      "inp_ms": 56,
+      "anim_max": 2,
+      "reduce_transform": null
+    },
+    "/en/|dark|mobile|reduce": {
+      "lcp_ms": 568,
+      "cls": 0,
+      "inp_ms": 56,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/about/|light|desktop|motion": {
+      "lcp_ms": 104,
+      "cls": 0.0238,
+      "inp_ms": 32,
+      "anim_max": 1,
+      "reduce_transform": null
+    },
+    "/about/|light|desktop|reduce": {
+      "lcp_ms": 288,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/about/|light|mobile|motion": {
+      "lcp_ms": 348,
+      "cls": 0.0891,
+      "inp_ms": 64,
+      "anim_max": 1,
+      "reduce_transform": null
+    },
+    "/about/|light|mobile|reduce": {
+      "lcp_ms": 584,
+      "cls": 0.0888,
+      "inp_ms": 72,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/about/|dark|desktop|motion": {
+      "lcp_ms": 96,
+      "cls": 0.0238,
+      "inp_ms": 32,
+      "anim_max": 1,
+      "reduce_transform": null
+    },
+    "/about/|dark|desktop|reduce": {
+      "lcp_ms": 308,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/about/|dark|mobile|motion": {
+      "lcp_ms": 532,
+      "cls": 0.0891,
+      "inp_ms": 72,
+      "anim_max": 1,
+      "reduce_transform": null
+    },
+    "/about/|dark|mobile|reduce": {
+      "lcp_ms": 496,
+      "cls": 0.0888,
+      "inp_ms": 64,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/intent/|light|desktop|motion": {
+      "lcp_ms": 100,
+      "cls": 0.0237,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/intent/|light|desktop|reduce": {
+      "lcp_ms": 428,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/intent/|light|mobile|motion": {
+      "lcp_ms": 324,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/intent/|light|mobile|reduce": {
+      "lcp_ms": 516,
+      "cls": 0.0888,
+      "inp_ms": 64,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/intent/|dark|desktop|motion": {
+      "lcp_ms": 304,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/intent/|dark|desktop|reduce": {
+      "lcp_ms": 360,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/intent/|dark|mobile|motion": {
+      "lcp_ms": 308,
+      "cls": 0.0888,
+      "inp_ms": 56,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/intent/|dark|mobile|reduce": {
+      "lcp_ms": 492,
+      "cls": 0.0888,
+      "inp_ms": 64,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/blog/assembly-point/|light|desktop|motion": {
+      "lcp_ms": 148,
+      "cls": 0.1433,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/blog/assembly-point/|light|desktop|reduce": {
+      "lcp_ms": 328,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/blog/assembly-point/|light|mobile|motion": {
+      "lcp_ms": 364,
+      "cls": 0.3929,
+      "inp_ms": 48,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/blog/assembly-point/|light|mobile|reduce": {
+      "lcp_ms": 356,
+      "cls": 0.3929,
+      "inp_ms": 40,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/blog/assembly-point/|dark|desktop|motion": {
+      "lcp_ms": 136,
+      "cls": 0.1433,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/blog/assembly-point/|dark|desktop|reduce": {
+      "lcp_ms": 332,
+      "cls": 0,
+      "inp_ms": 32,
+      "anim_max": 0,
+      "reduce_transform": 0
+    },
+    "/blog/assembly-point/|dark|mobile|motion": {
+      "lcp_ms": 360,
+      "cls": 0.3929,
+      "inp_ms": 40,
+      "anim_max": 0,
+      "reduce_transform": null
+    },
+    "/blog/assembly-point/|dark|mobile|reduce": {
+      "lcp_ms": 368,
+      "cls": 0.3929,
+      "inp_ms": 48,
+      "anim_max": 0,
+      "reduce_transform": 0
+    }
+  }
+}
