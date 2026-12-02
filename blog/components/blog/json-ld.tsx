@@ -1,5 +1,6 @@
 import { SITE, localizedPost, langTag, type Post, type Locale } from '@/lib/posts'
 import { getShellStrings } from '@/lib/blog-strings'
+import { buildFaqJsonLd } from '@/lib/blog-shell'
 
 function Ld({ data }: { data: object }) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
@@ -24,6 +25,11 @@ export function BlogPostingLd({ post, locale }: { post: Post; locale: Locale }) 
     ...(post.ogImage ? { image: post.ogImage } : {}),
   }
   return <Ld data={data} />
+}
+
+export function FaqLd({ post, locale }: { post: Post; locale: Locale }) {
+  const data = buildFaqJsonLd(localizedPost(post, locale).faq)
+  return data ? <Ld data={data} /> : null
 }
 
 export function BlogLd({ posts, locale }: { posts: Post[]; locale: Locale }) {

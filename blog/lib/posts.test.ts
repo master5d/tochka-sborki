@@ -219,3 +219,22 @@ describe('faq field', () => {
     expect(localizedPost(p, 'en').faq).toEqual([])
   })
 })
+
+describe('draft FAQs of the three newest posts', () => {
+  const newest = getAllPosts('ru').filter(p => (p.kind ?? 'post') === 'post').slice(0, 3)
+
+  it('has three newest posts', () => {
+    expect(newest).toHaveLength(3)
+  })
+
+  for (const locale of ['ru', 'en'] as const) {
+    it(`${locale}: each translated newest post has 4–5 complete FAQ pairs`, () => {
+      for (const p of newest) {
+        if (locale === 'en' && !p.en) continue
+        const faq = localizedPost(p, locale).faq
+        expect(faq.length, `${locale}/${p.slug}`).toBeGreaterThanOrEqual(4)
+        expect(faq.length, `${locale}/${p.slug}`).toBeLessThanOrEqual(5)
+      }
+    })
+  }
+})

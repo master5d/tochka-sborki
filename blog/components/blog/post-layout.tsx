@@ -5,7 +5,7 @@ import { type Post, SITE, getAllPosts, localizedPost, type Locale } from '@/lib/
 import { relatedCards, toCardData } from '@/lib/blog-shell'
 import { getShellStrings } from '@/lib/blog-strings'
 import { getDictionary } from '@/lib/dictionaries'
-import { BlogPostingLd } from './json-ld'
+import { BlogPostingLd, FaqLd } from './json-ld'
 import { BlogFooter } from './blog-footer'
 import { ReadWithAI } from './read-with-ai'
 import { ReadWithAIDock } from './read-with-ai-dock'
@@ -14,6 +14,7 @@ import { PostCover } from './post-cover'
 import { SubscribeBlock } from './subscribe-block'
 import { PostCard } from './post-card'
 import { PostToc } from './post-toc'
+import { PostFaq } from './post-faq'
 import { AuthorBox, TELEGRAM_URL } from './author-box'
 import styles from './blog-shell.module.css'
 
@@ -28,55 +29,71 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
   return (
     <main className={styles.post}>
       <BlogPostingLd post={post} locale={locale} />
+      <FaqLd post={post} locale={locale} />
 
-      <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
+      <div className={styles.postGrid}>
+        <div className={styles.postHead}>
+          <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
 
-      <header>
-        {topic && <span className={styles.postTopic}>{topic}</span>}
-        <h1 className={styles.postTitle}>{r.title}</h1>
-        <div className={styles.postMeta}>
-          {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
+          <header>
+            {topic && <span className={styles.postTopic}>{topic}</span>}
+            <h1 className={styles.postTitle}>{r.title}</h1>
+            <div className={styles.postMeta}>
+              {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
+            </div>
+            {(r.cover || topic) && <PostCover topicLabel={topic} cover={r.cover} />}
+          </header>
+
+          {r.takeaways.length > 0 && (
+            <section className={styles.box} aria-label={s.keyTakeaways}>
+              <p className={styles.boxLabel}>{s.keyTakeaways}</p>
+              <ul className={styles.boxList}>
+                {r.takeaways.map((t, i) => <li key={`${i}-${t}`}>{t}</li>)}
+              </ul>
+            </section>
+          )}
         </div>
-        {(r.cover || topic) && <PostCover topicLabel={topic} cover={r.cover} />}
-      </header>
 
-      {r.takeaways.length > 0 && (
-        <section className={styles.box} aria-label={s.keyTakeaways}>
-          <p className={styles.boxLabel}>{s.keyTakeaways}</p>
-          <ul className={styles.boxList}>
-            {r.takeaways.map((t, i) => <li key={`${i}-${t}`}>{t}</li>)}
-          </ul>
-        </section>
-      )}
+        <aside className={styles.postAside}>
+          <PostToc containerId="post-body" label={s.onThisPage} />
+          <section className={`${styles.discuss} ${styles.discussAside}`} aria-label={s.discussLabel}>
+            <p className={styles.sectionLabel}>{s.discussLabel}</p>
+            <a className={styles.discussCta} href={TELEGRAM_URL} target="_blank" rel="noopener">{s.discussCta}</a>
+          </section>
+        </aside>
 
-      <PostToc containerId="post-body" label={s.onThisPage} />
+        <div className={styles.postBody}>
+          <div id="post-body">
+            {children}
+            <PostFaq faq={r.faq} label={s.faqLabel} />
+          </div>
 
-      <div id="post-body">{children}</div>
+          <ReadWithAI url={r.url} title={r.title} />
 
-      <ReadWithAI url={r.url} title={r.title} />
+          <SubscribeBlock locale={locale} />
 
-      <SubscribeBlock locale={locale} />
+          <section className={`${styles.discuss} ${styles.discussInline}`} aria-label={s.discussLabel}>
+            <p className={styles.sectionLabel}>{s.discussLabel}</p>
+            <a className={styles.discussCta} href={TELEGRAM_URL} target="_blank" rel="noopener">{s.discussCta}</a>
+          </section>
 
-      <section className={styles.discuss} aria-label={s.discussLabel}>
-        <p className={styles.sectionLabel}>{s.discussLabel}</p>
-        <a className={styles.discussCta} href={TELEGRAM_URL} target="_blank" rel="noopener">{s.discussCta}</a>
-      </section>
+          <AuthorBox locale={locale} />
 
-      <AuthorBox locale={locale} />
+          {related.length > 0 && (
+            <section className={styles.related}>
+              <h2 className={styles.sectionLabel}>{d.blog.relatedLabel}</h2>
+              <ul className={styles.relatedGrid}>
+                {related.map(item => (
+                  <li key={item.slug}><PostCard item={item} locale={locale} headingLevel={3} /></li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-      {related.length > 0 && (
-        <section className={styles.related}>
-          <h2 className={styles.sectionLabel}>{d.blog.relatedLabel}</h2>
-          <ul className={styles.relatedGrid}>
-            {related.map(item => (
-              <li key={item.slug}><PostCard item={item} locale={locale} headingLevel={3} /></li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <div className={styles.discuss}>
-        <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
+          <div className={styles.discuss}>
+            <Link href={blogHome} className={styles.backLink}>{d.blog.backToBlog}</Link>
+          </div>
+        </div>
       </div>
 
       <BlogFooter locale={locale} withSubscribe={false} />
