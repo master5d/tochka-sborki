@@ -227,13 +227,6 @@ export function BookPage({ locale }: { locale: Locale }) {
         </ol>
       </Section>
 
-      <Section title={t.testimonials.title}>
-        {/* ЗАГЛУШКА: реальные отзывы владельца вносятся сюда позже; выдуманных цитат нет */}
-        <div data-testid="testimonials-placeholder" style={{ ...card, borderStyle: 'dashed', color: 'var(--text-secondary)' }}>
-          {t.testimonials.placeholder}
-        </div>
-      </Section>
-
       <section id="schedule" style={{ marginTop: '3rem', scrollMarginTop: '5rem' }}>
         <h2 style={{ ...h2, margin: '0 0 0.5rem' }}>{t.schedule.title}</h2>
         <p style={{ color: 'var(--text-secondary)', margin: '0 0 1rem' }}>{t.schedule.note}</p>

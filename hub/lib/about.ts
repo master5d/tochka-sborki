@@ -63,7 +63,6 @@ export interface AboutContent {
     cta: string
     facts: { value: string; label: string }[]
     expect: { title: string; items: string[] }
-    testimonials: { title: string; placeholder: string }
     schedule: { title: string; note: string; open: string; fallbackTitle: string; fallbackText: string; iframeTitle: string }
     host: { title: string; text: string; link: string }
     bottom: { title: string; contact: string }
@@ -143,7 +142,6 @@ const CONTENT: Record<Locale, AboutContent> = {
           'Честно говорю, подхожу ли я для этой задачи, и что сделал бы первым шагом.',
         ],
       },
-      testimonials: { title: 'Отзывы', placeholder: 'Отзывы появятся здесь скоро.' },
       schedule: {
         title: 'Выберите время',
         note: 'Время показывается в вашем часовом поясе. После записи придёт приглашение со ссылкой на Google Meet.',
@@ -228,7 +226,6 @@ const CONTENT: Record<Locale, AboutContent> = {
           'I tell you honestly whether I am a fit for it and what I would do first.',
         ],
       },
-      testimonials: { title: 'Testimonials', placeholder: 'Testimonials will appear here soon.' },
       schedule: {
         title: 'Pick a time',
         note: 'Times are shown in your time zone. After booking you get an invite with a Google Meet link.',
