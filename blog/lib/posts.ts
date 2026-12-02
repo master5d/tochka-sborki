@@ -9,7 +9,9 @@ export type Category = 'ai' | 'agents' | 'infra' | 'practice' | 'inner'
 /** Ось фильтра индекса; порядок = порядок pill-кнопок. Подписи — lib/blog-strings.ts. */
 export const CATEGORIES: readonly Category[] = ['ai', 'agents', 'infra', 'practice', 'inner']
 
-export type Localized = { title: string; description: string; readingTime: string; takeaways?: string[] }
+export type FaqItem = { q: string; a: string }
+
+export type Localized = { title: string; description: string; readingTime: string; takeaways?: string[]; faq?: FaqItem[] }
 
 export type Post = {
   slug: string
@@ -28,6 +30,7 @@ export type Post = {
   category?: Category    // тема для фильтра индекса; нет — пост виден только в «Все»
   takeaways?: string[]   // 3–4 пункта «Главное» (RU canon); нет — блок скрыт
   cover?: string         // путь к обложке; нет — типографская обложка
+  faq?: FaqItem[]        // вопросы-ответы в конце поста (RU canon); нет — секция скрыта
   foundryPiece?: number   // Logos Foundry piece id (text canon); CI records the blog distribution by it
 }
 
@@ -287,6 +290,7 @@ export type ResolvedPost = {
   category?: Category
   takeaways: string[]
   cover?: string
+  faq: FaqItem[]
 }
 
 /** All locale-dependent post fields resolved in one place. Falls back to ru canon. */
@@ -304,5 +308,7 @@ export function localizedPost(post: Post, locale: Locale): ResolvedPost {
     // EN не берёт RU-пункты: без en.takeaways блок скрыт
     takeaways: (locale === 'en' && post.en ? post.en.takeaways : post.takeaways) ?? [],
     cover: post.cover,
+    // EN не берёт RU-FAQ; пары с пустым q или a отбрасываются
+    faq: ((locale === 'en' && post.en ? post.en.faq : post.faq) ?? []).filter(i => i.q.trim() && i.a.trim()),
   }
 }

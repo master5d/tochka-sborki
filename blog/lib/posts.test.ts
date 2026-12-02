@@ -194,3 +194,28 @@ describe('shell fields (category / takeaways / cover)', () => {
     for (const p of posts) if (p.category) expect(CATEGORIES).toContain(p.category)
   })
 })
+
+describe('faq field', () => {
+  const base = (over: Partial<Post> = {}): Post => ({
+    slug: 's', title: 'T', description: 'd', date: '2026-01-01', author: 'X', readingTime: '1', tags: [], related: [], ...over,
+  })
+
+  it('localizedPost gives an empty faq array when the post has none', () => {
+    expect(localizedPost(base(), 'ru').faq).toEqual([])
+  })
+
+  it('ru faq passes through and drops pairs with an empty q or a', () => {
+    const r = localizedPost(base({ faq: [{ q: 'Q1', a: 'A1' }, { q: '', a: 'x' }, { q: 'Q3', a: '  ' }] }), 'ru')
+    expect(r.faq).toEqual([{ q: 'Q1', a: 'A1' }])
+  })
+
+  it('en faq comes from the en block, never the ru canon', () => {
+    const p = base({ faq: [{ q: 'ру', a: 'ру' }], en: { title: 'T', description: 'd', readingTime: '1', faq: [{ q: 'en', a: 'en' }] } })
+    expect(localizedPost(p, 'en').faq).toEqual([{ q: 'en', a: 'en' }])
+  })
+
+  it('en post without en.faq gets an empty array (no ru leak)', () => {
+    const p = base({ faq: [{ q: 'ру', a: 'ру' }], en: { title: 'T', description: 'd', readingTime: '1' } })
+    expect(localizedPost(p, 'en').faq).toEqual([])
+  })
+})

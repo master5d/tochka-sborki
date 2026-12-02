@@ -19,6 +19,16 @@ describe('shell strings', () => {
     })
   }
 
+  it('author heading, faq label and author path are set for both locales', () => {
+    const ru = getShellStrings('ru'), en = getShellStrings('en')
+    expect(ru.aboutAuthor.heading).toBe('Об авторе')
+    expect(en.aboutAuthor.heading).toBe('About the author')
+    expect(ru.faqLabel).toBe('Частые вопросы')
+    expect(en.faqLabel).toBe('FAQ')
+    expect(ru.authorPath).toBe('/about/team/')
+    expect(en.authorPath).toBe('/en/about/team/')
+  })
+
   it('ru and en differ (not copy-pasted)', () => {
     expect(getShellStrings('ru').allLabel).not.toBe(getShellStrings('en').allLabel)
   })

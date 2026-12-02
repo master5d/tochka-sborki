@@ -16,7 +16,9 @@ export type ShellStrings = {
   discussLabel: string
   discussCta: string
   shownLabel: string
-  aboutAuthor: { name: string; line: string }
+  faqLabel: string
+  authorPath: string
+  aboutAuthor: { heading: string; name: string; line: string }
 }
 
 const STRINGS: Record<Locale, ShellStrings> = {
@@ -32,7 +34,10 @@ const STRINGS: Record<Locale, ShellStrings> = {
     discussLabel: 'Обсудить',
     discussCta: 'Написать в Telegram',
     shownLabel: 'Показано текстов:',
+    faqLabel: 'Частые вопросы',
+    authorPath: '/about/team/',
     aboutAuthor: {
+      heading: 'Об авторе',
       name: 'Александр Мамаев',
       line: 'Vibe coder, AI builder, коуч. Строю agent-системы и учу делать то же самое.',
     },
@@ -49,7 +54,10 @@ const STRINGS: Record<Locale, ShellStrings> = {
     discussLabel: 'Discuss',
     discussCta: 'Message on Telegram',
     shownLabel: 'Posts shown:',
+    faqLabel: 'FAQ',
+    authorPath: '/en/about/team/',
     aboutAuthor: {
+      heading: 'About the author',
       name: 'Alexander Mamaev',
       line: 'Vibe coder, AI builder, coach. I build agent systems and teach others to do the same.',
     },
