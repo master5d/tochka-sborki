@@ -60,6 +60,7 @@
 
 /* ── hero ────────────────────────────────────────────────── */
 .nl-hero { padding: 5.5rem 0 3.5rem; position: relative; overflow: hidden; }
+.nl-hero .nl-wrap { position: relative; } /* контент выше абсолютной петли */
 .nl-hero__glow { position: absolute; inset: 0; background: var(--hero-glow); pointer-events: none; }
 .nl-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
 .nl-hero h1 {

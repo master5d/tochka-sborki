@@ -92,7 +92,12 @@ describe('hover, menu, cursor, 404 on tokens (finite, WCAG 2.2.2)', () => {
 describe('hero entrance and section reveal (CSS only; reading pages stay calm)', () => {
   const neolab = hub('themes/neolab.css')
   const pages = hub('components/about-pages.tsx')
-  const fn = (name: string, next: string) => pages.slice(pages.indexOf(`export function ${name}`), pages.indexOf(`export function ${next}`))
+  const fn = (name: string) => {
+    const starts = [...pages.matchAll(/^export function (\w+)/gm)].map(m => ({ n: m[1], i: m.index! }))
+    const k = starts.findIndex(s => s.n === name)
+    expect(k, `export function ${name} not found`).toBeGreaterThan(-1)
+    return pages.slice(starts[k].i, starts[k + 1]?.i ?? pages.length)
+  }
   it('keyframes nl-rise (transform) and nl-fade (opacity only) exist', () => {
     expect(neolab).toMatch(/@keyframes nl-rise \{[^}]*translateY\(var\(--motion-distance-lg\)\)/)
     expect(neolab).toMatch(/@keyframes nl-fade \{[^}]*opacity/)
@@ -116,16 +121,15 @@ describe('hero entrance and section reveal (CSS only; reading pages stay calm)',
   it('home sections and the About page reveal; reading pages do not', () => {
     expect(hub('components/neolab/neolab-home.tsx')).toContain('nl-reveal')
     expect(hub('components/neolab/projects-index.tsx')).toContain('nl-reveal')
-    expect(fn('AboutPage', 'TeamPage')).toContain('reveal')
-    expect(fn('TeamPage', 'ContactPage')).not.toMatch(/reveal/)
-    expect(fn('ContactPage', 'BookPage')).not.toMatch(/reveal/)
-    expect(fn('BookPage', 'IntentPage')).not.toMatch(/reveal/)
-    expect(pages.slice(pages.indexOf('export function IntentPage'))).not.toMatch(/reveal/)
+    expect(fn('AboutPage')).toContain('reveal')
+    for (const name of ['TeamPage', 'ContactPage', 'BookPage', 'IntentPage']) expect(fn(name)).not.toMatch(/reveal/)
   })
   it('blog post body and layout carry no nl-reveal; only title and takeaways rise', () => {
     const layout = blog('components/blog/post-layout.tsx')
     expect(layout).not.toContain('nl-reveal')
-    expect(layout).toContain('styles.rise')
+    expect(layout).toMatch(/<h1 className=\{`\$\{styles\.postTitle\} \$\{styles\.rise\}`\}/)
+    expect(layout).toMatch(/<section className=\{`\$\{styles\.box\} \$\{styles\.rise\}`\} aria-label=\{s\.keyTakeaways\}/)
+    expect(layout.match(/styles\.rise/g)).toHaveLength(2) // только заголовок и «Главное»
     const css = blog('components/blog/blog-shell.module.css')
     const at = css.indexOf('.rise')
     expect(at).toBeGreaterThan(-1)
@@ -175,5 +179,17 @@ describe('review minors (2026-12-02)', () => {
     expect(tsx).not.toContain('void v.play()')
     expect(tsx).toContain('.catch(')
     expect(tsx).not.toContain('aria-pressed')
+  })
+})
+
+describe('last review minors (2026-12-02)', () => {
+  it('.nl-hero .nl-wrap is positioned so the loop never veils the fields row', () => {
+    const css = hub('themes/neolab.css')
+    expect(css).toMatch(/\.nl-hero \.nl-wrap \{[^}]*position: relative/)
+  })
+  it('hero loop does not preload the next video while paused', () => {
+    const tsx = hub('components/neolab/hero-loop.tsx')
+    expect(tsx).not.toContain('preload="auto"')
+    expect(tsx).toMatch(/preload=\{paused \? 'none' : 'auto'\}/)
   })
 })
