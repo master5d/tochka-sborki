@@ -29,14 +29,14 @@ describe('intent page content (public retelling of INTENT.md)', () => {
 })
 
 describe('top navigation items', () => {
-  it('ru: Lab first (home), then Efforts, Blog, Events, Intent', () => {
+  it('ru: Lab first (home), then Efforts, Intent, Events, Blog', () => {
     const items = navItems('ru')
-    expect(items.map(i => i.label)).toEqual(['Лаба', 'Efforts', 'Блог', 'События', 'Intent'])
-    expect(items.map(i => i.href)).toEqual(['/', '/projects/', '/blog/', '/events/', '/intent/'])
+    expect(items.map(i => i.label)).toEqual(['Лаба', 'Efforts', 'Intent', 'События', 'Блог'])
+    expect(items.map(i => i.href)).toEqual(['/', '/projects/', '/intent/', '/events/', '/blog/'])
   })
   it('en: same order under /en/', () => {
     const items = navItems('en')
-    expect(items.map(i => i.label)).toEqual(['Lab', 'Efforts', 'Blog', 'Events', 'Intent'])
-    expect(items.map(i => i.href)).toEqual(['/en/', '/en/projects/', '/en/blog/', '/en/events/', '/en/intent/'])
+    expect(items.map(i => i.label)).toEqual(['Lab', 'Efforts', 'Intent', 'Events', 'Blog'])
+    expect(items.map(i => i.href)).toEqual(['/en/', '/en/projects/', '/en/intent/', '/en/events/', '/en/blog/'])
   })
 })

@@ -321,15 +321,15 @@ export function getNeolab(locale: Locale): NeolabContent {
   return neolab[locale]
 }
 
-/** Top-bar section links in order: Lab (home) first, then Efforts, Blog, Events, Intent. */
+/** Top-bar section links in order: Lab (home) first, then Efforts, Intent, Events, Blog (About menu follows). */
 export function navItems(locale: Locale): { href: string; label: string }[] {
   const t = neolab[locale].nav
   const base = locale === 'en' ? '/en' : ''
   return [
     { href: `${base}/`, label: t.lab },
     { href: `${base}/projects/`, label: t.projects },
-    { href: `${base}/blog/`, label: t.blog },
-    { href: `${base}/events/`, label: t.events },
     { href: `${base}/intent/`, label: t.intent },
+    { href: `${base}/events/`, label: t.events },
+    { href: `${base}/blog/`, label: t.blog },
   ]
 }
