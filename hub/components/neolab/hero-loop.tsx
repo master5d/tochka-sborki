@@ -60,7 +60,7 @@ export function HeroLoop({ pauseLabel, playLabel }: { pauseLabel: string; playLa
             loop
             playsInline
             autoPlay={!paused}
-            preload="auto"
+            preload={paused ? 'none' : 'auto'}
           />
         )}
       </div>
