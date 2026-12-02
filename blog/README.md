@@ -31,6 +31,8 @@
 - **Меню «О нас»:** shared chrome — `components/about-menu.tsx`, `about-menu.module.css`, `lib/about-menu.ts` идентичны копиям в `hub/` (тест `hub/lib/about-menu.test.ts` ловит расхождение). Страницы `/about/`, `/about/team/`, `/contact/`, `/book/` (+ `/en/`) — в `hub/` (`lib/about.ts`, `components/about-pages.tsx`).
 - **/book/:** запись — Google Calendar appointment schedule в iframe (`BOOKING.embedUrl`, форма `?gv=true`; короткая ссылка `calendar.app.google` отдаёт `X-Frame-Options: SAMEORIGIN` и не встраивается). Notion Calendar не используется: его страница запрещает встраивание. Отзывы — заглушка до наполнения владельцем.
 - **Favicon:** `metadata.icons.icon = '/icon.svg'` (файл отдаёт hub после merge-blog).
+- **Оглавление:** скроллится только список пунктов (`.postAside .tocList`: `max-height`, тонкий скроллбар в токенах), колонка целиком не скроллится; активный пункт `post-toc.tsx` прокручивает в видимую часть списка.
+- **Шрифт портала (с 2026-12-01):** Medeo Sans / Serif / Mono (SIL OFL, npm `medeo-font@1.1.0`), локальные woff2 в `app/fonts/` (копии в `hub/app/fonts/` и `blog/app/fonts/`, лицензия рядом) через `next/font/local`: `--font-medeo-sans` (body), `--font-display` (тот же Medeo Sans, вес 900), `--font-serif`, `--font-medeo-mono` (в `--font-mono`). Geist, Unbounded и PT Serif убраны; гвард — `hub/lib/fonts.test.ts`. Письма (`newsletter/`) на веб-шрифты не переходят: почтовые клиенты их не грузят.
 
 ## Письмо из постов (listmonk, с 2026-12-01)
 Выпуск = `newsletter/issue.<ru|en>.json` (номер, дата, прехедер, лид-пост, до 3 цифр, 4 «ещё из блога», приписка) + реестр постов. Все slug проверяются по `lib/posts.ts`; для EN у поста обязан быть `en`-блок.
