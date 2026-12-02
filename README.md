@@ -22,7 +22,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
-[Лендинг →](https://mamaev.coach) · [Блог →](https://mamaev.coach/blog/) · [Mentor →](https://mentor.mamaev.coach)
+[Лендинг →](https://mamaev.coach) · [Блог →](https://mamaev.coach/blog/) · [Colab →](https://mamaev.coach/colab/)
 
 </div>
 
