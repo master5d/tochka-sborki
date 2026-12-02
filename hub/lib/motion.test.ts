@@ -125,3 +125,23 @@ describe('hero entrance and section reveal (CSS only; reading pages stay calm)',
     expect(css.slice(Math.max(0, at - 200), at)).toContain('prefers-reduced-motion: no-preference')
   })
 })
+
+describe('hub↔blog cross-document view transition', () => {
+  const at = motion.indexOf('@view-transition')
+  const vt = motion.slice(at)
+  it('opts in to navigation: auto only under no-preference; fade only; header stays still', () => {
+    expect(at).toBeGreaterThan(-1)
+    expect(motion.lastIndexOf('prefers-reduced-motion: no-preference', at)).toBeGreaterThan(motion.indexOf('--motion-stagger-cap'))
+    expect(vt).toContain('navigation: auto')
+    expect(vt).toContain('var(--motion-duration-page)')
+    expect(vt).toContain('::view-transition-group(site-header)')
+    expect(vt).not.toMatch(/translate|scale|rotate/)
+  })
+  it('reduce kills every ::view-transition animation', () => {
+    expect(motion).toMatch(/prefers-reduced-motion: reduce\) \{\s*::view-transition-group\(\*\)[^}]*animation: none/)
+  })
+  it('both headers name themselves site-header (hub and blog)', () => {
+    expect(hub('components/site-header.tsx')).toContain("viewTransitionName: 'site-header'")
+    expect(blog('components/site-header.tsx')).toContain("viewTransitionName: 'site-header'")
+  })
+})

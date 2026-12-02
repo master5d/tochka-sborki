@@ -8,6 +8,7 @@ export function SiteHeader() {
   return (
     <header
       style={{
+        viewTransitionName: 'site-header',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',

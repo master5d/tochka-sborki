@@ -39,3 +39,16 @@
     transition: background-color var(--motion-duration-ui) var(--motion-ease-ui), color var(--motion-duration-ui) var(--motion-ease-ui);
   }
 }
+
+/* hub ↔ blog: один cross-fade вместо жёсткой перезагрузки (cross-document view transition, Chrome 126+/Safari 18.2+;
+   где не поддерживается — обычная навигация). Только opacity, шапка неподвижна. Якорные переходы (#id) — same-document, не затрагиваются. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-exit); }
+  ::view-transition-new(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-ui); }
+  ::view-transition-group(site-header) { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
