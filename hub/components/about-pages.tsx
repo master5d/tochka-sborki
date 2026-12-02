@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { aboutMenuLinks, getAbout, TELEGRAM_URL } from '@/lib/about'
+import { aboutMenuLinks, EMAIL, getAbout, TELEGRAM_URL } from '@/lib/about'
+import { getNeolab } from '@/lib/neolab'
 import type { Locale } from '@/lib/dictionaries'
 import { BookingEmbed } from '@/components/booking-embed'
+import { ContactForm } from '@/components/contact-form'
 
 // Static info pages: About, Team, Contact, Book (RU + EN share these components). Tokens only.
 
@@ -57,19 +59,70 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = getAbout(locale).aboutPage
+  const n = getNeolab(locale)
   const links = aboutMenuLinks(locale)
+  const projectsHref = locale === 'en' ? '/en/projects/' : '/projects/'
+  const body: CSSProperties = { color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }
   return (
-    <Page>
+    <Page wide>
       <p style={eyebrow}>{t.eyebrow}</p>
       <h1 style={{ ...h1, marginTop: '0.5rem' }}>{t.title}</h1>
       <p style={lead}>{t.lead}</p>
-      {t.paragraphs.map(p => (
-        <p key={p} style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{p}</p>
-      ))}
+      <ul aria-label="fields" style={{ listStyle: 'none', padding: 0, margin: '1.5rem 0 0', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        {n.fields.map(f => (
+          <li key={f} style={{ ...eyebrow, color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius)', padding: '0.25rem 0.6rem' }}>{f}</li>
+        ))}
+      </ul>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem' }}>
-        <a href={links.team} style={ghost}>{t.teamCta}</a>
-        <a href={links.book} style={cta}>{t.bookCta}</a>
+        <a href={projectsHref} style={cta}>{n.hero.ctaPrimary}</a>
+        <a href={links.book} style={ghost}>{t.bookCta}</a>
       </div>
+
+      <Section title={n.principles.label}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))' }}>
+          {n.principles.items.map(p => (
+            <li key={p.title} style={card}>
+              <h3 style={{ margin: '0 0 0.4rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{p.title}</h3>
+              <p style={{ ...body, fontSize: 'var(--text-sm)' }}>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title={`${n.record.label} · ${n.record.range}`}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(11rem, 1fr))' }}>
+          {n.record.stats.map(st => (
+            <li key={st.label} style={card}>
+              <span style={{ display: 'block', fontFamily: 'var(--font-display), system-ui, sans-serif', fontWeight: 900, fontSize: 'var(--text-xl)', color: 'var(--text-primary)' }}>{st.value}</span>
+              <span style={{ display: 'block', fontWeight: 700, color: 'var(--text-primary)', fontSize: 'var(--text-sm)' }}>{st.label}</span>
+              <span style={{ display: 'block', marginTop: '0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{st.note}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title={n.projects.label}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+          {n.projects.items.map(p => (
+            <li key={p.slug} style={card}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{p.index} · {p.title}</h3>
+                <a href={p.href} style={{ color: 'var(--text-accent)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)' }} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>{p.cta}</a>
+              </div>
+              <p style={{ ...body, margin: '0.4rem 0 0', fontSize: 'var(--text-sm)' }}>{p.blurb}</p>
+            </li>
+          ))}
+        </ul>
+        <p style={{ margin: '1rem 0 0' }}><a href={projectsHref} style={{ color: 'var(--text-accent)' }}>{t.projectsCta}</a></p>
+      </Section>
+
+      <Section title={`${n.operator.label}: ${n.operator.heading}`}>
+        {n.operator.paragraphs.map(p => <p key={p} style={{ ...body, marginBottom: '0.75rem' }}>{p}</p>)}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
+          <a href={links.team} style={ghost}>{t.teamCta}</a>
+          <a href={links.book} style={cta}>{t.bookCta}</a>
+        </div>
+      </Section>
     </Page>
   )
 }
@@ -97,21 +150,52 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const t = getAbout(locale).contactPage
   const links = aboutMenuLinks(locale)
   return (
-    <Page>
+    <Page wide>
       <p style={eyebrow}>{t.eyebrow}</p>
       <h1 style={{ ...h1, marginTop: '0.5rem' }}>{t.title}</h1>
       <p style={lead}>{t.lead}</p>
-      <ul style={{ listStyle: 'none', padding: 0, margin: '2rem 0', display: 'grid', gap: '0.75rem' }}>
-        {t.channels.map(c => (
-          <li key={c.label}>
-            <a href={c.href} style={{ ...card, display: 'block', textDecoration: 'none' }} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span style={{ display: 'block', fontWeight: 700, color: 'var(--text-primary)' }}>{c.label}</span>
-              <span style={{ display: 'block', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>{c.hint}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a href={links.book} style={cta}>{t.bookCta}</a>
+
+      <div style={{ display: 'grid', gap: '1.5rem', marginTop: '2.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))', alignItems: 'start' }}>
+        <section style={card} aria-labelledby="contact-book">
+          <h2 id="contact-book" style={{ ...h2, margin: '0 0 0.5rem' }}>{t.book.title}</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 1.25rem' }}>{t.book.text}</p>
+          <a href={links.book} style={cta}>{t.book.cta}</a>
+        </section>
+
+        <section style={card} aria-labelledby="contact-form">
+          <h2 id="contact-form" style={{ ...h2, margin: '0 0 0.5rem' }}>{t.form.title}</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 1.25rem' }}>{t.form.intro}</p>
+          <ContactForm fields={t.form.fields} submitLabel={t.form.submit} subject={t.form.mailSubject} note={t.form.note} />
+        </section>
+      </div>
+
+      <aside style={{ marginTop: '2rem' }} aria-label={t.email.title}>
+        <h3 style={{ margin: '0 0 0.4rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{t.email.title}</h3>
+        <p style={{ margin: 0 }}>
+          <a href={`mailto:${EMAIL}`} style={{ color: 'var(--text-accent)' }}>{EMAIL}</a>
+        </p>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '0.75rem 0 0', display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+          {t.channels.map(c => (
+            <li key={c.label}>
+              <a href={c.href} target="_blank" rel="noopener" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)' }}>{c.label}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      <section style={{ marginTop: '3.5rem', borderTop: '1px solid var(--border-color)', paddingTop: '2rem' }} aria-labelledby="contact-expect">
+        <p style={eyebrow}>{t.expect.label}</p>
+        <h2 id="contact-expect" style={{ ...h2, margin: '0.5rem 0 1.25rem' }}>{t.expect.title}</h2>
+        <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))' }}>
+          {t.expect.steps.map((st, i) => (
+            <li key={st.title} style={card}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 style={{ margin: '0.25rem 0 0.4rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{st.title}</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </Page>
   )
 }

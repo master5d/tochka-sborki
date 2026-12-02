@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { activeSectionId, buildToc, type TocItem } from '@/lib/blog-shell'
 import styles from './blog-shell.module.css'
 
@@ -11,6 +11,7 @@ import styles from './blog-shell.module.css'
 export function PostToc({ containerId, label }: { containerId: string; label: string }) {
   const [items, setItems] = useState<TocItem[]>([])
   const [active, setActive] = useState<string | null>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     const root = document.getElementById(containerId)
@@ -49,12 +50,22 @@ export function PostToc({ containerId, label }: { containerId: string; label: st
     }
   }, [items])
 
+  // подсвеченный пункт всегда виден в прокручиваемом списке (скроллим список, не страницу)
+  useEffect(() => {
+    const list = listRef.current
+    const el = list?.querySelector<HTMLElement>('[aria-current="location"]')
+    if (!list || !el) return
+    if (el.offsetTop < list.scrollTop || el.offsetTop + el.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = el.offsetTop - list.clientHeight / 2
+    }
+  }, [active])
+
   if (items.length < 2) return null
 
   return (
     <nav className={styles.box} aria-label={label}>
       <p className={styles.boxLabel}>{label}</p>
-      <ul className={styles.tocList}>
+      <ul className={styles.tocList} ref={listRef}>
         {items.map(t => (
           <li key={t.id}>
             <a

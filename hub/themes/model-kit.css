@@ -33,7 +33,7 @@
 
 :root {
   /* Theme-agnostic: layout, type scale, radius, fonts — identical in both themes */
-  --font-mono: 'Geist Mono', monospace;
+  --font-mono: var(--font-medeo-mono), ui-monospace, monospace;
   --radius: 4px;
   --display-size: clamp(2.8rem, 7vw, 6.5rem);
   --section-label-size: var(--text-xs);   /* было 0.7rem = 11.2px — вне шкалы */

@@ -25,7 +25,7 @@ mamaev.coach. Уже частично на DesOps-рельсах: потребл
 - **Palette light («тёплая модельная бумага»):** `#f4f1ea/#eae6dc/#fbf9f4`, text
   `#15151a/#5a5a6a`, accent `#0077cc` (deep blue для контраста, WCAG-guard в LMS),
   phase-ряд затемнён. Обе темы полные — токены в `[data-theme="dark"/"light"]`.
-- **Typography:** Geist Sans (body, `--font-geist-sans`) + Geist Mono
+- **Typography (с 2026-12-01):** Medeo Sans (OFL, body `--font-medeo-sans`, заголовки `--font-display` = тот же Medeo Sans 900), Medeo Serif (`--font-serif`) и Medeo Mono (`--font-medeo-mono`) — локальные woff2 в `app/fonts/` (hub и blog). Прежнее: Geist Sans + Geist Mono
   (wordmark/микро-лейблы `0.7–0.8rem`, letter-spacing); display-шкала
   `clamp(2.8rem,7vw,6.5rem)`, гигантские номера секций `clamp(5rem,14vw,11rem)`.
   Расхождение с GLOBAL_DESIGN Inter/JetBrains — осознанная Geist-идентичность.
