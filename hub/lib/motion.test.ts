@@ -122,7 +122,7 @@ describe('hero entrance and section reveal (CSS only; reading pages stay calm)',
     expect(hub('components/neolab/neolab-home.tsx')).toContain('nl-reveal')
     expect(hub('components/neolab/projects-index.tsx')).toContain('nl-reveal')
     expect(fn('AboutPage')).toContain('reveal')
-    for (const name of ['TeamPage', 'ContactPage', 'BookPage', 'IntentPage']) expect(fn(name)).not.toMatch(/reveal/)
+    for (const name of ['TeamPage', 'ContactPage', 'BookPage', 'IntentPage', 'ColabPage']) expect(fn(name)).not.toMatch(/reveal/)
   })
   it('blog post body and layout carry no nl-reveal; only title and takeaways rise', () => {
     const layout = blog('components/blog/post-layout.tsx')

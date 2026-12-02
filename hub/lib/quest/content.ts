@@ -42,8 +42,8 @@ export interface QuestContent {
 
 const COURSE_EN = 'https://ai.synergify.com/en/'
 const COURSE_RU = 'https://ai.synergify.com/'
-const MENTOR_EN = 'https://mentor.mamaev.coach/en/'
-const MENTOR_RU = 'https://mentor.mamaev.coach/'
+const MENTOR_EN = '/en/colab/'
+const MENTOR_RU = '/colab/'
 
 const en: QuestContent = {
   seo: {

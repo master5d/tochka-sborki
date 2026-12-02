@@ -87,8 +87,8 @@ describe('pageMeta', () => {
     }
   })
 
-  it('INFO_PATHS lists the five routes', () => {
-    expect(INFO_PATHS).toEqual(['/about/', '/about/team/', '/contact/', '/book/', '/intent/'])
+  it('INFO_PATHS lists the six routes', () => {
+    expect(INFO_PATHS).toEqual(['/about/', '/about/team/', '/contact/', '/book/', '/intent/', '/colab/'])
   })
 })
 
@@ -101,9 +101,11 @@ describe('sitemap wiring', () => {
       'https://mamaev.coach/contact/',
       'https://mamaev.coach/book/',
       'https://mamaev.coach/intent/',
+      'https://mamaev.coach/colab/',
     ])
     expect(e[3].alternates.languages.en).toBe('https://mamaev.coach/en/book/')
     expect(e[4].alternates.languages.en).toBe('https://mamaev.coach/en/intent/')
+    expect(e[5].alternates.languages.en).toBe('https://mamaev.coach/en/colab/')
   })
 
   it('app/sitemap.ts actually uses infoSitemapEntries', () => {
@@ -151,5 +153,13 @@ describe('buildContactMailto', () => {
     const q = new URLSearchParams(href.split('?')[1])
     expect(q.get('subject')).toBe('S')
     expect(q.get('body')).not.toMatch(/Company|Компания/)
+  })
+})
+
+describe('colab page meta', () => {
+  it('en canonical and x-default', () => {
+    const m = pageMeta('en', 'colab')
+    expect(m.alternates.canonical).toBe('https://mamaev.coach/en/colab/')
+    expect(m.alternates.languages['x-default']).toBe('https://mamaev.coach/colab/')
   })
 })
