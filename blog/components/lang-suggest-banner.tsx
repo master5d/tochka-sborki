@@ -63,8 +63,13 @@ export function LangSuggestBanner() {
       role="region"
       aria-label="Language suggestion"
       style={{
+        position: 'fixed',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 50,
         background: 'var(--bg-surface, var(--bg-secondary))',
-        borderBottom: '1px solid var(--border-color)',
+        borderTop: '1px solid var(--border-color)',
         padding: '0.75rem 1.5rem',
         display: 'flex',
         alignItems: 'center',
