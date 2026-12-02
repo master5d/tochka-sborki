@@ -37,7 +37,7 @@ export interface Principle {
 }
 
 export interface NeolabContent {
-  nav: { lab: string; projects: string; blog: string; events: string; intent: string }
+  nav: { lab: string; projects: string; blog: string; events: string; intent: string; colab: string }
   mark: { name: string; sub: string }
   hero: {
     eyebrow: string
@@ -114,9 +114,9 @@ const PROJECTS_RU: NeolabProject[] = [
     years: '2026 — сейчас',
     blurb: 'Те же правила, что держат лабу, — для команд: от спецификации до продакшн-агентов с журналом и проверкой.',
     command: '$ spec → build → observe_',
-    href: 'https://mentor.mamaev.coach',
-    external: true,
-    cta: 'mentor ↗',
+    href: '/colab/',
+    external: false,
+    cta: 'colab →',
   },
   {
     slug: 'field-notes',
@@ -178,9 +178,9 @@ const PROJECTS_EN: NeolabProject[] = [
     years: '2026 — present',
     blurb: 'The rules that keep the lab honest, applied to teams: from spec to production agents with a journal and checks.',
     command: '$ spec → build → observe_',
-    href: 'https://mentor.mamaev.coach/en/',
-    external: true,
-    cta: 'mentor ↗',
+    href: '/en/colab/',
+    external: false,
+    cta: 'colab →',
   },
   {
     slug: 'field-notes',
@@ -204,7 +204,7 @@ const SOCIALS = [
 
 export const neolab: Record<Locale, NeolabContent> = {
   ru: {
-    nav: { lab: 'Лаба', projects: 'Efforts', blog: 'Блог', events: 'События', intent: 'Intent' },
+    nav: { lab: 'Лаба', projects: 'Efforts', blog: 'Блог', events: 'События', intent: 'Intent', colab: 'Colab' },
     mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
     hero: {
       eyebrow: 'self-directed neolab · с декабря 2022',
@@ -263,7 +263,7 @@ export const neolab: Record<Locale, NeolabContent> = {
     },
   },
   en: {
-    nav: { lab: 'Lab', projects: 'Efforts', blog: 'Blog', events: 'Events', intent: 'Intent' },
+    nav: { lab: 'Lab', projects: 'Efforts', blog: 'Blog', events: 'Events', intent: 'Intent', colab: 'Colab' },
     mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
     hero: {
       eyebrow: 'self-directed neolab · since December 2022',
@@ -337,5 +337,6 @@ export function navItems(locale: Locale): { href: string; label: string }[] {
     { href: `${base}/intent/`, label: t.intent },
     { href: `${base}/events/`, label: t.events },
     { href: `${base}/blog/`, label: t.blog },
+    { href: `${base}/colab/`, label: t.colab },
   ]
 }
