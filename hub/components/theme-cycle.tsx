@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { nextTheme, themeButtonText } from '@/lib/theme-cycle'
+import { withThemeTransition } from '@/lib/page-motion'
 
 export const themeButtonStyle: CSSProperties = {
   display: 'inline-flex',
@@ -33,7 +35,7 @@ export function ThemeCycle() {
 
   const { glyph, label } = themeButtonText(locale, theme)
   return (
-    <button type="button" aria-label={label} title={label} onClick={() => setTheme(nextTheme(theme))} style={themeButtonStyle}>
+    <button type="button" aria-label={label} title={label} onClick={() => withThemeTransition(() => flushSync(() => setTheme(nextTheme(theme))))} style={themeButtonStyle}>
       <span aria-hidden="true">{glyph}</span>
     </button>
   )

@@ -46,9 +46,10 @@
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-exit); }
   ::view-transition-new(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-ui); }
-  ::view-transition-group(site-header) { animation: none; }
-  ::view-transition-old(site-header) { display: none; }
-  ::view-transition-new(site-header) { animation: none; }
+  /* шапка неподвижна при переходе страниц; при смене темы (html.theme-switching) она перетекает вместе со всем */
+  :root:not(.theme-switching)::view-transition-group(site-header) { animation: none; }
+  :root:not(.theme-switching)::view-transition-old(site-header) { display: none; }
+  :root:not(.theme-switching)::view-transition-new(site-header) { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

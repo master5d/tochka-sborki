@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { LangSuggestBanner } from '../components/lang-suggest-banner'
 import { ThemeProvider } from '../components/theme-provider'
+import { PAGEREVEAL_SCRIPT } from '../lib/page-motion'
 import { SiteHeader } from '../components/site-header'
 import { AnalyticsProvider } from '../components/analytics-provider'
 import './globals.css'
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: PAGEREVEAL_SCRIPT }} />
       </head>
       <body>
         <ThemeProvider>
