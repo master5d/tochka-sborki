@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { BOOKING, INFO_PATHS, aboutMenuLinks, bookingEmbedState, getAbout, infoSitemapEntries, pageMeta } from './about'
+import { getNeolab } from './neolab'
+import { BOOKING, INFO_PATHS, buildContactMailto, aboutMenuLinks, bookingEmbedState, getAbout, infoSitemapEntries, pageMeta } from './about'
 
 const keysOf = (o: unknown, prefix = ''): string[] =>
   typeof o === 'object' && o !== null && !Array.isArray(o)
@@ -106,5 +107,47 @@ describe('sitemap wiring', () => {
   it('app/sitemap.ts actually uses infoSitemapEntries', () => {
     const src = readFileSync(join(__dirname, '..', 'app', 'sitemap.ts'), 'utf8')
     expect(src).toContain('infoSitemapEntries')
+  })
+})
+
+describe('about page = neolab description', () => {
+  it.each(['ru', 'en'] as const)('%s: title and lead come from the neolab hero', loc => {
+    const a = getAbout(loc).aboutPage
+    const h = getNeolab(loc).hero
+    expect(a.title).toBe(`${h.titleA} ${h.titleB}`)
+    expect(a.lead).toBe(h.lead)
+    expect(a.eyebrow).toBe(h.eyebrow)
+  })
+})
+
+describe('contact page follows the eightx contact layout', () => {
+  it.each(['ru', 'en'] as const)('%s: book block, message form, email aside, 3 expectation steps', loc => {
+    const c = getAbout(loc).contactPage
+    expect(c.book.cta.length).toBeGreaterThan(0)
+    expect(c.form.fields.map(f => f.name)).toEqual(['name', 'email', 'company', 'topic', 'message'])
+    expect(c.form.fields.find(f => f.name === 'topic')?.options?.length).toBeGreaterThanOrEqual(3)
+    expect(c.form.fields.filter(f => f.required).map(f => f.name)).toEqual(['name', 'email', 'message'])
+    expect(c.email.title.length).toBeGreaterThan(0)
+    expect(c.expect.steps).toHaveLength(3)
+  })
+})
+
+describe('buildContactMailto', () => {
+  it('puts the topic and fields into an encoded mailto draft', () => {
+    const href = buildContactMailto({ name: 'Анна', email: 'a@b.co', company: 'Acme & Co', topic: 'Коучинг', message: 'Привет!\nНужен звонок' }, 'Тема')
+    expect(href.startsWith('mailto:sasha@mamaev.coach?')).toBe(true)
+    const q = new URLSearchParams(href.split('?')[1])
+    expect(q.get('subject')).toBe('Тема: Коучинг')
+    const body = q.get('body') ?? ''
+    expect(body).toContain('Анна')
+    expect(body).toContain('a@b.co')
+    expect(body).toContain('Acme & Co')
+    expect(body).toContain('Привет!\nНужен звонок')
+  })
+  it('omits empty optional fields and the topic suffix', () => {
+    const href = buildContactMailto({ name: 'N', email: 'e@x.co', company: '', topic: '', message: 'm' }, 'S')
+    const q = new URLSearchParams(href.split('?')[1])
+    expect(q.get('subject')).toBe('S')
+    expect(q.get('body')).not.toMatch(/Company|Компания/)
   })
 })

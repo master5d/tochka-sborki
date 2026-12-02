@@ -11,7 +11,7 @@
   max-width: var(--max-width-prose);
   margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 6rem;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-medeo-sans), system-ui, sans-serif;
   font-size: 1.1875rem;
   line-height: var(--line-height-prose);
   color: var(--text-primary);

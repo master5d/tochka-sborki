@@ -4,7 +4,7 @@
    typographic system as a standalone module (prologue keeps its own). */
 
 .prose {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-medeo-sans), system-ui, sans-serif;
   font-size: 1.125rem;
   line-height: 1.62;
   color: var(--text-primary);

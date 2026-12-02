@@ -275,10 +275,21 @@
     position: sticky;
     top: 5rem;
     align-self: start;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
   }
   .postAside .box { margin-top: 0; }
+  /* скроллится только список пунктов (а не вся колонка), тонкий скроллбар в токенах темы */
+  .postAside .tocList {
+    position: relative;
+    max-height: calc(100vh - 17rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+    padding-right: 0.4rem;
+  }
+  .postAside .tocList::-webkit-scrollbar { width: 6px; }
+  .postAside .tocList::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+  .postAside .tocList::-webkit-scrollbar-track { background: transparent; }
   .discussAside { display: block; }
   .discussInline { display: none; }
 }

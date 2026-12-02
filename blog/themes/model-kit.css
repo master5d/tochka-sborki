@@ -1,7 +1,7 @@
 /* SHARED CHROME — mirror of hub/themes/model-kit.css. Keep in sync; see docs/superpowers/specs/2026-06-02-blog-split-design.md */
 :root {
   /* Theme-agnostic: layout, type scale, radius, fonts — identical in both themes */
-  --font-mono: 'Geist Mono', monospace;
+  --font-mono: var(--font-medeo-mono), ui-monospace, monospace;
   --radius: 4px;
   --display-size: clamp(2.8rem, 7vw, 6.5rem);
   --section-label-size: var(--text-xs);

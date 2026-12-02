@@ -4,6 +4,7 @@
 // invented. DRAFT copy is marked so the owner can review it.
 import { dictionaries, type Locale } from './dictionaries'
 import { SITE } from './site'
+import { getNeolab } from './neolab'
 import { aboutMenu, aboutMenuLinks, type AboutMenuStrings } from './about-menu'
 
 export { aboutMenuLinks }
@@ -30,18 +31,30 @@ export function bookingEmbedState(url: string): BookingEmbedState {
 }
 
 export const TELEGRAM_URL = 'https://t.me/ku_shaman'
-const EMAIL = 'sasha@mamaev.coach'
+export { EMAIL, buildContactMailto, type ContactValues } from './contact-mailto'
+import { EMAIL } from './contact-mailto'
 
 export interface AboutContent {
   menu: AboutMenuStrings
-  aboutPage: { eyebrow: string; title: string; lead: string; paragraphs: string[]; teamCta: string; bookCta: string }
+  /** Title, lead and eyebrow are the neolab hero; the page body (fields, principles, record, projects, operator) is rendered from lib/neolab.ts. */
+  aboutPage: { eyebrow: string; title: string; lead: string; teamCta: string; bookCta: string; projectsCta: string }
   teamPage: { eyebrow: string; title: string; name: string; role: string; paragraphs: string[]; bookCta: string; contactCta: string }
   contactPage: {
     eyebrow: string
     title: string
     lead: string
-    channels: { label: string; href: string; hint: string }[]
-    bookCta: string
+    book: { title: string; text: string; cta: string }
+    form: {
+      title: string
+      intro: string
+      fields: { name: 'name' | 'email' | 'company' | 'topic' | 'message'; label: string; required: boolean; options?: string[]; placeholder?: string }[]
+      submit: string
+      mailSubject: string
+      note: string
+    }
+    email: { title: string }
+    channels: { label: string; href: string }[]
+    expect: { label: string; title: string; steps: { title: string; text: string }[] }
   }
   bookPage: {
     eyebrow: string
@@ -61,15 +74,12 @@ const CONTENT: Record<Locale, AboutContent> = {
   ru: {
     menu: aboutMenu('ru'),
     aboutPage: {
-      eyebrow: 'О нас',
-      title: 'mamaev.coach',
-      lead: dictionaries.ru.bio,
-      paragraphs: [
-        'Здесь собраны курс по vibe-кодингу «Точка Сборки», агентский инжиниринг для команд, блог и живые события.',
-        'Принцип один: AI усиливает ваш голос, а не заменяет его. Суверенность и агентность — не лозунги, а способ строить инструменты.',
-      ],
-      teamCta: 'Познакомиться с командой →',
+      eyebrow: getNeolab('ru').hero.eyebrow,
+      title: `${getNeolab('ru').hero.titleA} ${getNeolab('ru').hero.titleB}`,
+      lead: getNeolab('ru').hero.lead,
+      teamCta: 'Познакомиться с оператором →',
       bookCta: 'Забронировать звонок',
+      projectsCta: 'Все проекты →',
     },
     teamPage: {
       eyebrow: 'Команда',
@@ -81,16 +91,39 @@ const CONTENT: Record<Locale, AboutContent> = {
       contactCta: 'Контакты',
     },
     contactPage: {
-      eyebrow: 'Контакты',
-      title: 'Как со мной связаться',
-      lead: 'Быстрее всего — Telegram. Для писем — почта. Для знакомства и обсуждения задачи — бесплатный звонок на 30 минут.',
+      eyebrow: 'Давайте поговорим',
+      title: 'Обсудим вашу задачу',
+      lead: 'Бесплатный звонок на 30 минут: расскажите о задаче и о том, что хотите получить. Без продаж и давления.',
+      book: { title: 'Забронировать звонок', text: 'Выберите удобное время: 30 минут в Google Meet, бесплатно.', cta: 'Выбрать время' },
+      form: {
+        title: 'Или напишите',
+        intro: 'Не готовы к звонку? Напишите пару строк — отвечу сам.',
+        fields: [
+          { name: 'name', label: 'Имя', required: true },
+          { name: 'email', label: 'Email', required: true },
+          { name: 'company', label: 'Компания или проект', required: false },
+          { name: 'topic', label: 'Что вас интересует', required: false, placeholder: 'Выберите тему', options: ['Курс «Точка Сборки»', 'Агентский инжиниринг для команды', 'Коучинг', 'Сотрудничество лабораторий', 'Другое'] },
+          { name: 'message', label: 'Чем могу помочь?', required: true },
+        ],
+        submit: 'Отправить',
+        mailSubject: 'Сообщение с mamaev.coach',
+        note: 'Кнопка откроет ваш почтовый клиент с готовым письмом — отправки через сервер нет.',
+      },
+      email: { title: 'Удобнее почтой?' },
       channels: [
-        { label: 'Telegram', href: TELEGRAM_URL, hint: 'быстрый вопрос, обсудить пост' },
-        { label: 'Email', href: `mailto:${EMAIL}`, hint: EMAIL },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sashamamaev/', hint: 'профессиональный контакт' },
-        { label: 'GitHub', href: 'https://github.com/master5d', hint: 'код и open source' },
+        { label: 'Telegram', href: TELEGRAM_URL },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sashamamaev/' },
+        { label: 'GitHub', href: 'https://github.com/master5d' },
       ],
-      bookCta: 'Забронировать звонок',
+      expect: {
+        label: 'Чего ожидать',
+        title: 'Звонок',
+        steps: [
+          { title: 'Слушаю', text: 'Вы рассказываете о задаче: что уже есть, что получается, где застряли.' },
+          { title: 'Разбираем вместе', text: 'Смотрим, где в задаче может помочь AI, а где он не нужен, и что стоит проверить первым.' },
+          { title: 'Вы уходите с идеями', text: 'Несколько практических шагов — независимо от того, продолжим ли мы работать вместе.' },
+        ],
+      },
     },
     bookPage: {
       eyebrow: 'Знакомство',
@@ -126,15 +159,12 @@ const CONTENT: Record<Locale, AboutContent> = {
   en: {
     menu: aboutMenu('en'),
     aboutPage: {
-      eyebrow: 'About',
-      title: 'mamaev.coach',
-      lead: dictionaries.en.bio,
-      paragraphs: [
-        'The “Assembly Point” vibe-coding course, agent engineering for teams, the blog and live events all live here.',
-        'One principle: AI amplifies your voice, it does not replace it. Sovereignty and agency are not slogans, they are how the tools get built.',
-      ],
-      teamCta: 'Meet the team →',
+      eyebrow: getNeolab('en').hero.eyebrow,
+      title: `${getNeolab('en').hero.titleA} ${getNeolab('en').hero.titleB}`,
+      lead: getNeolab('en').hero.lead,
+      teamCta: 'Meet the operator →',
       bookCta: 'Book a call',
+      projectsCta: 'All projects →',
     },
     teamPage: {
       eyebrow: 'Team',
@@ -146,16 +176,39 @@ const CONTENT: Record<Locale, AboutContent> = {
       contactCta: 'Contact',
     },
     contactPage: {
-      eyebrow: 'Contact',
-      title: 'How to reach me',
-      lead: 'Telegram is fastest. Email for longer notes. For a first conversation about your task, book a free 30-minute call.',
+      eyebrow: "Let's talk",
+      title: 'Talk through your task',
+      lead: 'A free 30-minute call: tell me about your task and what you want to get out of it. No pitch, no pressure.',
+      book: { title: 'Book a call', text: 'Pick a time that suits you: 30 minutes on Google Meet, free.', cta: 'Pick a time' },
+      form: {
+        title: 'Or send a message',
+        intro: 'Not ready for a call? Drop a few lines — I reply myself.',
+        fields: [
+          { name: 'name', label: 'Name', required: true },
+          { name: 'email', label: 'Email', required: true },
+          { name: 'company', label: 'Company or project', required: false },
+          { name: 'topic', label: 'What are you interested in', required: false, placeholder: 'Select a topic', options: ['The “Assembly Point” course', 'Agent engineering for a team', 'Coaching', 'Lab cooperation', 'Something else'] },
+          { name: 'message', label: 'What can I help with?', required: true },
+        ],
+        submit: 'Send message',
+        mailSubject: 'Message from mamaev.coach',
+        note: 'The button opens your mail client with a ready draft — nothing is sent through a server.',
+      },
+      email: { title: 'Prefer email?' },
       channels: [
-        { label: 'Telegram', href: TELEGRAM_URL, hint: 'a quick question, discuss a post' },
-        { label: 'Email', href: `mailto:${EMAIL}`, hint: EMAIL },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sashamamaev/', hint: 'professional contact' },
-        { label: 'GitHub', href: 'https://github.com/master5d', hint: 'code and open source' },
+        { label: 'Telegram', href: TELEGRAM_URL },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sashamamaev/' },
+        { label: 'GitHub', href: 'https://github.com/master5d' },
       ],
-      bookCta: 'Book a call',
+      expect: {
+        label: 'What to expect',
+        title: 'The call',
+        steps: [
+          { title: 'I listen', text: 'You walk me through the task: what exists, what works, where it is stuck.' },
+          { title: 'We look at it together', text: 'We see where AI can help and where it is not needed, and what to test first.' },
+          { title: 'You walk away with ideas', text: 'A few practical steps — whether or not we end up working together.' },
+        ],
+      },
     },
     bookPage: {
       eyebrow: 'Intro call',
