@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare
 
 # LMS/academy/synergify/workers переехали в master5d/synergify-platform (Ф0.5 cutover 2026-08-06).
-# Здесь остался личный контур mamaev.coach: hub (+blog merge) и mentor.
+# Здесь остался личный контур mamaev.coach: hub (+blog merge); сабдомен mentor припаркован (редирект на главную).
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
     paths:
       - 'hub/**'
       - 'blog/**'
-      - 'mentor/**'
+      - 'redirects/mentor/**'
       - '.github/workflows/deploy.yml'
 
 env:
@@ -110,7 +110,7 @@ jobs:
           fi
           node blog/scripts/foundry-record.mjs "${slugs[@]}"
 
-  # ── mentor.mamaev.coach (B2B one-pager) ───────────────────
+  # ── mentor.mamaev.coach: припаркован, один общий редирект на mamaev.coach (redirects/mentor/_redirects) ──
   deploy-mentor:
     runs-on: ubuntu-latest
     permissions:
@@ -121,14 +121,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: mentor/package-lock.json
-      - name: Install
-        working-directory: mentor
-        run: npm ci
-      - name: Build
-        working-directory: mentor
-        run: npm run build
       - name: Ensure project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -150,7 +142,7 @@ jobs:
           set -o pipefail
           for wait in 0 60 120 240; do
             sleep "$wait"
-            if npx wrangler pages deploy mentor/out \
+            if npx wrangler pages deploy redirects/mentor \
                 --project-name=mamaev-coach-mentor \
                 --branch=main \
                 --commit-message="${{ github.sha }}" 2>&1 | tee deploy.log; then
