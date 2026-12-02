@@ -1,4 +1,4 @@
-import { ThemeToggle } from '@desops/ui-kit'
+import { ThemeCycle } from '@/components/theme-cycle'
 import { HeaderLangSwitch } from '@/components/header-lang-switch'
 import { HeaderNav } from '@/components/header-nav'
 
@@ -24,7 +24,7 @@ export function SiteHeader() {
       <HeaderNav />
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
         <HeaderLangSwitch />
-        <ThemeToggle />
+        <ThemeCycle />
       </div>
     </header>
   )
