@@ -37,7 +37,7 @@ export interface Principle {
 }
 
 export interface NeolabContent {
-  nav: { lab: string; projects: string; blog: string; events: string }
+  nav: { lab: string; projects: string; blog: string; events: string; intent: string }
   mark: { name: string; sub: string }
   hero: {
     eyebrow: string
@@ -202,7 +202,7 @@ const SOCIALS = [
 
 export const neolab: Record<Locale, NeolabContent> = {
   ru: {
-    nav: { lab: 'Лаба', projects: 'Проекты', blog: 'Блог', events: 'События' },
+    nav: { lab: 'Лаба', projects: 'Efforts', blog: 'Блог', events: 'События', intent: 'Intent' },
     mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
     hero: {
       eyebrow: 'self-directed neolab · с декабря 2022',
@@ -259,7 +259,7 @@ export const neolab: Record<Locale, NeolabContent> = {
     },
   },
   en: {
-    nav: { lab: 'Lab', projects: 'Projects', blog: 'Blog', events: 'Events' },
+    nav: { lab: 'Lab', projects: 'Efforts', blog: 'Blog', events: 'Events', intent: 'Intent' },
     mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
     hero: {
       eyebrow: 'self-directed neolab · since December 2022',
@@ -319,4 +319,17 @@ export const neolab: Record<Locale, NeolabContent> = {
 
 export function getNeolab(locale: Locale): NeolabContent {
   return neolab[locale]
+}
+
+/** Top-bar section links in order: Lab (home) first, then Efforts, Blog, Events, Intent. */
+export function navItems(locale: Locale): { href: string; label: string }[] {
+  const t = neolab[locale].nav
+  const base = locale === 'en' ? '/en' : ''
+  return [
+    { href: `${base}/`, label: t.lab },
+    { href: `${base}/projects/`, label: t.projects },
+    { href: `${base}/blog/`, label: t.blog },
+    { href: `${base}/events/`, label: t.events },
+    { href: `${base}/intent/`, label: t.intent },
+  ]
 }

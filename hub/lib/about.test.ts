@@ -87,8 +87,8 @@ describe('pageMeta', () => {
     }
   })
 
-  it('INFO_PATHS lists the four routes', () => {
-    expect(INFO_PATHS).toEqual(['/about/', '/about/team/', '/contact/', '/book/'])
+  it('INFO_PATHS lists the five routes', () => {
+    expect(INFO_PATHS).toEqual(['/about/', '/about/team/', '/contact/', '/book/', '/intent/'])
   })
 })
 
@@ -100,8 +100,10 @@ describe('sitemap wiring', () => {
       'https://mamaev.coach/about/team/',
       'https://mamaev.coach/contact/',
       'https://mamaev.coach/book/',
+      'https://mamaev.coach/intent/',
     ])
     expect(e[3].alternates.languages.en).toBe('https://mamaev.coach/en/book/')
+    expect(e[4].alternates.languages.en).toBe('https://mamaev.coach/en/intent/')
   })
 
   it('app/sitemap.ts actually uses infoSitemapEntries', () => {

@@ -247,9 +247,9 @@ export function getAbout(locale: Locale): AboutContent {
   return CONTENT[locale]
 }
 
-export type PageKey = 'about' | 'team' | 'contact' | 'book'
+export type PageKey = 'about' | 'team' | 'contact' | 'book' | 'intent'
 
-const PATHS: Record<PageKey, string> = { about: '/about/', team: '/about/team/', contact: '/contact/', book: '/book/' }
+const PATHS: Record<PageKey, string> = { about: '/about/', team: '/about/team/', contact: '/contact/', book: '/book/', intent: '/intent/' }
 
 const META: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
   about: {
@@ -263,6 +263,10 @@ const META: Record<PageKey, Record<Locale, { title: string; description: string 
   contact: {
     ru: { title: 'Контакты — mamaev.coach', description: 'Telegram, почта, LinkedIn, GitHub и бесплатный звонок на 30 минут.' },
     en: { title: 'Contact — mamaev.coach', description: 'Telegram, email, LinkedIn, GitHub and a free 30-minute call.' },
+  },
+  intent: {
+    ru: { title: 'Intent — зачем существует лаба — mamaev.coach', description: 'Публичный пересказ намерения лаборатории: зачем она существует, куда движется, что не должно ухудшаться и что побеждает при конфликте.' },
+    en: { title: 'Intent — why the lab exists — mamaev.coach', description: 'A public retelling of the lab’s intent: why it exists, where it is heading, what must not get worse and what wins in a conflict.' },
   },
   book: {
     ru: { title: 'Забронировать звонок — mamaev.coach', description: 'Бесплатный звонок на 30 минут в Google Meet: разберём задачу и где в ней может помочь AI.' },

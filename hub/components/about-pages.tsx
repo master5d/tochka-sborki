@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { aboutMenuLinks, EMAIL, getAbout, TELEGRAM_URL } from '@/lib/about'
 import { getNeolab } from '@/lib/neolab'
+import { getIntent } from '@/lib/intent'
 import type { Locale } from '@/lib/dictionaries'
 import { BookingEmbed } from '@/components/booking-embed'
 import { ContactForm } from '@/components/contact-form'
@@ -250,6 +251,41 @@ export function BookPage({ locale }: { locale: Locale }) {
           <a href={links.company[1].href} style={{ color: 'var(--text-accent)' }}>{getAbout(locale).menu.company.contact}</a>
         </p>
       </Section>
+    </Page>
+  )
+}
+
+export function IntentPage({ locale }: { locale: Locale }) {
+  const t = getIntent(locale)
+  const links = aboutMenuLinks(locale)
+  const muted: CSSProperties = { color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }
+  return (
+    <Page wide>
+      <p style={eyebrow}>{t.eyebrow}</p>
+      <h1 style={{ ...h1, marginTop: '0.5rem' }}>{t.title}</h1>
+      <p style={lead}>{t.lead}</p>
+      <p style={{ ...muted, fontSize: 'var(--text-sm)', marginTop: '1rem' }}>{t.status}</p>
+
+      {t.sections.map(sec => (
+        <Section key={sec.id} title={sec.title}>
+          {sec.intro && <p style={{ ...muted, marginBottom: '1rem', color: 'var(--text-primary)' }}>{sec.intro}</p>}
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+            {sec.items.map((it, i) => (
+              <li key={it.title ?? i} style={card}>
+                {it.title && <h3 style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{it.title}</h3>}
+                <p style={{ ...muted, fontSize: 'var(--text-sm)' }}>{it.text}</p>
+              </li>
+            ))}
+          </ul>
+          {sec.note && <p style={{ ...muted, fontSize: 'var(--text-sm)', marginTop: '0.75rem', borderLeft: '2px solid var(--text-accent)', paddingLeft: '0.75rem' }}>{sec.note}</p>}
+        </Section>
+      ))}
+
+      <p style={{ ...muted, fontSize: 'var(--text-xs)', marginTop: '3rem' }}>{t.source}</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
+        <a href={links.company[0].href} style={ghost}>{t.aboutCta}</a>
+        <a href={links.book} style={cta}>{t.bookCta}</a>
+      </div>
     </Page>
   )
 }
