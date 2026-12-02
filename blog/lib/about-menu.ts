@@ -1,4 +1,4 @@
-// SHARED CHROME — identical copy lives in blog/lib/about-menu.ts. Keep in sync;
+// SHARED CHROME — identical copies live in hub/ and blog/. Keep in sync;
 // see docs/superpowers/specs/2026-06-02-blog-split-design.md
 // Strings and destinations of the header "About / О нас" mega-menu.
 export type MenuLocale = 'ru' | 'en'

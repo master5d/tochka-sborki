@@ -54,7 +54,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
           )}
         </div>
 
-        <aside className={styles.postAside}>
+        <aside className={styles.postAside} aria-label={s.onThisPage}>
           <PostToc containerId="post-body" label={s.onThisPage} />
           <section className={`${styles.discuss} ${styles.discussAside}`} aria-label={s.discussLabel}>
             <p className={styles.sectionLabel}>{s.discussLabel}</p>

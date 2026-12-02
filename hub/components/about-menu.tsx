@@ -1,5 +1,5 @@
 'use client'
-// SHARED CHROME — identical copy lives in blog/components/about-menu.tsx. Keep in sync.
+// SHARED CHROME — identical copies live in hub/ and blog/ (hub/lib/about-menu.test.ts guards drift). Keep in sync.
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { aboutMenu, aboutMenuLinks } from '@/lib/about-menu'
@@ -58,8 +58,6 @@ export function AboutMenu() {
         type="button"
         className={styles.trigger}
         aria-expanded={open}
-        aria-haspopup="true"
-        aria-controls="about-menu-panel"
         onClick={e => (mouse.current && e.detail > 0 ? setOpen(true) : setOpen(o => !o))}
       >
         {m.label}
@@ -67,7 +65,7 @@ export function AboutMenu() {
       </button>
 
       {open && (
-        <div id="about-menu-panel" className={styles.panel}>
+        <div className={styles.panel} tabIndex={-1}>
           <div className={styles.col}>
             <p className={styles.colTitle}>{m.team.title}</p>
             <p className={styles.person}>{m.team.name}</p>
