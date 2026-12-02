@@ -1,5 +1,6 @@
 /* SHARED CHROME — mirror of hub/app/globals.css. Keep in sync; see docs/superpowers/specs/2026-06-02-blog-split-design.md */
 @import "../themes/model-kit.css";
+@import "../themes/motion.css";
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 

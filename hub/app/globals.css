@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@desops/ui-kit/globals.css";
 @import "../themes/model-kit.css";
+@import "../themes/motion.css";
 @import "../themes/quest.css";
 @import "../themes/neolab.css";
 

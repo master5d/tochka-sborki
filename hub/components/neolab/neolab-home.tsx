@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/dictionaries'
 import { getNeolab } from '@/lib/neolab'
 import { AsciiPlate } from './ascii-plate'
+import { HeroLoop } from './hero-loop'
 import { ProjectCard } from './project-card'
 import { SiteFooter } from './site-footer'
 
@@ -19,6 +20,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         {/* ── HERO ───────────────────────────────────────── */}
         <section className="nl-hero">
           <div className="nl-hero__glow" aria-hidden="true" />
+          <HeroLoop pauseLabel={t.hero.loopPause} playLabel={t.hero.loopPlay} />
           <div className="nl-wrap">
             <div className="nl-hero__grid">
               <div>
@@ -42,7 +44,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── FIELD RECORD ───────────────────────────────── */}
-        <section className="nl-section" aria-labelledby="record-h">
+        <section className="nl-section nl-reveal" aria-labelledby="record-h">
           <div className="nl-wrap">
             <div className="nl-meta-row">
               <h2 id="record-h" className="nl-label nl-label--accent nl-rule">{t.record.label}</h2>
@@ -61,7 +63,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── PROJECTS ───────────────────────────────────── */}
-        <section className="nl-section" aria-labelledby="projects-h">
+        <section className="nl-section nl-reveal" aria-labelledby="projects-h">
           <div className="nl-wrap">
             <div className="nl-meta-row">
               <h2 id="projects-h" className="nl-h2 nl-rule">{t.projects.label}</h2>
@@ -79,7 +81,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── PRINCIPLES ─────────────────────────────────── */}
-        <section id="lab" className="nl-section" aria-labelledby="lab-h" style={{ scrollMarginTop: '4rem' }}>
+        <section id="lab" className="nl-section nl-reveal" aria-labelledby="lab-h" style={{ scrollMarginTop: '4rem' }}>
           <div className="nl-wrap">
             <div className="nl-meta-row">
               <h2 id="lab-h" className="nl-h2 nl-rule">{t.principles.label}</h2>
@@ -98,7 +100,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── OPERATOR ───────────────────────────────────── */}
-        <section className="nl-section" aria-labelledby="op-h">
+        <section className="nl-section nl-reveal" aria-labelledby="op-h">
           <div className="nl-wrap">
             <span className="nl-label nl-label--accent nl-rule nl-rule--dash">{t.operator.label}</span>
             <h2 id="op-h" className="nl-h2" style={{ margin: '1.5rem 0 1.5rem' }}>{t.operator.heading}</h2>
@@ -107,7 +109,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── OPEN CHANNEL ───────────────────────────────── */}
-        <section className="nl-section" aria-labelledby="ch-h" style={{ background: 'var(--bg-secondary)' }}>
+        <section className="nl-section nl-reveal" aria-labelledby="ch-h" style={{ background: 'var(--bg-secondary)' }}>
           <div className="nl-wrap">
             <span className="nl-label nl-label--accent">{t.channel.label}</span>
             <h2 id="ch-h" className="nl-h2" style={{ margin: '1.25rem 0 1.25rem', maxWidth: '820px' }}>{t.channel.heading}</h2>

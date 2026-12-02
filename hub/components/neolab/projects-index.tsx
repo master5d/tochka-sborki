@@ -20,7 +20,7 @@ export function ProjectsIndex({ locale }: { locale: Locale }) {
             <p className="nl-lead" style={{ marginTop: '1.5rem' }}>{p.lead}</p>
           </div>
         </section>
-        <section className="nl-section" style={{ paddingTop: '2.5rem' }}>
+        <section className="nl-section nl-reveal" style={{ paddingTop: '2.5rem' }}>
           <div className="nl-wrap">
             <span className="nl-label">{p.filterLabel}</span>
             <FieldFilter

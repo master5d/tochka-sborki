@@ -1,0 +1,54 @@
+/* SHARED CHROME — идентичные копии в hub/themes и blog/themes (тест hub/lib/motion.test.ts).
+   Токены движения mamaev.coach: быстрый старт, мягкий хвост, одна система кривых.
+   Spec: docs/superpowers/specs/2026-12-01-cinematic-showcase-motion-design.md */
+:root {
+  --motion-duration-micro: 120ms;
+  --motion-duration-ui: 240ms;
+  --motion-duration-exit: 160ms;
+  --motion-duration-reveal: 700ms;
+  --motion-duration-hero: 900ms;
+  --motion-duration-page: 300ms;
+
+  --motion-ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-reveal: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-hero: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --motion-distance-sm: 8px;
+  --motion-distance-md: 16px;
+  --motion-distance-lg: 24px;
+
+  --motion-stagger: 80ms;
+  --motion-stagger-cap: 480ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-distance-sm: 0px;
+    --motion-distance-md: 0px;
+    --motion-distance-lg: 0px;
+    --motion-duration-reveal: 200ms;
+    --motion-duration-hero: 200ms;
+    --motion-stagger: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Смена темы: мягкий переход цветов, без полноэкранного view-transition */
+  html {
+    transition: background-color var(--motion-duration-ui) var(--motion-ease-ui), color var(--motion-duration-ui) var(--motion-ease-ui);
+  }
+}
+
+/* hub ↔ blog: один cross-fade вместо жёсткой перезагрузки (cross-document view transition, Chrome 126+/Safari 18.2+;
+   где не поддерживается — обычная навигация). Только opacity, шапка неподвижна. Якорные переходы (#id) — same-document, не затрагиваются. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-exit); }
+  ::view-transition-new(root) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-ui); }
+  ::view-transition-group(site-header) { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

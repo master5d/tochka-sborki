@@ -37,7 +37,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
 
           <header>
             {topic && <span className={styles.postTopic}>{topic}</span>}
-            <h1 className={styles.postTitle}>{r.title}</h1>
+            <h1 className={`${styles.postTitle} ${styles.rise}`}>{r.title}</h1>
             <div className={styles.postMeta}>
               {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
             </div>
@@ -45,7 +45,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
           </header>
 
           {r.takeaways.length > 0 && (
-            <section className={styles.box} aria-label={s.keyTakeaways}>
+            <section className={`${styles.box} ${styles.rise}`} aria-label={s.keyTakeaways}>
               <p className={styles.boxLabel}>{s.keyTakeaways}</p>
               <ul className={styles.boxList}>
                 {r.takeaways.map((t, i) => <li key={`${i}-${t}`}>{t}</li>)}

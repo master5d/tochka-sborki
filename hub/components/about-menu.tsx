@@ -17,6 +17,7 @@ export function AboutMenu() {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const mouse = useRef(false) // курсор над меню: клик не должен закрывать то, что открыл hover
+  const byPointer = useRef(false) // открыто указателем (не клавиатурой): только тогда играет menuIn
 
   useEffect(() => {
     if (!open) return
@@ -43,6 +44,7 @@ export function AboutMenu() {
       onPointerEnter={e => {
         if (e.pointerType !== 'mouse') return // тач: hover-событие приходит перед click и сломало бы toggle
         mouse.current = true
+        byPointer.current = true
         setOpen(true)
       }}
       onPointerLeave={e => {
@@ -58,14 +60,18 @@ export function AboutMenu() {
         type="button"
         className={styles.trigger}
         aria-expanded={open}
-        onClick={e => (mouse.current && e.detail > 0 ? setOpen(true) : setOpen(o => !o))}
+        onClick={e => {
+          byPointer.current = e.detail > 0
+          if (mouse.current && e.detail > 0) setOpen(true)
+          else setOpen(o => !o)
+        }}
       >
         {m.label}
         <span aria-hidden="true" className={styles.caret}>▾</span>
       </button>
 
       {open && (
-        <div className={styles.panel} tabIndex={-1}>
+        <div className={byPointer.current ? `${styles.panel} ${styles.panelIn}` : styles.panel} tabIndex={-1}>
           <div className={styles.col}>
             <p className={styles.colTitle}>{m.team.title}</p>
             <p className={styles.person}>{m.team.name}</p>
