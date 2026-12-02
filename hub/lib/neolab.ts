@@ -46,6 +46,8 @@ export interface NeolabContent {
     lead: string
     ctaPrimary: string
     ctaSecondary: string
+    loopPause: string
+    loopPlay: string
   }
   ascii: { command: string; steps: [string, string, string] }
   fields: string[]
@@ -211,6 +213,8 @@ export const neolab: Record<Locale, NeolabContent> = {
       lead: 'Независимая исследовательская лаборатория одного человека и его агентов. Ни университета, ни корпорации, ни венчурного фонда над ней: задачи выбирает сама лаба, и сама за них отвечает.',
       ctaPrimary: 'Смотреть проекты',
       ctaSecondary: 'Как устроена лаба →',
+      loopPause: 'Пауза фона',
+      loopPlay: 'Играть фон',
     },
     ascii: { command: '$ lab.run(question)_', steps: ['ГИПОТЕЗА', 'ПРОВЕРКА', 'ЖУРНАЛ'] },
     fields: ['AGENTS', 'RESEARCH', 'EDUCATION', 'COOPERATION', 'SOVEREIGNTY'],
@@ -268,6 +272,8 @@ export const neolab: Record<Locale, NeolabContent> = {
       lead: 'An independent research lab of one person and their agents. No university, corporation or venture fund above it: the lab picks its own problems and answers for them.',
       ctaPrimary: 'See the projects',
       ctaSecondary: 'How the lab works →',
+      loopPause: 'Pause background',
+      loopPlay: 'Play background',
     },
     ascii: { command: '$ lab.run(question)_', steps: ['HYPOTHESIS', 'CHECK', 'JOURNAL'] },
     fields: ['AGENTS', 'RESEARCH', 'EDUCATION', 'COOPERATION', 'SOVEREIGNTY'],

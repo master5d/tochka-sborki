@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/dictionaries'
 import { getNeolab } from '@/lib/neolab'
 import { AsciiPlate } from './ascii-plate'
+import { HeroLoop } from './hero-loop'
 import { ProjectCard } from './project-card'
 import { SiteFooter } from './site-footer'
 
@@ -19,6 +20,7 @@ export function NeolabHome({ locale }: { locale: Locale }) {
         {/* ── HERO ───────────────────────────────────────── */}
         <section className="nl-hero">
           <div className="nl-hero__glow" aria-hidden="true" />
+          <HeroLoop pauseLabel={t.hero.loopPause} playLabel={t.hero.loopPlay} />
           <div className="nl-wrap">
             <div className="nl-hero__grid">
               <div>
