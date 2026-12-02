@@ -1,6 +1,6 @@
 import type { Locale } from './dictionaries'
 
-// /colab/ — B2B-оффер «агентский инжиниринг». Перенесён из бывшего mentor.mamaev.coach (без кейсов).
+// /colab/ — B2B-оффер «агентский инжиниринг». Перенесён из бывшего сабдомена mentor (без кейсов).
 
 export interface ColabService {
   label: string
