@@ -17,6 +17,7 @@ export type ShellStrings = {
   discussCta: string
   shownLabel: string
   faqLabel: string
+  aiAssistedLabel: string
   authorPath: string
   aboutAuthor: { heading: string; name: string; line: string }
 }
@@ -35,6 +36,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     discussCta: 'Написать в Telegram',
     shownLabel: 'Показано текстов:',
     faqLabel: 'Частые вопросы',
+    aiAssistedLabel: 'Текст подготовлен с помощью ИИ',
     authorPath: '/about/team/',
     aboutAuthor: {
       heading: 'Об авторе',
@@ -55,6 +57,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     discussCta: 'Message on Telegram',
     shownLabel: 'Posts shown:',
     faqLabel: 'FAQ',
+    aiAssistedLabel: 'This text was prepared with the help of AI',
     authorPath: '/en/about/team/',
     aboutAuthor: {
       heading: 'About the author',

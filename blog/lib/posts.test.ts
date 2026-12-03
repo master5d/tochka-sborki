@@ -169,6 +169,12 @@ describe('shell fields (category / takeaways / cover)', () => {
     expect([...CATEGORIES]).toEqual(['ai', 'agents', 'infra', 'practice', 'inner'])
   })
 
+  it('localizedPost: aiAssisted is false unless the post sets it true (both locales)', () => {
+    expect(localizedPost(base(), 'ru').aiAssisted).toBe(false)
+    expect(localizedPost(base({ aiAssisted: true, en: { title: 'T', description: 'd', readingTime: '1' } }), 'en').aiAssisted).toBe(true)
+    expect(localizedPost(base({ aiAssisted: true }), 'ru').aiAssisted).toBe(true)
+  })
+
   it('localizedPost gives an empty takeaways array when the post has none', () => {
     expect(localizedPost(base(), 'ru').takeaways).toEqual([])
   })

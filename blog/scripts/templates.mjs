@@ -108,6 +108,7 @@ export function registryStub(slug, kind = 'post') {
     related: [],${kindLine}
     // category: 'ai',   // ai | agents | infra | practice | inner — тема для фильтра индекса
     // takeaways: ['…', '…', '…'],   // блок «Главное» (RU); EN — en.takeaways
+    // aiAssisted: true,   // метка «подготовлено с ИИ» — значение из LF: GET /api/published/<slug> → aiAssisted
     en: { title: 'TODO', description: 'TODO', readingTime: '~5 min' },
   },`
 }

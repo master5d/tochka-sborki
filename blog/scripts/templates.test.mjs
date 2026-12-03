@@ -53,6 +53,7 @@ describe('registryStub', () => {
     const s = registryStub('essay', 'post')
     expect(s).toContain("// category: 'ai'")
     expect(s).toContain('// takeaways: [')
+    expect(s).toContain('// aiAssisted: true')
     expect(s).not.toMatch(/^ {4}category:/m)
   })
 })

@@ -32,6 +32,7 @@ export type Post = {
   cover?: string         // путь к обложке; нет — типографская обложка
   faq?: FaqItem[]        // вопросы-ответы в конце поста (RU canon); нет — секция скрыта
   foundryPiece?: number   // Logos Foundry piece id (text canon); CI records the blog distribution by it
+  aiAssisted?: boolean    // метка «подготовлено с ИИ» (LF /api/published/<slug>.aiAssisted); true — строка раскрытия в шапке поста
 }
 
 export const SITE = {
@@ -320,6 +321,7 @@ export type ResolvedPost = {
   takeaways: string[]
   cover?: string
   faq: FaqItem[]
+  aiAssisted: boolean
 }
 
 /** All locale-dependent post fields resolved in one place. Falls back to ru canon. */
@@ -339,5 +341,6 @@ export function localizedPost(post: Post, locale: Locale): ResolvedPost {
     cover: post.cover,
     // EN не берёт RU-FAQ; пары с пустым q или a отбрасываются
     faq: ((locale === 'en' && post.en ? post.en.faq : post.faq) ?? []).filter(i => i.q.trim() && i.a.trim()),
+    aiAssisted: post.aiAssisted === true,
   }
 }

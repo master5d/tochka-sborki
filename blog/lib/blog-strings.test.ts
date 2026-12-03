@@ -29,6 +29,10 @@ describe('shell strings', () => {
     expect(en.authorPath).toBe('/en/about/team/')
   })
 
+  it('AI-disclosure label is set for both locales', () => {
+    for (const loc of ['ru', 'en'] as const) expect(getShellStrings(loc).aiAssistedLabel.trim().length).toBeGreaterThan(0)
+  })
+
   it('ru and en differ (not copy-pasted)', () => {
     expect(getShellStrings('ru').allLabel).not.toBe(getShellStrings('en').allLabel)
   })

@@ -41,6 +41,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
             <div className={styles.postMeta}>
               {r.formattedDate} · {locale === 'en' ? SITE.nameEn : post.author} · {r.readingTime}
             </div>
+            {r.aiAssisted && <p className={styles.postMeta} data-ai-assisted>{s.aiAssistedLabel}</p>}
             {(r.cover || topic) && <PostCover topicLabel={topic} cover={r.cover} />}
           </header>
 
