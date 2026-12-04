@@ -9,13 +9,24 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
-const src = join(repoRoot, '..', 'NAUTILUS', 'core', 'desops', 'ui-kit')
+// Where NAUTILUS lives, first existing wins: explicit NAUTILUS_ROOT, then the
+// neighbour in the flat lab layout (C:\telo\🧭-NAUTILUS), then the neighbour in
+// the old Efforts tier layout (Efforts\Ongoing\NAUTILUS next to mc_hub).
+const KIT = ['core', 'desops', 'ui-kit']
+const candidates = [
+  ...(process.env.NAUTILUS_ROOT ? [process.env.NAUTILUS_ROOT] : []),
+  join(repoRoot, '..', '🧭-NAUTILUS'),
+  join(repoRoot, '..', 'NAUTILUS'),
+].map((root) => join(root, ...KIT))
+const src = candidates.find((c) => existsSync(c))
 // Inside hub/ so Node/Turbopack module resolution from the vendored source
 // walks up into hub/node_modules, where npm installs the kit's dependencies.
 const dest = join(repoRoot, 'hub', 'vendor', 'desops-ui-kit')
 
-if (!existsSync(src)) {
-  console.error(`source kit not found: ${src}`)
+if (!src) {
+  console.error('source kit not found; tried:')
+  for (const c of candidates) console.error(`  ${c}`)
+  console.error('set NAUTILUS_ROOT to the NAUTILUS checkout to override')
   process.exit(1)
 }
 

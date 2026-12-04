@@ -31,7 +31,7 @@ Model kit в читательском регистре: тот же чертёж
 
 ## Доктрина
 
-- `C:\telo\Efforts\Ongoing\NAUTILUS\core\desops\doctrine\INDEX.md`
+- `C:\telo\🧭-NAUTILUS\core\desops\doctrine\INDEX.md`
 
 ## Legacy
 
