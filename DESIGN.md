@@ -30,7 +30,7 @@ Model kit: конструктивистский чертёж — гигантс�
 
 ## Доктрина
 
-- `C:\telo\Efforts\Ongoing\NAUTILUS\core\desops\doctrine\INDEX.md`
+- `C:\telo\🧭-NAUTILUS\core\desops\doctrine\INDEX.md`
 
 ## Legacy
 

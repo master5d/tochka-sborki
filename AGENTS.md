@@ -13,7 +13,7 @@
 ## Монорепо (mc_hub)
 Корень репо — `mc_hub`: личный контур `mamaev.coach`. Лендинг (`hub/`), блог (`blog/` — отдельный апп) — соседи в корне (B2B `mentor/` упразднён 2026-12-02, его оффер — `/colab/`); `feedback/`, `docs/` (superpowers specs/plans) и `skills/` — repo-wide, в корне.
 
-> **Курс «Точка Сборки» (`LMS/`), академия (`academy/`), зонтик `synergify/` и CF Worker API (`workers/`) здесь больше НЕ живут** — переехали в репо lms-engine (`C:\telo\Efforts\On\lms-engine`, GitHub `master5d/synergify-platform`; cutover 2026-08-06). Всё про курс/академию/worker — в его CLAUDE.md/README.
+> **Курс «Точка Сборки» (`LMS/`), академия (`academy/`), зонтик `synergify/` и CF Worker API (`workers/`) здесь больше НЕ живут** — переехали в репо lms-engine (`C:\telo\🚀-lms-engine`, GitHub `master5d/synergify-platform`; cutover 2026-08-06). Всё про курс/академию/worker — в его CLAUDE.md/README.
 > Агентский канон курса, RPG, scaffold, гвардов контента и Gemini-Notebook перенесён в `lms-engine/CLAUDE.md` (2026-10-04).
 
 ## Сайты (domain split 2026-07-30: учебное → synergify.com (lms-engine), личное → mamaev.coach (этот репо))

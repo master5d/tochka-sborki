@@ -1,5 +1,8 @@
 # One-shot local encoder for the quest page. Not run in CI: outputs are committed.
 # Requires: Python 3 with Pillow (NAUTILUS venv or system Python already has it).
+# Requires: pwsh 7 — the defaults below carry the flat-layout emoji path in a BOM-less
+# file, which Windows PowerShell 5.1 reads as mojibake. Run: pwsh hub/scripts/quest-assets.ps1
+#Requires -Version 7
 #
 # Wave C: the seven scenes now ship as two states each — day and night, both the
 # world-v3 tall (848x1264) art — and the old horizontal loops are retired (they
@@ -31,9 +34,9 @@
 # with an alpha channel (the seam feather), heavier than the opaque 400 KB
 # scene posters; same weight class as the 900 KB loop videos.
 param(
-  [string]$Media = 'C:\telo\Efforts\Ongoing\NAUTILUS\core\desops\taste\_media\world-v3',
-  [string]$Loops = 'C:\telo\Efforts\Ongoing\NAUTILUS\.worktrees\world-v3\core\image-pool\worlds\mamaev-quest\loops-v3',
-  [string]$Plates = 'C:\telo\Efforts\Ongoing\NAUTILUS\.worktrees\world-v3\core\desops\taste\_media\world-v3\plates',
+  [string]$Media = 'C:\telo\🧭-NAUTILUS\core\desops\taste\_media\world-v3',
+  [string]$Loops = 'C:\telo\🧭-NAUTILUS\core\image-pool\worlds\mamaev-quest\loops-v3',
+  [string]$Plates = 'C:\telo\🧭-NAUTILUS\core\desops\taste\_media\world-v3\plates',
   [string]$Outcomes = '',
   [string]$CampWide = ''
 )
