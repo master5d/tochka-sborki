@@ -30,7 +30,7 @@
 
 Личные проекты Александра Мамаева (`mamaev.coach`). Один git-репозиторий, несколько независимых деплоев на Cloudflare.
 
-> Курс «Точка Сборки» (`LMS/`), академия (`academy/`), зонтик `synergify/` и CF Worker API (`workers/`) переехали в отдельный репо **lms-engine** (`C:\telo\Efforts\On\lms-engine`, GitHub `master5d/synergify-platform`; cutover 2026-08-06).
+> Курс «Точка Сборки» (`LMS/`), академия (`academy/`), зонтик `synergify/` и CF Worker API (`workers/`) переехали в отдельный репо **lms-engine** (`C:\telo\🚀-lms-engine`, GitHub `master5d/synergify-platform`; cutover 2026-08-06).
 
 ## Структура
 
