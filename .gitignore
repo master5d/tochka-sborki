@@ -31,3 +31,6 @@ logs/
 
 # письма: собранные выпуски (build.mjs --out по умолчанию)
 blog/newsletter/dist/
+# кэши инструментов (impeccable/semgrep) — артефакты, не работа
+**/.impeccable/hook.cache.json
+.semgrep/
