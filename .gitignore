@@ -34,3 +34,5 @@ blog/newsletter/dist/
 # кэши инструментов (impeccable/semgrep) — артефакты, не работа
 **/.impeccable/hook.cache.json
 .semgrep/
+# снимки визуальной проверки (playwright, шаг плана блога 2026-12-01): воспроизводимы, 35 МБ — в историю не кладём
+blog/design/notes/*.png
