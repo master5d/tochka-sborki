@@ -51,7 +51,7 @@ echo '{"source":"paste","content":"<сырой текст>","title":"<загол
 На Windows надёжнее через временный файл и stdin-pipe:
 запиши ticket JSON во временный файл Write-тулом, затем `Get-Content ticket.json -Raw | node feedback/scripts/fb.mjs add` (PowerShell) или `cat ticket.json | node feedback/scripts/fb.mjs add` (bash), затем удали временный файл.
 
-Если CLI ответил `duplicate:` — сообщи пользователю, что тикет уже есть, и покажи его id.
+Если CLI ответил `duplicate:` — сообщи пользователю, что тикет уже есть, и покажи его id. Для новой записи возьми ID из stdout CLI и сверь статус по этому ID в `feedback/feedback.jsonl`. Если команда или проверка недоступна, выведи черновик или непроверенный результат и причину.
 
 ### Шаг 4 — триаж-карточка в терминал
 

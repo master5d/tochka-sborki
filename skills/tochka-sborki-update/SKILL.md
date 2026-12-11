@@ -14,12 +14,12 @@ description: >
 # Точка Сборки Course Updater
 
 You are updating an interactive Russian-language course on Claude Code and agent-based programming.
-The course lives under `LMS/tochka-sborki/` (the `LMS/` container holds one folder per course) with strict naming and style conventions.
+The course lives in `LMS/tochka-sborki/` within the **lms-engine** repository, as identified by the mc_hub AGENTS.md. Before editing, confirm the lms-engine worktree and branch, target channel/language, and exact meeting source. Follow the current course contract in that repo.
 Your job is to make changes cleanly and then cascade updates to all dependent files so nothing gets out of sync.
 
 ## Project Map
 
-All course paths are relative to `LMS/tochka-sborki/` (repo root holds the monorepo: `LMS/`, `hub/`, `mentor/`, `workers/`, `docs/`).
+All course paths below are relative to `LMS/tochka-sborki/` in lms-engine. Verify the current layout before using a path from the examples.
 
 ```
 LMS/tochka-sborki/
@@ -218,6 +218,8 @@ When adding templates, examples, or experiment files:
 - Each file should have a clear header explaining its purpose
 
 ## Cascade Checklist
+
+After writing, list the updated references and verify that each resolves to the intended meeting and language. Run the applicable course pack build from the lms-engine worktree using its `AGENTS.md` instructions and report the result.
 
 After ANY structural change (new meeting, renamed file, reorganized content), verify:
 
