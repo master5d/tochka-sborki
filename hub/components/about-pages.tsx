@@ -306,7 +306,7 @@ export function ColabPage({ locale }: { locale: Locale }) {
       </p>
 
       <Section title={t.situations.heading}>
-        <ul style={{ ...muted, margin: 0, paddingInlineStart: '1.25rem', display: 'grid', gap: '0.5rem' }}>
+        <ul style={{ ...caseDetail, margin: 0, paddingInlineStart: '1.25rem', display: 'grid', gap: '0.5rem' }}>
           {t.situations.items.map(item => <li key={item}>{item}</li>)}
         </ul>
       </Section>
