@@ -286,6 +286,7 @@ export function IntentPage({ locale }: { locale: Locale }) {
 
 export function ColabPage({ locale }: { locale: Locale }) {
   const t = getColab(locale)
+  const caseDetail: CSSProperties = { margin: '0.2rem 0 0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }
   return (
     <Page wide>
       <p style={eyebrow}>{t.eyebrow}</p>
@@ -304,10 +305,16 @@ export function ColabPage({ locale }: { locale: Locale }) {
         <a href={t.ctaSecondary.href} style={ghost}>{t.ctaSecondary.label}</a>
       </p>
 
+      <Section title={t.situations.heading}>
+        <ul style={{ ...muted, margin: 0, paddingInlineStart: '1.25rem', display: 'grid', gap: '0.5rem' }}>
+          {t.situations.items.map(item => <li key={item}>{item}</li>)}
+        </ul>
+      </Section>
+
       <section style={{ marginTop: '3.5rem' }} aria-labelledby="colab-services">
         <p style={eyebrow}>{t.servicesLabel}</p>
         <h2 id="colab-services" style={{ ...h2, margin: '0.5rem 0 1.25rem' }}>{t.servicesHeading}</h2>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))' }}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))' }}>
           {t.services.map(s => (
             <li key={s.label} style={card}>
               <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{s.label}</span>
@@ -324,6 +331,25 @@ export function ColabPage({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </section>
+
+      <Section title={t.cases.heading}>
+        <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))' }}>
+          {t.cases.items.map(item => (
+            <article key={item.title} style={card}>
+              <h3 style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-lg)' }}>{item.title}</h3>
+              <dl style={{ margin: 0 }}>
+                <dt><strong>{t.cases.labels.problem}</strong></dt>
+                <dd style={caseDetail}>{item.problem}</dd>
+                <dt><strong>{t.cases.labels.work}</strong></dt>
+                <dd style={caseDetail}>{item.work}</dd>
+                <dt><strong>{t.cases.labels.evidence}</strong></dt>
+                <dd style={caseDetail}>{item.evidence}</dd>
+              </dl>
+              <a href={item.href} style={{ color: 'var(--text-accent)' }}>{item.linkLabel}</a>
+            </article>
+          ))}
+        </div>
+      </Section>
 
       <section style={{ marginTop: '3.5rem', borderTop: '1px solid var(--border-color)', paddingTop: '2rem' }} aria-labelledby="colab-process">
         <p style={eyebrow}>{t.processLabel}</p>

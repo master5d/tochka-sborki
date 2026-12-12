@@ -8,7 +8,7 @@ const keysOf = (o: unknown, prefix = ''): string[] =>
       ? o.flatMap((v, i) => keysOf(v, `${prefix}${i}.`))
       : [prefix]
 
-describe('colab content (ported from mentor, without cases)', () => {
+describe('colab content', () => {
   it('ru and en have the same shape', () => {
     expect(keysOf(getColab('en'), '').sort()).toEqual(keysOf(getColab('ru'), '').sort())
   })
@@ -38,8 +38,12 @@ describe('colab content (ported from mentor, without cases)', () => {
     expect(getColab('ru').ctaSecondary.href).toBe('https://ai.synergify.com')
     expect(getColab('en').ctaSecondary.href).toBe('https://ai.synergify.com/en/')
   })
-  it('cases are not carried over', () => {
-    expect(JSON.stringify([getColab('ru'), getColab('en')])).not.toMatch(/VIBERULER|ASTROLABE|OPENYOGA|ECHO/)
+  it.each(['ru', 'en'] as const)('%s: cases link to public project evidence', loc => {
+    const prefix = loc === 'en' ? '/en' : ''
+    expect(getColab(loc).cases.items.map(({ title, href }) => [title, href])).toEqual([
+      ['ECHO', 'https://github.com/master5d/Echo'],
+      ['Vibe-Street', `${prefix}/projects/vibe-street/`],
+    ])
   })
   it('services heading matches the number of formats', () => {
     expect(getColab('ru').servicesHeading).toBe('Четыре формата работы')
