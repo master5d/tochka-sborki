@@ -1,6 +1,21 @@
 import { describe, it, expect } from 'vitest'
-import { planRecords } from './foundry-record.mjs'
+import { homeSlugs, planRecords } from './foundry-record.mjs'
 import { posts, postUrl } from '../lib/posts'
+
+describe('homeSlugs', () => {
+  it('takes Foundry posts that are on the site; drafts and posts not live yet wait for the next run', async () => {
+    const source = [
+      { slug: 'live', foundryPiece: 1 },
+      { slug: 'later', foundryPiece: 2 },
+      { slug: 'draft', foundryPiece: 3, draft: true },
+      { slug: 'own' },
+    ]
+    const asked = []
+    const isLive = async (url) => { asked.push(url); return url.endsWith('/live/') }
+    expect(await homeSlugs(source, (s) => `https://x/${s}/`, isLive)).toEqual(['live'])
+    expect(asked).toEqual(['https://x/live/', 'https://x/later/'])
+  })
+})
 
 describe('planRecords', () => {
   const fixture = [

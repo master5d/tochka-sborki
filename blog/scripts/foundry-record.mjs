@@ -2,6 +2,8 @@
 // Run by CI (deploy-hub) after a successful deploy, for post routes ADDED by the push:
 //   node blog/scripts/foundry-record.mjs <slug>...        (env LOGOS_BASE, LOGOS_INGEST_TOKEN)
 //   node blog/scripts/foundry-record.mjs --dry <slug>...  (plan only, no network)
+//   node blog/scripts/foundry-record.mjs --all [--dry]   (home task: every Foundry post that is live on the site)
+// --all replaces the CI step once Logos Foundry lives on the lab's own node, which GitHub cannot reach.
 //
 // The Foundry piece id and the public URL come from the post record in lib/posts.ts
 // (`foundryPiece`, `postUrl`), never derived from the slug: the blog slug and the Foundry
@@ -22,6 +24,23 @@ export function planRecords(slugs, posts, postUrl) {
   })
 }
 
+/** Foundry posts already on the site. The home task may run between a push and its deploy, so the page itself is asked. */
+export async function homeSlugs(posts, postUrl, isLive) {
+  const slugs = []
+  for (const post of posts) {
+    if (post.draft || !Number.isInteger(post.foundryPiece)) continue
+    if (await isLive(postUrl(post.slug, 'ru'))) slugs.push(post.slug)
+  }
+  return slugs
+}
+
+/** 404 = not deployed yet; any other failure is an error, not «nothing to record». */
+async function isLive(url) {
+  const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(20000) })
+  if (res.status !== 404 && !res.ok) throw new Error(`cannot check ${url}: HTTP ${res.status}`)
+  return res.ok
+}
+
 async function record(base, token, item) {
   const res = await fetch(`${base}/api/distributions`, {
     method: 'POST',
@@ -37,9 +56,11 @@ async function record(base, token, item) {
 async function main() {
   const args = process.argv.slice(2)
   const dry = args.includes('--dry')
-  const slugs = args.filter((a) => a !== '--dry')
+  const all = args.includes('--all')
+  const named = args.filter((a) => a !== '--dry' && a !== '--all')
   const here = dirname(fileURLToPath(import.meta.url))
   const { posts, postUrl } = await import(pathToFileURL(join(here, '..', 'lib', 'posts.ts')).href)
+  const slugs = all ? await homeSlugs(posts, postUrl, isLive) : named
   const plan = planRecords(slugs, posts, postUrl)
   const base = process.env.LOGOS_BASE ?? 'https://logos-foundry.sovern.workers.dev'
   const token = process.env.LOGOS_INGEST_TOKEN
