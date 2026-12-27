@@ -87,28 +87,6 @@ jobs:
             echo "Cloudflare rate limit (10429), retrying"
           done
           exit 1
-      - name: Record published blog posts in Logos Foundry
-        env:
-          LOGOS_INGEST_TOKEN: ${{ secrets.LOGOS_INGEST_TOKEN }}
-          LOGOS_BASE: https://logos-foundry.sovern.workers.dev
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Only newly-created post routes need a first distribution record.
-          # Piece id and URL come from the post record (foundryPiece / postUrl in
-          # blog/lib/posts.ts), never from the slug; Foundry dedupes (piece, channel, url),
-          # so a re-run returns the existing row instead of a duplicate.
-          mapfile -t slugs < <(
-            git diff --name-only --diff-filter=A "$BEFORE_SHA" "$AFTER_SHA" -- 'blog/app/blog/*/page.tsx' \
-              | awk -F/ 'NF == 5 { print $4 }'
-          )
-          if [ "${#slugs[@]}" -eq 0 ]; then
-            echo 'No new blog post routes; distribution tracking is unchanged.'
-            exit 0
-          fi
-          node blog/scripts/foundry-record.mjs "${slugs[@]}"
 
   # ── mentor.mamaev.coach: припаркован, один общий редирект на mamaev.coach (redirects/mentor/_redirects) ──
   deploy-mentor:

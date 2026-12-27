@@ -1,5 +1,5 @@
 // blog/scripts/foundry-record.mjs — record new blog posts as distributions in Logos Foundry.
-// Run by CI (deploy-hub) after a successful deploy, for post routes ADDED by the push:
+// Run daily from the lab (logos-foundry/scripts/record-blog.mjs); GitHub cannot reach Logos Foundry on the lab node.
 //   node blog/scripts/foundry-record.mjs <slug>...        (env LOGOS_BASE, LOGOS_INGEST_TOKEN)
 //   node blog/scripts/foundry-record.mjs --dry <slug>...  (plan only, no network)
 //   node blog/scripts/foundry-record.mjs --all [--dry]   (home task: every Foundry post that is live on the site)
@@ -62,8 +62,12 @@ async function main() {
   const { posts, postUrl } = await import(pathToFileURL(join(here, '..', 'lib', 'posts.ts')).href)
   const slugs = all ? await homeSlugs(posts, postUrl, isLive) : named
   const plan = planRecords(slugs, posts, postUrl)
-  const base = process.env.LOGOS_BASE ?? 'https://logos-foundry.sovern.workers.dev'
+  const base = process.env.LOGOS_BASE
   const token = process.env.LOGOS_INGEST_TOKEN
+  if (!dry && plan.some((p) => p.action === 'record') && !base) {
+    console.error('LOGOS_BASE is not configured')
+    process.exit(1)
+  }
   if (!dry && plan.some((p) => p.action === 'record') && !token) {
     console.error('LOGOS_INGEST_TOKEN is not configured')
     process.exit(1)
