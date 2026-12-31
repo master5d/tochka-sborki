@@ -1,5 +1,6 @@
+import { relatedCards } from './blog-shell'
 import { describe, it, expect } from 'vitest'
-import { CATEGORIES, getAllPosts, getGraphEntries, getPost, formatDate, postUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
+import { visible, CATEGORIES, getAllPosts, getGraphEntries, getPost, formatDate, postUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
 
 describe('posts registry', () => {
   it('getAllPosts excludes drafts', () => {
@@ -254,5 +255,31 @@ describe('Jev committee FAQ answers the day outcome (fact-checked against the po
   })
   it('names the condition to return', () => {
     expect(outcome.a).toContain('трёхсот')
+  })
+})
+
+describe('publication window', () => {
+  const now = new Date('2026-07-01T04:59:59Z')
+  const base = getPost('prologue')!
+  const essay = { ...base, slug: 'today', category: 'ai' as const, date: '2026-06-30', related: ['draft', 'later'] }
+  const source = [essay, { ...essay, slug: 'draft', draft: true }, { ...essay, slug: 'later', date: '2026-07-01' }]
+  for (const locale of ['ru', 'en'] as const) {
+    it(`${locale}: lists and graph open on Chicago midnight, including daylight saving`, () => {
+      expect(getAllPosts(locale, source, now).map(p => p.slug)).toEqual(['today'])
+      expect(getGraphEntries(locale, source, now).map(p => p.slug)).toEqual(['today'])
+      expect(getAllPosts(locale, source, new Date('2026-07-01T05:00:00Z')).map(p => p.slug)).toEqual(['later', 'today'])
+    })
+    it(`${locale}: direct page gate rejects both unpublished posts`, () => {
+      expect(source.map(p => visible(p, locale, now))).toEqual([true, false, false])
+    })
+    it(`${locale}: explicit and fallback related cards ignore drafts and future posts`, () => {
+      expect(relatedCards(essay, getAllPosts(locale, source, now))).toEqual([])
+      expect(relatedCards({ ...essay, related: [] }, getAllPosts(locale, source, now))).toEqual([])
+    })
+  }
+
+  it('every related slug exists in the full registry, including unpublished entries', () => {
+    const slugs = new Set(posts.map(p => p.slug))
+    for (const p of posts) for (const slug of p.related) expect(slugs.has(slug), p.slug + ' → ' + slug).toBe(true)
   })
 })

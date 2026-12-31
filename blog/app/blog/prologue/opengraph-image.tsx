@@ -1,3 +1,5 @@
+import { getPost, visible } from '@/lib/posts'
+import { notFound } from 'next/navigation'
 import { ImageResponse } from 'next/og'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,6 +10,8 @@ export const contentType = 'image/png'
 export const dynamic = 'force-static'
 
 export default async function Image() {
+  const post = getPost('prologue')
+  if (!post || !visible(post, 'ru')) notFound()
   const bold = readFileSync(join(process.cwd(), 'app/blog/prologue/pt-serif-700.woff'))
   const regular = readFileSync(join(process.cwd(), 'app/blog/prologue/pt-serif-400.woff'))
 

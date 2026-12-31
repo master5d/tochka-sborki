@@ -5,22 +5,20 @@
 
 export type CoverLocale = 'ru' | 'en'
 
-export interface Cover {
-  id: string
-  kind: 'floor' | 'trend'
-  trend?: string
-}
+export type Cover =
+  | { id: string; kind: 'floor' }
+  | { id: string; kind: 'trend'; trend: string; until: string }
 
 export const FLOOR = 'floor'
 
 export const COVERS: readonly Cover[] = [
   { id: FLOOR, kind: 'floor' },
-  { id: 'trend-adweek-2026-09', kind: 'trend', trend: 'trend-adweek-2026-09' },
+  { id: 'trend-adweek-2026-09', kind: 'trend', trend: 'trend-adweek-2026-09', until: '2026-12-01' },
 ]
 
 export const COVER_IDS: readonly string[] = COVERS.map((c) => c.id)
 
-export const trendCovers = (): Cover[] => COVERS.filter((c) => c.kind === 'trend')
+export const trendCovers = () => COVERS.filter((c) => c.kind === 'trend')
 
 export const isKnownCover = (id: unknown): id is string => typeof id === 'string' && COVER_IDS.includes(id)
 

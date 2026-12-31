@@ -21,8 +21,8 @@ export const metadata: Metadata = {
       'x-default': 'https://mamaev.coach/blog/prologue/',
     },
   },
-  openGraph: { title, description: ogDescription, url: 'https://mamaev.coach/en/blog/prologue/', type: 'article', locale: 'en_US' },
-  twitter: { card: 'summary_large_image', title, description: ogDescription },
+  openGraph: { images: [{ url: 'https://mamaev.coach/en/blog/prologue/opengraph-image', type: 'image/png', width: 1200, height: 630, alt: 'Tochka Sborki. Prologue' }], title, description: ogDescription, url: 'https://mamaev.coach/en/blog/prologue/', type: 'article', locale: 'en_US' },
+  twitter: { images: [{ url: 'https://mamaev.coach/en/blog/prologue/opengraph-image', type: 'image/png', width: 1200, height: 630, alt: 'Tochka Sborki. Prologue' }], card: 'summary_large_image', title, description: ogDescription },
 }
 
 export default function ProloguePageEn() {

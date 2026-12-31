@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -18,7 +19,7 @@ export function DiagramCanvas({ locale }: Props) {
           <b>Stays yours:</b> the meaning, and how things connect.
         </div>
         <p><strong>{"Diagrams that took an hour in an editor now appear in minutes."}</strong></p>
-        <p>{"It's one of the doors from "}<a href="/en/blog/horizons/">horizons</a>{" — the tool stepping in where the work was a tax on your attention, not the attention itself."}</p>
+        <p>{"It's one of the doors from "}<PostLink slug="horizons" locale={locale}>horizons</PostLink>{" — the tool stepping in where the work was a tax on your attention, not the attention itself."}</p>
       </div>
     )
   }
@@ -37,7 +38,7 @@ export function DiagramCanvas({ locale }: Props) {
         <b>Остаётся твоим:</b> смысл и то, как связаны вещи.
       </div>
       <p><strong>{"Схемы, на которые уходил час в редакторе, рождаются за минуты."}</strong></p>
-      <p>{"Это одна из дверей из "}<a href="/blog/horizons/">горизонтов</a>{" — инструмент заходит туда, где работа была налогом на внимание, а не самим вниманием."}</p>
+      <p>{"Это одна из дверей из "}<PostLink slug="horizons" locale={locale}>горизонтов</PostLink>{" — инструмент заходит туда, где работа была налогом на внимание, а не самим вниманием."}</p>
     </div>
   )
 }

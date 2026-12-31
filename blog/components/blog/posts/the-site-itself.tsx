@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -18,7 +19,7 @@ export function TheSiteItself({ locale }: Props) {
           <b>Stays yours:</b> what to teach, in what voice, and why.
         </div>
         <p><strong>{"A whole learning product built solo, without a classic dev team."}</strong></p>
-        <p>{"Where all of this began, and why the tool first felt like the enemy — I worked through it in the "}<a href="/en/blog/prologue/">prologue</a>{"."}</p>
+        <p>{"Where all of this began, and why the tool first felt like the enemy — I worked through it in the "}<PostLink slug="prologue" locale={locale}>prologue</PostLink>{"."}</p>
       </div>
     )
   }
@@ -37,7 +38,7 @@ export function TheSiteItself({ locale }: Props) {
         <b>Остаётся твоим:</b> чему учить, каким голосом и зачем.
       </div>
       <p><strong>{"Целый обучающий продукт собран в одиночку, без классической команды разработки."}</strong></p>
-      <p>{"С чего всё это началось и почему инструмент сначала казался врагом — в "}<a href="/blog/prologue/">прологе</a>{"."}</p>
+      <p>{"С чего всё это началось и почему инструмент сначала казался врагом — в "}<PostLink slug="prologue" locale={locale}>прологе</PostLink>{"."}</p>
     </div>
   )
 }

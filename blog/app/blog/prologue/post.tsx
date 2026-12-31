@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       'x-default': 'https://mamaev.coach/blog/prologue/',
     },
   },
-  openGraph: {
+  openGraph: { images: [{ url: 'https://mamaev.coach/blog/prologue/opengraph-image', type: 'image/png', width: 1200, height: 630, alt: 'Точка Сборки. Пролог' }],
     title: 'Точка Сборки. Пролог',
     description:
       'Великий переход, децентрализованный AI, liberation — и почему всё это об одном.',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'article',
     locale: 'ru_RU',
   },
-  twitter: {
+  twitter: { images: [{ url: 'https://mamaev.coach/blog/prologue/opengraph-image', type: 'image/png', width: 1200, height: 630, alt: 'Точка Сборки. Пролог' }],
     card: 'summary_large_image',
     title: 'Точка Сборки. Пролог',
     description:

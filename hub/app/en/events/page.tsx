@@ -1,3 +1,4 @@
+import { EventContent } from '@/components/event-content'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { listEvents } from '@/lib/events'
@@ -32,10 +33,12 @@ export default function Page() {
                 {e.format}
               </span>
               <h2 style={{ margin: '0.4rem 0', color: 'var(--text-primary)' }}>{e.title}</h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', margin: 0 }}>{e.summary}</p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '0.75rem', marginBottom: 0 }}>
-                {e.locationLabel} · {e.whenLabel}
-              </p>
+              <EventContent event={e} locale="en" card>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', margin: 0 }}>{e.summary}</p>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '0.75rem', marginBottom: 0 }}>
+                  {e.locationLabel} · {e.whenLabel}
+                </p>
+              </EventContent>
             </Link>
           </li>
         ))}

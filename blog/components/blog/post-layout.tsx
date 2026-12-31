@@ -1,7 +1,6 @@
-'use client'
-
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { type Post, SITE, getAllPosts, localizedPost, type Locale } from '@/lib/posts'
+import { type Post, SITE, visible, getAllPosts, localizedPost, type Locale } from '@/lib/posts'
 import { relatedCards, toCardData } from '@/lib/blog-shell'
 import { getShellStrings } from '@/lib/blog-strings'
 import { getDictionary } from '@/lib/dictionaries'
@@ -19,11 +18,14 @@ import { AuthorBox, TELEGRAM_URL } from './author-box'
 import styles from './blog-shell.module.css'
 
 export function PostLayout({ post, locale, children }: { post: Post; locale: Locale; children: React.ReactNode }) {
+  // Gate the server render before serializing the article, SEO or recommendations.
+  const now = new Date()
+  if (!post || !visible(post, locale, now)) notFound()
   const d = getDictionary(locale)
   const s = getShellStrings(locale)
   const r = localizedPost(post, locale)
   const topic = r.category ? s.categories[r.category] : undefined
-  const related = relatedCards(post, getAllPosts(locale)).map(p => toCardData(p, locale))
+  const related = relatedCards(post, getAllPosts(locale, undefined, now)).map(p => toCardData(p, locale))
   const blogHome = locale === 'en' ? '/en/blog/' : '/blog/'
 
   return (

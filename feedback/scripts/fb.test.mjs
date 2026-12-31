@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
+import { execFile, execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync, utimesSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -192,4 +192,46 @@ test('rebuild под чужим локом: отказ, доска не трон
   writeFileSync(`${canvasPath}.lock`, '')          // держатель жив (лок свежий)
   assert.throws(() => run(['build']), /занят другим процессом/)
   assert.equal(readFileSync(canvasPath, 'utf8'), before, 'чужая запись не затёрта')
+})
+
+test('parallel add and status preserve every ticket and the final board', async () => {
+  const runAsync = (args, input) => new Promise((resolve, reject) => {
+    const proc = execFile(process.execPath, [CLI, ...args], {
+      cwd: dir, env: { ...process.env, FEEDBACK_DIR: dir }, timeout: 15000,
+    }, (err, out) => err ? reject(err) : resolve(out))
+    proc.stdin.end(input)
+  })
+  const make = content => JSON.stringify({ ...JSON.parse(sampleTicket), content })
+  const batch = Array.from({ length: 8 }, (_, i) => i)
+  const ids = batch.map(i => run(['add'], make('before ' + i)).match(/fb_[0-9a-f]{12}/)[0])
+  await Promise.all(ids.flatMap((id, i) => [
+    runAsync(['status', id, 'active']), runAsync(['add'], make('new ' + i)),
+  ]))
+  const tickets = readFileSync(join(dir, 'feedback.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line))
+  const board = JSON.parse(readFileSync(join(dir, 'board.canvas'), 'utf8'))
+  assert.equal(tickets.length, ids.length * 2)
+  for (const i of batch) {
+    assert.equal(tickets.find(t => t.id === ids[i])?.status, 'active')
+    assert.equal(tickets.find(t => t.content === 'new ' + i)?.status, 'idle')
+  }
+  for (const t of tickets) assert.equal(board.nodes.find(n => n.id === t.id)?.metadata['sovern:status'], t.status)
+})
+
+test('abandoned journal lock is reclaimed and released on errors too', () => {
+  const lock = join(dir, 'feedback.jsonl.lock')
+  writeFileSync(lock, '')
+  utimesSync(lock, 1, 1)
+  run(['add'], sampleTicket)
+  assert.equal(existsSync(lock), false)
+  assert.throws(() => run(['status', 'missing', 'done']))
+  assert.equal(existsSync(lock), false)
+})
+
+test('a fresh journal lock blocks writes without modifying either file', () => {
+  const lock = join(dir, 'feedback.jsonl.lock')
+  writeFileSync(lock, 'holder')
+  assert.throws(() => run(['add'], sampleTicket), /feedback.jsonl занят другим процессом/)
+  assert.equal(readFileSync(lock, 'utf8'), 'holder')
+  assert.equal(readFileSync(join(dir, 'feedback.jsonl'), 'utf8'), '')
+  assert.equal(existsSync(join(dir, 'board.canvas')), false)
 })

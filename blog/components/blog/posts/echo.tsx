@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -18,7 +19,7 @@ export function Echo({ locale }: Props) {
           <b>Stays yours:</b> what exactly to say — and the final word on the text.
         </div>
         <p><strong>{"I now dictate emails, notes and code — typing took a back seat."}</strong></p>
-        <p>{"This is one of the four \"doors\" I wrote about in "}<a href="/en/blog/horizons/">horizons</a>{". If you want to build your own tool for your own task — that's where the course begins."}</p>
+        <p>{"This is one of the four \"doors\" I wrote about in "}<PostLink slug="horizons" locale={locale}>horizons</PostLink>{". If you want to build your own tool for your own task — that's where the course begins."}</p>
       </div>
     )
   }
@@ -37,7 +38,7 @@ export function Echo({ locale }: Props) {
         <b>Остаётся твоим:</b> что именно сказать — и финальное слово в тексте.
       </div>
       <p><strong>{"Письма, заметки и код теперь надиктовываю — печать ушла на второй план."}</strong></p>
-      <p>{"Это одна из четырёх «дверей», о которых я писал в "}<a href="/blog/horizons/">горизонтах</a>{". Если хочешь собрать свой инструмент под свою задачу — с этого начинается курс."}</p>
+      <p>{"Это одна из четырёх «дверей», о которых я писал в "}<PostLink slug="horizons" locale={locale}>горизонтах</PostLink>{". Если хочешь собрать свой инструмент под свою задачу — с этого начинается курс."}</p>
     </div>
   )
 }

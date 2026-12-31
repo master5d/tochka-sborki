@@ -48,7 +48,7 @@ npm run newsletter:push -- ru               # ЧЕРНОВИК кампании 
 
 ### Добавить пост
 1. Добавить запись в `posts` (`lib/posts.ts`). `draft: true` скрывает из индекса/sitemap/llms/RSS.
-2. Создать тело поста и роут `app/blog/<slug>/page.tsx`, обернув в `<PostLayout post={getPost('<slug>')!}>…</PostLayout>` (+ EN под `app/en/blog/<slug>/`).
+2. Создать тело поста и файл статьи `app/blog/<slug>/post.tsx`, обернув в `<PostLayout post={getPost('<slug>')!}>…</PostLayout>` (+ EN под `app/en/blog/<slug>/`).
 3. (Опц.) заполнить `tags`/`related` — `related` рендерит блок «По теме».
 
 ## Agent-ready слои (блог-овладельческие)

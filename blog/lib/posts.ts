@@ -2,6 +2,8 @@
 // Single source of truth for blog posts. Every agent-ready artifact (index,
 // sitemap, llms.txt, RSS, JSON-LD) derives from here so they never drift.
 
+import { siteDay } from './site-day.mjs'
+
 export type Locale = 'ru' | 'en'
 
 export type Category = 'ai' | 'agents' | 'infra' | 'practice' | 'inner'
@@ -264,23 +266,25 @@ export const posts: Post[] = [
 ]
 
 const byDateDesc = (a: Post, b: Post) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)
-const visible = (p: Post, locale: Locale) => !p.draft && (locale === 'ru' || p.en != null)
+export function visible(p: Post, locale: Locale, now = new Date()): boolean {
+  return !p.draft && p.date <= siteDay(now) && (locale === 'ru' || p.en != null)
+}
 
 /**
  * Published ESSAYS (kind !== 'note'), newest-first. Drafts and notes excluded.
  * Feeds the blog index, RSS, and the SEO manifest — the essay "publication".
  * `source` defaults to the registry; the param exists for fixture-testing.
  */
-export function getAllPosts(locale: Locale = 'ru', source: Post[] = posts): Post[] {
-  return source.filter(p => visible(p, locale) && p.kind !== 'note').sort(byDateDesc)
+export function getAllPosts(locale: Locale = 'ru', source: Post[] = posts, now = new Date()): Post[] {
+  return source.filter(p => visible(p, locale, now) && p.kind !== 'note').sort(byDateDesc)
 }
 
 /**
  * All published entries — posts AND notes — newest-first. The knowledge graph's input,
  * so atomic notes thicken its edges. Drafts excluded; locale-gated like getAllPosts.
  */
-export function getGraphEntries(locale: Locale = 'ru', source: Post[] = posts): Post[] {
-  return source.filter(p => visible(p, locale)).sort(byDateDesc)
+export function getGraphEntries(locale: Locale = 'ru', source: Post[] = posts, now = new Date()): Post[] {
+  return source.filter(p => visible(p, locale, now)).sort(byDateDesc)
 }
 
 /** Any post by slug (including drafts, for preview). */

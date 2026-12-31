@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { handleCover } from './cover-middleware'
@@ -20,6 +20,9 @@ const assets = {
 }
 
 describe.skipIf(!build)('cover served at home, over the built out/', () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date('2026-12-01T18:00Z')) })
+  afterEach(() => { vi.useRealTimers() })
+
   it('out/ exists', () => expect(existsSync(join(OUT, 'cover', COVER, 'index.html'))).toBe(true))
   for (const [path, lang] of [['/', 'ru'], ['/en/', 'en']] as const) {
     it(`${path}: no robots meta, no /cover/ link, still the quest`, async () => {

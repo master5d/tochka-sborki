@@ -1,3 +1,4 @@
+import { siteDay } from '../../blog/lib/site-day.mjs'
 import type { Locale } from '@/lib/dictionaries'
 
 export interface CaptureFormConfig {
@@ -15,6 +16,9 @@ export interface CaptureFormConfig {
 }
 
 export interface EventConfig {
+  ends_on?: string
+  after_end?: 'form'
+  ended?: boolean
   slug: string
   /** A label, e.g. "Ретрит" — never a countdown. */
   format: string
@@ -31,9 +35,12 @@ export interface EventConfig {
   capture: CaptureFormConfig
 }
 
+const retreatWindow = { ends_on: '2026-11-30', after_end: 'form' } as const
+
 const EVENTS: Record<string, Record<Locale, EventConfig>> = {
   'retreat-inner-evolution': {
     ru: {
+      ...retreatWindow,
       slug: 'retreat-inner-evolution',
       format: 'Ретрит',
       eyebrow: 'Оффлайн-ретрит',
@@ -64,6 +71,7 @@ const EVENTS: Record<string, Record<Locale, EventConfig>> = {
       },
     },
     en: {
+      ...retreatWindow,
       slug: 'retreat-inner-evolution',
       format: 'Retreat',
       eyebrow: 'Offline retreat',
@@ -162,10 +170,39 @@ const EVENTS: Record<string, Record<Locale, EventConfig>> = {
 
 export { EVENTS }
 
-export function getEvent(slug: string, locale: Locale): EventConfig | null {
-  return EVENTS[slug]?.[locale] ?? null
+const nextIntake = {
+  ru: {
+    heading: 'Напишем о следующем наборе',
+    blurb: 'Оставь контакты, если хочешь узнать о следующем ретрите.',
+    cta: 'Сообщить мне',
+    successMessage: 'Спасибо! Напишем о следующем наборе.',
+  },
+  en: {
+    heading: 'Hear about the next retreat',
+    blurb: 'Leave your contact details if you’d like to hear about the next retreat.',
+    cta: 'Notify me',
+    successMessage: 'Thank you! We’ll let you know about the next retreat.',
+  },
 }
 
-export function listEvents(locale: Locale): EventConfig[] {
-  return Object.keys(EVENTS).map((slug) => EVENTS[slug][locale])
+export function afterEvent(event: EventConfig, locale: Locale): EventConfig {
+  const copy = nextIntake[locale]
+  return {
+    ...event, ended: true, eyebrow: event.format, summary: copy.blurb,
+    locationLabel: '', whenLabel: copy.heading, whatToExpect: [copy.heading],
+    capture: { ...event.capture, ...copy, cities: [] },
+  }
+}
+
+export function getEvent(slug: string, locale: Locale, now = new Date()): EventConfig | null {
+  const event = EVENTS[slug]?.[locale]
+  if (!event) return null
+  if (event.ends_on && siteDay(now) > event.ends_on && event.after_end === 'form') {
+    return afterEvent(event, locale)
+  }
+  return event
+}
+
+export function listEvents(locale: Locale, now = new Date()): EventConfig[] {
+  return Object.keys(EVENTS).map(slug => getEvent(slug, locale, now)!)
 }

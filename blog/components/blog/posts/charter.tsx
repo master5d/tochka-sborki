@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -90,8 +91,8 @@ export function Charter({ locale }: Props) {
         <p>
           {"If you're curious how such a sheet is built block by block and how to keep it alive —"}
           {" that's something we go deep on in the course. And nearby: "}
-          <a href="/en/blog/horizons/">what you can actually do with AI</a>{" if you're not a techie, and "}
-          <a href="/en/blog/prologue/">the prologue</a>{' — why the tool started feeling like the enemy in the first place.'}
+          <PostLink slug="horizons" locale={locale}>what you can actually do with AI</PostLink>{" if you're not a techie, and "}
+          <PostLink slug="prologue" locale={locale}>the prologue</PostLink>{' — why the tool started feeling like the enemy in the first place.'}
         </p>
       </div>
     )
@@ -179,8 +180,8 @@ export function Charter({ locale }: Props) {
       <p>
         {'Если интересно, из чего собирается такой лист по блокам и как его держать живым — это мы'}
         {' разбираем на курсе вплотную. А рядом — соседние тексты: '}
-        <a href="/blog/horizons/">что вообще можно делать с AI</a>{', если ты не технарь, и '}
-        <a href="/blog/prologue/">пролог</a>{' — почему инструмент вообще стал казаться врагом.'}
+        <PostLink slug="horizons" locale={locale}>что вообще можно делать с AI</PostLink>{', если ты не технарь, и '}
+        <PostLink slug="prologue" locale={locale}>пролог</PostLink>{' — почему инструмент вообще стал казаться врагом.'}
       </p>
     </div>
   )

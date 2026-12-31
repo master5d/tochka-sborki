@@ -10,3 +10,9 @@
 - Spec: `docs/superpowers/specs/2026-06-09-feedback-triage-design.md`
 
 Контур `LMS/tochka-sborki/course-feedback/` (NPS/JTBD курса) — отдельный, сюда не сливается.
+
+Команды `add`, `status` и `build` держат `feedback.jsonl.lock` от чтения журнала
+до конца пересборки. При работе с доской внутри берётся `board.canvas.lock`.
+Оба используют эксклюзивное создание файла, ограниченное ожидание и проверку
+возраста брошенного лока. Если запись журнала прошла, а доска была занята,
+после освобождения доски повторите `node feedback/scripts/fb.mjs build`.

@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -18,7 +19,7 @@ export function SecondBrain({ locale }: Props) {
           <b>Stays yours:</b> what counts as important — and the thoughts themselves.
         </div>
         <p><strong>{"Stopped losing ideas — I query my own archive like a living interlocutor."}</strong></p>
-        <p>{"This is one of the four doors from "}<a href="/en/blog/horizons/">horizons</a>{": the machine extending the reach of your mind without replacing it."}</p>
+        <p>{"This is one of the four doors from "}<PostLink slug="horizons" locale={locale}>horizons</PostLink>{": the machine extending the reach of your mind without replacing it."}</p>
       </div>
     )
   }
@@ -37,7 +38,7 @@ export function SecondBrain({ locale }: Props) {
         <b>Остаётся твоим:</b> что считать важным — и сами мысли.
       </div>
       <p><strong>{"Перестал терять идеи — спрашиваю собственный архив как живого собеседника."}</strong></p>
-      <p>{"Это одна из четырёх дверей из "}<a href="/blog/horizons/">горизонтов</a>{": машина расширяет охват ума, не подменяя его."}</p>
+      <p>{"Это одна из четырёх дверей из "}<PostLink slug="horizons" locale={locale}>горизонтов</PostLink>{": машина расширяет охват ума, не подменяя его."}</p>
     </div>
   )
 }

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { aboutMenuLinks, EMAIL, getAbout, TELEGRAM_URL } from '@/lib/about'
 import { getNeolab } from '@/lib/neolab'
 import { getIntent } from '@/lib/intent'
+import { SITE, manifestPosts, postUrl } from '@/lib/site'
 import { getColab } from '@/lib/colab'
 import type { Locale } from '@/lib/dictionaries'
 import { BookingEmbed } from '@/components/booking-embed'
@@ -286,6 +287,9 @@ export function IntentPage({ locale }: { locale: Locale }) {
 
 export function ColabPage({ locale }: { locale: Locale }) {
   const t = getColab(locale)
+  const published = new Set(manifestPosts(locale).map(post => postUrl(post.slug, locale)))
+  const showLink = (href: string) =>
+    (!href.startsWith(`${SITE.url}/blog/`) && !href.startsWith(`${SITE.url}/en/blog/`)) || published.has(href)
   const caseDetail: CSSProperties = { margin: '0.2rem 0 0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }
   return (
     <Page wide>
@@ -322,7 +326,7 @@ export function ColabPage({ locale }: { locale: Locale }) {
               <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.5 }}>{s.body}</p>
               <p style={{ margin: '0.75rem 0 0', color: 'var(--text-primary)', fontSize: 'var(--text-sm)' }}>{s.deliverable}</p>
               <p style={{ margin: '0.25rem 0 0', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)' }}>{s.duration}</p>
-              {s.href && s.hrefLabel ? (
+              {s.href && s.hrefLabel && showLink(s.href) ? (
                 <p style={{ margin: '0.75rem 0 0' }}>
                   <a href={s.href} style={{ color: 'var(--text-accent)', fontSize: 'var(--text-sm)' }}>{s.hrefLabel}</a>
                 </p>

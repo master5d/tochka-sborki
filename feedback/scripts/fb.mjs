@@ -9,7 +9,7 @@ import {
   readFileSync, writeFileSync, appendFileSync, existsSync, renameSync, rmSync,
   openSync, closeSync, statSync,
 } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ticketId, parseJsonlRecords, buildCanvas, foreignCanvasParts } from './lib.mjs'
 
@@ -60,8 +60,8 @@ const serializeRecords = records =>
 const LOCK_TIMEOUT_MS = 5_000
 const LOCK_STALE_MS = 30_000
 
-const withCanvasLock = fn => {
-  const lockPath = `${CANVAS}.lock`
+const withFileLock = (file, fn) => {
+  const lockPath = `${file}.lock`
   const deadline = Date.now() + LOCK_TIMEOUT_MS
   let fd
   for (;;) {
@@ -73,17 +73,35 @@ const withCanvasLock = fn => {
       let ageMs
       try {
         ageMs = Date.now() - statSync(lockPath).mtimeMs
-      } catch {
+      } catch (statError) {
+        if (statError.code !== 'ENOENT' || Date.now() >= deadline) throw statError
         continue // держатель освободил лок между open и stat
       }
-      if (ageMs > LOCK_STALE_MS) {
-        rmSync(lockPath, { force: true })
-        continue
+      if (ageMs > LOCK_STALE_MS && Date.now() < deadline) {
+        // Only one waiter may re-check and remove a stale lock. Otherwise a
+        // second waiter could unlink the new owner's lock after the first.
+        const recovery = lockPath + '.reap'
+        let guard
+        try {
+          guard = openSync(recovery, 'wx')
+        } catch (e) {
+          if (e.code !== 'EEXIST') throw e
+        }
+        if (guard !== undefined) {
+          try {
+            const current = statSync(lockPath, { throwIfNoEntry: false })
+            if (current && Date.now() - current.mtimeMs > LOCK_STALE_MS) rmSync(lockPath, { force: true })
+          } finally {
+            closeSync(guard)
+            rmSync(recovery, { force: true })
+          }
+          continue
+        }
       }
       if (Date.now() >= deadline) {
         throw new Error(
-          `board.canvas занят другим процессом (${lockPath}, ${Math.round(ageMs)} мс) — ` +
-            `пересборка отменена, чтобы не затереть чужую запись`
+          `${basename(file)} занят другим процессом (${lockPath}, ${Math.round(ageMs)} мс) — ` +
+            `операция отменена, чтобы не затереть чужую запись`
         )
       }
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15)
@@ -100,7 +118,7 @@ const withCanvasLock = fn => {
 // Пересборка сохраняет чужие узлы (их пишет MCP sovern-canvas в ту же доску):
 // полная перегенерация из feedback.jsonl их стирала.
 const rebuild = tickets =>
-  withCanvasLock(() => {
+  withFileLock(CANVAS, () => {
     const ours = buildCanvas(tickets)
     let existing = null
     if (existsSync(CANVAS)) {
@@ -144,17 +162,19 @@ switch (cmd) {
       console.error('add: поле content (строка) обязательно')
       process.exit(1)
     }
-    const id = ticketId(input.content)
-    const records = readRecords()
-    const tickets = ticketsFrom(records)
-    if (tickets.some(t => t.id === id)) {
-      console.log(`duplicate: ${id} уже в feedback.jsonl — пропущено`)
-      break
-    }
-    const ticket = { status: 'idle', ...input, id, created: new Date().toISOString() }
-    appendFileSync(JSONL, JSON.stringify(ticket) + '\n')
-    rebuild([...tickets, ticket])
-    console.log(`added: ${id}`)
+    withFileLock(JSONL, () => {
+      const id = ticketId(input.content)
+      const records = readRecords()
+      const tickets = ticketsFrom(records)
+      if (tickets.some(t => t.id === id)) {
+        console.log(`duplicate: ${id} уже в feedback.jsonl — пропущено`)
+        return
+      }
+      const ticket = { status: 'idle', ...input, id, created: new Date().toISOString() }
+      appendFileSync(JSONL, JSON.stringify(ticket) + '\n')
+      rebuild([...tickets, ticket])
+      console.log(`added: ${id}`)
+    })
     break
   }
   case 'status': {
@@ -168,38 +188,44 @@ switch (cmd) {
       console.error(`невалидный статус «${status}»; допустимо: ${STATUSES.join(', ')}`)
       process.exit(1)
     }
-    const records = readRecords()
-    const tickets = ticketsFrom(records)
-    const matches = tickets.filter(t => t.id.startsWith(prefix))
-    if (matches.length !== 1) {
-      console.error(matches.length === 0 ? `тикет «${prefix}» не найден` : `«${prefix}» неоднозначен (${matches.length} совпадений)`)
-      process.exit(1)
-    }
-    const ticket = matches[0]
-    const wasDone = ticket.status === 'done'
-    // Переоткрытие: бывший-done (или уже-reopened) уводят в открытый статус → метим reopened.
-    if (status !== 'done' && (wasDone || ticket.reopened)) {
-      ticket.reopened = true
-      if (wasDone) ticket.reopen_count = (ticket.reopen_count ?? 0) + 1
-    }
-    // Reopen-guard: закрыть переоткрытый тикет можно только после проверки исполнения (--verified).
-    if (status === 'done' && ticket.reopened && !verified) {
-      console.error(`«${ticket.id}» переоткрывался (reopen_count=${ticket.reopen_count ?? 1}) — проверь исполнение, затем закрывай: fb.mjs status ${prefix} done --verified`)
-      process.exit(1)
-    }
-    if (status === 'done' && verified) delete ticket.reopened
-    ticket.status = status
-    atomicWriteFile(JSONL, serializeRecords(records))
-    rebuild(tickets)
-    const tag = ticket.reopened ? ' 🔁 reopened' : verified ? ' (verified)' : ''
-    console.log(`status: ${ticket.id} → ${status}${tag}`)
+    withFileLock(JSONL, () => {
+      const records = readRecords()
+      const tickets = ticketsFrom(records)
+      const matches = tickets.filter(t => t.id.startsWith(prefix))
+      if (matches.length !== 1) {
+        console.error(matches.length === 0 ? `тикет «${prefix}» не найден` : `«${prefix}» неоднозначен (${matches.length} совпадений)`)
+        process.exitCode = 1
+        return
+      }
+      const ticket = matches[0]
+      const wasDone = ticket.status === 'done'
+      // Переоткрытие: бывший-done (или уже-reopened) уводят в открытый статус → метим reopened.
+      if (status !== 'done' && (wasDone || ticket.reopened)) {
+        ticket.reopened = true
+        if (wasDone) ticket.reopen_count = (ticket.reopen_count ?? 0) + 1
+      }
+      // Reopen-guard: закрыть переоткрытый тикет можно только после проверки исполнения (--verified).
+      if (status === 'done' && ticket.reopened && !verified) {
+        console.error(`«${ticket.id}» переоткрывался (reopen_count=${ticket.reopen_count ?? 1}) — проверь исполнение, затем закрывай: fb.mjs status ${prefix} done --verified`)
+        process.exitCode = 1
+        return
+      }
+      if (status === 'done' && verified) delete ticket.reopened
+      ticket.status = status
+      atomicWriteFile(JSONL, serializeRecords(records))
+      rebuild(tickets)
+      const tag = ticket.reopened ? ' 🔁 reopened' : verified ? ' (verified)' : ''
+      console.log(`status: ${ticket.id} → ${status}${tag}`)
+    })
     break
   }
   case 'build': {
     if (args.length) failUsage(`unknown build argument: ${args[0]}`)
-    const tickets = ticketsFrom(readRecords())
-    rebuild(tickets)
-    console.log(`built: ${tickets.length} тикетов → board.canvas`)
+    withFileLock(JSONL, () => {
+      const tickets = ticketsFrom(readRecords())
+      rebuild(tickets)
+      console.log(`built: ${tickets.length} тикетов → board.canvas`)
+    })
     break
   }
   default:

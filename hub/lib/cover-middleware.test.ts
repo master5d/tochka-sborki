@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { handleCover, type CoverEnv } from './cover-middleware'
 
 const COVER = 'trend-adweek-2026-09'
@@ -31,6 +31,17 @@ const floor = async () => new Response('<html><body>floor</body></html>', { head
 const req = (path: string, cookie?: string) => new Request(`https://x.test${path}`, { headers: cookie ? { cookie } : {} })
 
 describe('handleCover', () => {
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date('2026-12-01T18:00Z')) })
+  afterEach(() => { vi.useRealTimers() })
+
+  it('serves the floor on the first expired request even with a sticky cookie', async () => {
+    vi.setSystemTime(new Date('2026-12-02T06:00Z'))
+    const e = env({ raw: JSON.stringify({ active: 'floor', ab: { cover: COVER, share: 20 } }) })
+    const res = await handleCover(req('/en/', `mc_variant=${COVER}.20`), e, floor)
+    expect(res.headers.get('x-mc-cover')).toBe('floor')
+    expect(res.headers.get('set-cookie')).toBeNull()
+    expect(e.fetched).toEqual([])
+  })
   it('no binding (production today) → floor passthrough, labelled', async () => {
     const res = await handleCover(req('/'), env({ kv: false }), floor)
     expect(await res.text()).toContain('floor')

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { chooseVariant, parseConfig } from './cover-select'
 
 const COVER = 'trend-adweek-2026-09'
-const base = { raw: null as string | null, defaultCover: null as string | null, cookie: null as string | null, rand: 0.5 }
+const base = { now: new Date('2026-12-02T05:59:59Z'), raw: null as string | null, defaultCover: null as string | null, cookie: null as string | null, rand: 0.5 }
 
 describe('parseConfig', () => {
   it('absent key → null, garbage → invalid', () => {
@@ -60,4 +60,13 @@ describe('chooseVariant', () => {
     expect(chooseVariant({ ...base, raw, cookie: `${COVER}.50`, rand: 0.9 })).toMatchObject({ variant: 'floor', setCookie: 'floor.20', reason: 'rolled' })
     expect(chooseVariant({ ...base, raw, cookie: null, rand: 0.1 })).toMatchObject({ variant: COVER, setCookie: `${COVER}.20` })
   })
+})
+
+it('expires after the last Chicago day for promotion, preview, roll and sticky cookie', () => {
+  const raw = JSON.stringify({ active: 'floor', ab: { cover: COVER, share: 100 } })
+  for (const input of [{ raw: JSON.stringify({ active: COVER }) }, { defaultCover: COVER }, { raw }, { raw, cookie: COVER + '.100' }]) {
+    expect(chooseVariant({ ...base, ...input }).variant).toBe(COVER)
+    expect(chooseVariant({ ...base, ...input, now: new Date('2026-12-02T06:00:00Z') }))
+      .toEqual({ variant: 'floor', reason: 'expired', setCookie: null })
+  }
 })

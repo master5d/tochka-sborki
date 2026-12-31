@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { coverWarnings } from '../scripts/cover-status.mjs'
 import { describe, it, expect } from 'vitest'
 import { COVERS, COVER_IDS, FLOOR, coverPath, isKnownCover, trendCovers } from './covers'
 
@@ -30,3 +33,26 @@ describe('covers registry', () => {
     expect(isKnownCover(42)).toBe(false)
   })
 })
+
+it('records the Adweek deadline locally, even in a standalone checkout', () => {
+  expect(trendCovers().find(c => c.id === 'trend-adweek-2026-09')?.until).toBe('2026-12-01')
+})
+
+it('warns from seven calendar days out, then reports expiration', () => {
+  expect(coverWarnings(new Date('2026-11-24T05:59:59Z'))).toEqual([])
+  expect(coverWarnings(new Date('2026-11-24T06:00:00Z'))).toContainEqual(expect.stringContaining('7 days left'))
+  expect(coverWarnings(new Date('2026-12-02T06:00:00Z'))).toContainEqual(expect.stringContaining('expired'))
+})
+
+// Standalone CI and isolated worktrees do not mount the DesOps checkout.
+const themes = process.env.MC_DESOPS_THEMES
+if (themes) {
+  it('matches each until against the supplied NAUTILUS themes', () => {
+    for (const cover of trendCovers()) {
+      const theme = JSON.parse(readFileSync(join(themes, cover.trend + '.json'), 'utf8'))
+      expect(theme.until, cover.trend).toBe(cover.until)
+    }
+  })
+} else {
+  console.warn('NAUTILUS until: не проверено (MC_DESOPS_THEMES не задан)')
+}

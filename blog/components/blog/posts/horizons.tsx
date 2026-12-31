@@ -1,3 +1,4 @@
+import { PostLink } from '../post-link'
 import styles from '../blog-prose.module.css'
 
 type Props = { locale: 'ru' | 'en' }
@@ -96,7 +97,7 @@ export function Horizons({ locale }: Props) {
           {' and thought "wait, that was an option?" — that\'s not a gap in you. That\'s exactly the'}
           {' point everyone starts from. Where all of this comes from, and why the tool started'}
           {' feeling like the enemy — I worked through that in the '}
-          <a href="/en/blog/prologue/">prologue</a>{'. Next step: pick one door and push it open.'}
+          <PostLink slug="prologue" locale={locale}>prologue</PostLink>{'. Next step: pick one door and push it open.'}
         </p>
       </div>
     )
@@ -190,7 +191,7 @@ export function Horizons({ locale }: Props) {
         {'И да — ты не обязан был знать всё это заранее. Если ты сейчас прочитал список и подумал'}
         {' «а так можно было?» — это не пробел в тебе. Это та самая точка, с которой начинают все.'}
         {' Откуда это вообще берётся и почему инструмент стал казаться врагом — я разобрал в'}
-        {' '}<a href="/blog/prologue/">прологе</a>{'. А дальше — просто выбрать одну дверь и приоткрыть.'}
+        {' '}<PostLink slug="prologue" locale={locale}>прологе</PostLink>{'. А дальше — просто выбрать одну дверь и приоткрыть.'}
       </p>
     </div>
   )

@@ -43,3 +43,21 @@ describe('EVENTS shape', () => {
     }
   })
 })
+
+describe('retreat window in America/Chicago', () => {
+  for (const locale of ['ru', 'en'] as const) {
+    it(`${locale}: keeps the final day, then offers only next intake on both surfaces`, () => {
+      const slug = 'retreat-inner-evolution'
+      const last = new Date('2026-12-01T05:59:59Z')
+      const after = new Date('2026-12-01T06:00:00Z')
+      const old = getEvent(slug, locale, last)!
+      expect(old.whenLabel).toContain(locale === 'ru' ? 'Осень 2026' : 'Fall 2026')
+      const next = getEvent(slug, locale, after)!
+      expect(JSON.stringify(next)).not.toMatch(/Осень 2026|Fall 2026|даты уточняются|dates TBA|ближайших датах|upcoming dates/)
+      expect(next.capture.heading).toMatch(locale === 'ru' ? /следующем наборе/i : /next retreat/i)
+      expect(next.capture.event).toBe(slug)
+      expect(listEvents(locale, after).find(e => e.slug === slug)).toEqual(next)
+      expect(getEvent('ai-for-healers', locale, last)).toEqual(getEvent('ai-for-healers', locale, after))
+    })
+  }
+})

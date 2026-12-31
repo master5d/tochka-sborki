@@ -73,7 +73,12 @@ if ($mine.kv) {
   $src = if ($mine.vars['COVER_CONFIG']) { 'COVER_CONFIG' } elseif ($mine.vars['COVER_DEFAULT']) { 'COVER_DEFAULT' } else { 'none -> floor' }
   Write-Host "[$Env] SITE_COVER: not bound in wrangler.toml; live source: $src"
 }
-if ($Action -eq 'status') { exit 0 }
+if ($Action -eq 'status') {
+  $warnings = & node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON (Join-Path $PSScriptRoot 'cover-status.mjs')
+  if ($LASTEXITCODE -ne 0) { throw 'cover deadline check failed' }
+  foreach ($warning in $warnings) { Write-Warning $warning }
+  exit 0
+}
 
 if (-not $mine.kv) {
   throw "no SITE_COVER namespace bound for '$Env' in wrangler.toml: switching today means editing COVER_CONFIG and redeploying (owner's command); creating a namespace is the owner's call"
