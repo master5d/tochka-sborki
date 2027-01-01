@@ -32,9 +32,9 @@ describe('routeSource', () => {
     expect(s).toContain('ru_RU')
     expect(s).toContain('export default function AtomPage(')
   })
-  it('en route uses the /en/ url + En suffix + en_US', () => {
+  it('en route uses the root url + En suffix + en_US', () => {
     const s = routeSource('atom', 'en')
-    expect(s).toContain('https://mamaev.coach/en/blog/atom/')
+    expect(s).toContain('https://mamaev.coach/blog/atom/')
     expect(s).toContain('export default function AtomPageEn(')
     expect(s).toContain('en_US')
   })

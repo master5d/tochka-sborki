@@ -1,6 +1,6 @@
 import { relatedCards } from './blog-shell'
 import { describe, it, expect } from 'vitest'
-import { visible, CATEGORIES, getAllPosts, getGraphEntries, getPost, formatDate, postUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
+import { visible, CATEGORIES, getAllPosts, getGraphEntries, getPost, formatDate, postUrl, firstUrl, localizedPost, stripOrigin, langTag, posts, type Post, type Locale } from './posts'
 
 describe('posts registry', () => {
   it('getAllPosts excludes drafts', () => {
@@ -41,7 +41,7 @@ describe('posts registry', () => {
   })
 
   it('postUrl builds the canonical trailing-slash URL', () => {
-    expect(postUrl('prologue')).toBe('https://mamaev.coach/blog/prologue/')
+    expect(postUrl('prologue')).toBe('https://mamaev.coach/ru/blog/prologue/')
   })
 
   it('the prologue post exists with required metadata', () => {
@@ -67,9 +67,18 @@ describe('posts registry', () => {
   })
 
   it('postUrl is locale-aware', () => {
-    expect(postUrl('prologue')).toBe('https://mamaev.coach/blog/prologue/')
-    expect(postUrl('prologue', 'ru')).toBe('https://mamaev.coach/blog/prologue/')
-    expect(postUrl('prologue', 'en')).toBe('https://mamaev.coach/en/blog/prologue/')
+    expect(postUrl('prologue')).toBe('https://mamaev.coach/ru/blog/prologue/')
+    expect(postUrl('prologue', 'ru')).toBe('https://mamaev.coach/ru/blog/prologue/')
+    expect(postUrl('prologue', 'en')).toBe('https://mamaev.coach/blog/prologue/')
+  })
+
+  it('firstUrl keeps the address a post was born with across the language swap', () => {
+    const old = { slug: 'x', date: '2026-12-30' } as Post
+    const fresh = { slug: 'x', date: '2027-01-02' } as Post
+    expect(firstUrl(old, 'ru')).toBe('https://mamaev.coach/blog/x/')
+    expect(firstUrl(old, 'en')).toBe('https://mamaev.coach/en/blog/x/')
+    expect(firstUrl(fresh, 'ru')).toBe('https://mamaev.coach/ru/blog/x/')
+    expect(firstUrl(fresh, 'en')).toBe('https://mamaev.coach/blog/x/')
   })
 
   it('formatDate renders English dates with locale "en"', () => {
@@ -85,10 +94,10 @@ describe('posts registry', () => {
       en: { title: 'EN', description: 'en-desc', readingTime: '~5 min' },
     }
     const ru = localizedPost(p, 'ru')
-    expect([ru.title, ru.url, ru.langTag]).toEqual(['РУ', 'https://mamaev.coach/blog/s/', 'ru-RU'])
+    expect([ru.title, ru.url, ru.langTag]).toEqual(['РУ', 'https://mamaev.coach/ru/blog/s/', 'ru-RU'])
     const en = localizedPost(p, 'en')
     expect([en.title, en.description, en.readingTime, en.url, en.langTag])
-      .toEqual(['EN', 'en-desc', '~5 min', 'https://mamaev.coach/en/blog/s/', 'en-US'])
+      .toEqual(['EN', 'en-desc', '~5 min', 'https://mamaev.coach/blog/s/', 'en-US'])
   })
 
   it('localizedPost falls back to ru canon when en is absent', () => {
@@ -100,8 +109,8 @@ describe('posts registry', () => {
   })
 
   it('stripOrigin makes an absolute site URL root-relative', () => {
-    expect(stripOrigin('https://mamaev.coach/en/blog/x/')).toBe('/en/blog/x/')
     expect(stripOrigin('https://mamaev.coach/blog/x/')).toBe('/blog/x/')
+    expect(stripOrigin('https://mamaev.coach/ru/blog/x/')).toBe('/ru/blog/x/')
     expect(stripOrigin('/already/relative/')).toBe('/already/relative/') // leaves non-origin paths alone
   })
 

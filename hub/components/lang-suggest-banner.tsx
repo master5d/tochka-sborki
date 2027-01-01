@@ -2,12 +2,10 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { dictionaries, type Locale } from '../lib/dictionaries'
+import { localeOf, twinPath } from '../lib/locale-path'
 
-const PREF_KEY = 'lang-preference'
-
-function currentLocale(pathname: string): Locale {
-  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ru'
-}
+// New key with the language swap: an old answer was given about other addresses.
+const PREF_KEY = 'lang-preference-2027'
 
 function browserPrefersRussian(): boolean {
   if (typeof navigator === 'undefined') return false
@@ -15,19 +13,9 @@ function browserPrefersRussian(): boolean {
   return langs.some(l => l?.toLowerCase().startsWith('ru'))
 }
 
-function switchedPath(pathname: string, from: Locale, to: Locale): string {
-  if (from === to) return pathname
-  if (to === 'en') {
-    if (pathname === '/') return '/en/'
-    return '/en' + pathname
-  }
-  if (pathname === '/en' || pathname === '/en/') return '/'
-  return pathname.replace(/^\/en(\/|$)/, '/') || '/'
-}
-
 export function LangSuggestBanner() {
   const pathname = usePathname() || '/'
-  const locale = currentLocale(pathname)
+  const locale = localeOf(pathname)
   const otherLocale: Locale = locale === 'ru' ? 'en' : 'ru'
   const t = dictionaries[locale].langSuggest
 
@@ -47,7 +35,7 @@ export function LangSuggestBanner() {
 
   function handleSwitch() {
     try { localStorage.setItem(PREF_KEY, otherLocale) } catch { /* ignore */ }
-    window.location.href = switchedPath(pathname, locale, otherLocale)
+    window.location.href = twinPath(pathname)
   }
 
   function handleDismiss() {

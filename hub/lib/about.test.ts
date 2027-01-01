@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { getNeolab } from './neolab'
 import { BOOKING, INFO_PATHS, buildContactMailto, aboutMenuLinks, bookingEmbedState, getAbout, infoSitemapEntries, pageMeta } from './about'
 
 const keysOf = (o: unknown, prefix = ''): string[] =>
@@ -33,18 +32,18 @@ describe('about content', () => {
 })
 
 describe('aboutMenuLinks', () => {
-  it('ru links are root-relative with trailing slash', () => {
+  it('ru links live under /ru/', () => {
     const m = aboutMenuLinks('ru')
-    expect(m.team).toBe('/about/team/')
-    expect(m.company.map(c => c.href)).toEqual(['/about/', '/contact/'])
-    expect(m.book).toBe('/book/')
+    expect(m.team).toBe('/ru/about/')
+    expect(m.company.map(c => c.href)).toEqual(['/ru/contact/', '/ru/care/'])
+    expect(m.book).toBe('/ru/book/')
   })
 
-  it('en links are prefixed with /en/', () => {
+  it('en links live at the root', () => {
     const m = aboutMenuLinks('en')
-    expect(m.team).toBe('/en/about/team/')
-    expect(m.company.map(c => c.href)).toEqual(['/en/about/', '/en/contact/'])
-    expect(m.book).toBe('/en/book/')
+    expect(m.team).toBe('/about/')
+    expect(m.company.map(c => c.href)).toEqual(['/contact/', '/care/'])
+    expect(m.book).toBe('/book/')
   })
 })
 
@@ -71,14 +70,14 @@ describe('booking', () => {
 
 describe('pageMeta', () => {
   it('canonical and alternates point at the right locale paths', () => {
-    const m = pageMeta('en', 'team')
-    expect(m.alternates.canonical).toBe('https://mamaev.coach/en/about/team/')
-    expect(m.alternates.languages['ru-RU']).toBe('https://mamaev.coach/about/team/')
-    expect(pageMeta('ru', 'book').alternates.canonical).toBe('https://mamaev.coach/book/')
+    const m = pageMeta('en', 'about')
+    expect(m.alternates.canonical).toBe('https://mamaev.coach/about/')
+    expect(m.alternates.languages['ru-RU']).toBe('https://mamaev.coach/ru/about/')
+    expect(pageMeta('ru', 'book').alternates.canonical).toBe('https://mamaev.coach/ru/book/')
   })
 
   it('every page has a title and description in both locales', () => {
-    for (const key of ['about', 'team', 'contact', 'book'] as const) {
+    for (const key of ['about', 'contact', 'book', 'colab'] as const) {
       for (const loc of ['ru', 'en'] as const) {
         const m = pageMeta(loc, key)
         expect(m.title.length, `${loc}/${key}`).toBeGreaterThan(0)
@@ -87,25 +86,22 @@ describe('pageMeta', () => {
     }
   })
 
-  it('INFO_PATHS lists the six routes', () => {
-    expect(INFO_PATHS).toEqual(['/about/', '/about/team/', '/contact/', '/book/', '/intent/', '/colab/'])
+  it('INFO_PATHS lists the four routes', () => {
+    expect(INFO_PATHS).toEqual(['/about/', '/contact/', '/book/', '/colab/'])
   })
 })
 
 describe('sitemap wiring', () => {
-  it('infoSitemapEntries gives each page its en alternate', () => {
+  it('infoSitemapEntries gives each page its ru alternate', () => {
     const e = infoSitemapEntries('2026-12-01')
     expect(e.map(x => x.url)).toEqual([
       'https://mamaev.coach/about/',
-      'https://mamaev.coach/about/team/',
       'https://mamaev.coach/contact/',
       'https://mamaev.coach/book/',
-      'https://mamaev.coach/intent/',
       'https://mamaev.coach/colab/',
     ])
-    expect(e[3].alternates.languages.en).toBe('https://mamaev.coach/en/book/')
-    expect(e[4].alternates.languages.en).toBe('https://mamaev.coach/en/intent/')
-    expect(e[5].alternates.languages.en).toBe('https://mamaev.coach/en/colab/')
+    expect(e[2].alternates.languages.ru).toBe('https://mamaev.coach/ru/book/')
+    expect(e[3].alternates.languages.ru).toBe('https://mamaev.coach/ru/colab/')
   })
 
   it('app/sitemap.ts actually uses infoSitemapEntries', () => {
@@ -114,13 +110,12 @@ describe('sitemap wiring', () => {
   })
 })
 
-describe('about page = neolab description', () => {
-  it.each(['ru', 'en'] as const)('%s: title and lead come from the neolab hero', loc => {
+describe('about page is about the author', () => {
+  it.each(['ru', 'en'] as const)('%s: name and founder text, no lab record', loc => {
     const a = getAbout(loc).aboutPage
-    const h = getNeolab(loc).hero
-    expect(a.title).toBe(`${h.titleA} ${h.titleB}`)
-    expect(a.lead).toBe(h.lead)
-    expect(a.eyebrow).toBe(h.eyebrow)
+    expect(a.name).toBe(loc === 'ru' ? 'Александр Мамаев' : 'Alexander Mamaev')
+    expect(a.paragraphs.length).toBeGreaterThanOrEqual(3)
+    expect(JSON.stringify(a)).not.toMatch(/neolab|лаборатор/i)
   })
 })
 
@@ -159,7 +154,7 @@ describe('buildContactMailto', () => {
 describe('colab page meta', () => {
   it('en canonical and x-default', () => {
     const m = pageMeta('en', 'colab')
-    expect(m.alternates.canonical).toBe('https://mamaev.coach/en/colab/')
+    expect(m.alternates.canonical).toBe('https://mamaev.coach/colab/')
     expect(m.alternates.languages['x-default']).toBe('https://mamaev.coach/colab/')
   })
 })

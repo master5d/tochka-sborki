@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { homeSlugs, planRecords } from './foundry-record.mjs'
-import { posts, postUrl } from '../lib/posts'
+import { posts, firstUrl } from '../lib/posts'
 
 describe('homeSlugs', () => {
   it('takes Foundry posts that are on the site; drafts and posts not live yet wait for the next run', async () => {
@@ -12,7 +12,7 @@ describe('homeSlugs', () => {
     ]
     const asked = []
     const isLive = async (url) => { asked.push(url); return url.endsWith('/live/') }
-    expect(await homeSlugs(source, (s) => `https://x/${s}/`, isLive)).toEqual(['live'])
+    expect(await homeSlugs(source, (p) => `https://x/${p.slug}/`, isLive)).toEqual(['live'])
     expect(asked).toEqual(['https://x/live/', 'https://x/later/'])
   })
 })
@@ -22,7 +22,7 @@ describe('planRecords', () => {
     { slug: 'from-foundry', foundryPiece: 297 },
     { slug: 'not-from-foundry' },
   ]
-  const url = (s) => `https://mamaev.coach/blog/${s}/`
+  const url = (p) => `https://mamaev.coach/blog/${p.slug}/`
 
   it('piece id and url come from the post record, not from the slug', () => {
     expect(planRecords(['from-foundry'], fixture, url)).toEqual([
@@ -36,9 +36,9 @@ describe('planRecords', () => {
     expect(plan.every((p) => p.reason)).toBe(true)
   })
 
-  it('real registry: the Jev chronicle maps to piece #297 at its blog url', () => {
+  it('real registry: the Jev chronicle maps to piece #297 at the url it was born with', () => {
     const slug = 'komitet-dlya-odnoy-modeli-kak-solo-laboratoriya-za-odin-den-reshala-puskat-li-v'
-    expect(planRecords([slug], posts, postUrl)).toEqual([
+    expect(planRecords([slug], posts, firstUrl)).toEqual([
       { slug, action: 'record', pieceId: 297, url: `https://mamaev.coach/blog/${slug}/` },
     ])
   })

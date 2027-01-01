@@ -1,3 +1,4 @@
+import { localeBase } from '@/lib/locale-path'
 import type { Locale } from '@/lib/dictionaries'
 import { CORES, REGISTRY, VERDICT_ORDER, registryCounts, vibeStreetWiki } from '@/lib/projects/vibe-street'
 import { RegistryTable } from './registry-table'
@@ -6,7 +7,7 @@ import { SiteFooter } from './site-footer'
 export function VibeStreetWiki({ locale }: { locale: Locale }) {
   const w = vibeStreetWiki(locale)
   const c = registryCounts()
-  const base = locale === 'en' ? '/en' : ''
+  const base = localeBase(locale)
   const n = (i: number) => String(i + 1).padStart(2, '0')
 
   return (
@@ -16,7 +17,7 @@ export function VibeStreetWiki({ locale }: { locale: Locale }) {
           <div className="nl-hero__glow" aria-hidden="true" />
           <div className="nl-wrap" style={{ position: 'relative' }}>
             <div className="nl-meta-row" style={{ marginBottom: 0 }}>
-              <a className="nl-link" href={`${base}/projects/`}>{w.back}</a>
+              <a className="nl-link" href={`${base}/`}>{w.back}</a>
               <span className="nl-label nl-label--accent">{w.edition} / WIKI</span>
             </div>
             <h1 className="nl-rule">Vibe-Street</h1>

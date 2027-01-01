@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { VibeStreetWiki } from '@/components/neolab/vibe-street-wiki'
 import { vibeStreetWiki } from '@/lib/projects/vibe-street'
 
-const w = vibeStreetWiki('ru')
+const w = vibeStreetWiki('en')
 export const metadata: Metadata = {
   title: w.title,
   description: w.description,
-  alternates: { canonical: '/projects/vibe-street/', languages: { en: '/en/projects/vibe-street/' } },
+  alternates: { canonical: '/projects/vibe-street/', languages: { ru: '/ru/projects/vibe-street/' } },
 }
 
 export default function Page() {
-  return <VibeStreetWiki locale="ru" />
+  return <VibeStreetWiki locale="en" />
 }

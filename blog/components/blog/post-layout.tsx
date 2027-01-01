@@ -1,3 +1,4 @@
+import { localeBase } from '@/lib/locale-path'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { type Post, SITE, visible, getAllPosts, localizedPost, type Locale } from '@/lib/posts'
@@ -26,7 +27,7 @@ export function PostLayout({ post, locale, children }: { post: Post; locale: Loc
   const r = localizedPost(post, locale)
   const topic = r.category ? s.categories[r.category] : undefined
   const related = relatedCards(post, getAllPosts(locale, undefined, now)).map(p => toCardData(p, locale))
-  const blogHome = locale === 'en' ? '/en/blog/' : '/blog/'
+  const blogHome = `${localeBase(locale)}/blog/`
 
   return (
     <main className={styles.post}>

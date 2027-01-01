@@ -3,9 +3,9 @@ import { Imagination } from '@/components/blog/posts/imagination'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Барьер не в воображении: почему сто идей не доходят до дела'
+const title = "The barrier isn't imagination: why a hundred ideas never get done"
 const description =
-  'Тебя останавливает не «нет воображения» — образ результата есть у всех. Останавливает непереведённое в задачу воображение. Три ступени: воображение → задача → автоматизация, и порядок важен.'
+  "You're not stopped by \"no imagination\" — the image of the result is there. You're stopped by imagination that was never translated into a task. Three stages: imagination → task → automation, and the order matters."
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,29 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/imagination/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/imagination/',
-      'en-US': 'https://mamaev.coach/en/blog/imagination/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/imagination/',
+      'en-US': 'https://mamaev.coach/blog/imagination/',
       'x-default': 'https://mamaev.coach/blog/imagination/',
     },
   },
-  openGraph: {
-    title,
-    description,
-    url: 'https://mamaev.coach/blog/imagination/',
-    type: 'article',
-    locale: 'ru_RU',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/imagination/', type: 'article', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function ImaginationPage() {
+export default function ImaginationPageEn() {
   return (
-    <PostLayout post={getPost('imagination')!} locale="ru">
-      <Imagination locale="ru" />
+    <PostLayout post={getPost('imagination')!} locale="en">
+      <Imagination locale="en" />
     </PostLayout>
   )
 }

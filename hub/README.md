@@ -3,7 +3,7 @@
 Личный лендинг Александра Мамаева. Next.js App Router, `output: 'export'`,
 deploy на Cloudflare Pages (`mamaev-coach-hub`) через `.github/workflows/deploy.yml`.
 
-Hub отвечает за лендинг (`/`, `/en/`) и **whole-site agent-ready слои** всего домена.
+Hub отвечает за лендинг (`/` — английский, `/ru/` — русский) и **whole-site agent-ready слои** всего домена.
 **Блог — отдельный апп** (`../blog/`); при деплое его вывод вкладывается в `hub/out`
 (модель B, см. `scripts/merge-blog.mjs`), поэтому `mamaev.coach/blog/*` обслуживается
 этим же CF-проектом, но кодом из `blog/`.
@@ -13,7 +13,7 @@ Hub отвечает за лендинг (`/`, `/en/`) и **whole-site agent-rea
 который эмитит блог-сборка — данные, не импорт исходников блога):
 - **`/sitemap.xml`** — `app/sitemap.ts` (лендинг + посты с hreflang).
 - **`/robots.txt`** — `app/robots.ts` (разрешает AI-краулеров).
-- **`/llms.txt`** + **`/en/llms.txt`** — `app/llms.txt/route.ts` (+ en), `force-static`.
+- **`/llms.txt`** + **`/ru/llms.txt`** — `app/llms.txt/route.ts` (+ ru), `force-static`.
 - **`/.well-known/agent-description.md`** — `public/.well-known/agent-description.md`.
 
 > `lib/site.ts` падает с ошибкой при сборке, если `blog/out/posts-manifest.json` нет —

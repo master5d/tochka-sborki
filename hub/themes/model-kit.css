@@ -4,14 +4,14 @@
    падает в браузерный чёрный — на тёмном фоне это чёрное по чёрному.
    Значения продублированы из блоков ниже; contrast.test.ts держит их в синхроне. */
 :root {
-  --bg-primary: #f4f1ea;
-  --bg-primary-rgb: 244, 241, 234;
-  --bg-secondary: #eae6dc;
-  --bg-surface: #fbf9f4;
+  --bg-primary: #f3f6f5;
+  --bg-primary-rgb: 243, 246, 245;
+  --bg-secondary: #e6ebea;
+  --bg-surface: #fbfcfc;
   --text-primary: #15151a;
   --text-secondary: #5a5a6a;
   --text-accent: #0063ab;
-  --border-color: #d8d2c6;
+  --border-color: #cfd6d5;
   --border-accent: #0077cc40;
   --text-on-accent: #ffffff;
 }
@@ -74,15 +74,15 @@
 }
 
 [data-theme="light"] {
-  /* Warm "model kit" paper — constructivist blueprint feel */
-  --bg-primary: #f4f1ea;
-  --bg-primary-rgb: 244, 241, 234;
-  --bg-secondary: #eae6dc;
-  --bg-surface: #fbf9f4;
+  /* Cool "model kit" paper — constructivist blueprint feel */
+  --bg-primary: #f3f6f5;
+  --bg-primary-rgb: 243, 246, 245;
+  --bg-secondary: #e6ebea;
+  --bg-surface: #fbfcfc;
   --text-primary: #15151a;
   --text-secondary: #5a5a6a;
   --text-accent: #0063ab;       /* Deep blue for light mode contrast, AA-safe on quest tints */
-  --border-color: #d8d2c6;
+  --border-color: #cfd6d5;
   --border-accent: #0077cc40;
   --text-on-accent: #ffffff;
   --crit: #c42619;

@@ -37,7 +37,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     shownLabel: 'Показано текстов:',
     faqLabel: 'Частые вопросы',
     aiAssistedLabel: 'Текст подготовлен с помощью ИИ',
-    authorPath: '/about/team/',
+    authorPath: '/ru/about/',
     aboutAuthor: {
       heading: 'Об авторе',
       name: 'Александр Мамаев',
@@ -58,7 +58,7 @@ const STRINGS: Record<Locale, ShellStrings> = {
     shownLabel: 'Posts shown:',
     faqLabel: 'FAQ',
     aiAssistedLabel: 'This text was prepared with the help of AI',
-    authorPath: '/en/about/team/',
+    authorPath: '/about/',
     aboutAuthor: {
       heading: 'About the author',
       name: 'Alexander Mamaev',

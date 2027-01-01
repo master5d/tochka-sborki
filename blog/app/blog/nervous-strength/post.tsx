@@ -3,9 +3,9 @@ import { NervousStrength } from '@/components/blog/posts/nervous-strength'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Пророчество 1996 года: знание по кнопке — и сила, чтобы себя удержать'
+const title = "A 1996 prophecy: knowledge at the press of a button — and the strength to hold yourself"
 const description =
-  'Тридцать лет назад предсказали мир, где знание — по нажатию кнопки, и предупредили: без внутренней опоры оно не освобождает, а накрывает. Ответ — не больше знания, а нервная сила и практика.'
+  "Thirty years ago someone predicted a world where knowledge sits one button away — and warned that without inner footing it doesn't free you, it buries you. The answer isn't more knowledge; it's nervous strength and practice."
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,29 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/nervous-strength/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/nervous-strength/',
-      'en-US': 'https://mamaev.coach/en/blog/nervous-strength/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/nervous-strength/',
+      'en-US': 'https://mamaev.coach/blog/nervous-strength/',
       'x-default': 'https://mamaev.coach/blog/nervous-strength/',
     },
   },
-  openGraph: {
-    title,
-    description,
-    url: 'https://mamaev.coach/blog/nervous-strength/',
-    type: 'article',
-    locale: 'ru_RU',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/nervous-strength/', type: 'article', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function NervousStrengthPage() {
+export default function NervousStrengthPageEn() {
   return (
-    <PostLayout post={getPost('nervous-strength')!} locale="ru">
-      <NervousStrength locale="ru" />
+    <PostLayout post={getPost('nervous-strength')!} locale="en">
+      <NervousStrength locale="en" />
     </PostLayout>
   )
 }

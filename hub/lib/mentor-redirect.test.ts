@@ -6,10 +6,9 @@ const root = join(__dirname, '..', '..')
 const read = (p: string) => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, '\n')
 
 describe('mentor.mamaev.coach is parked: one redirect to the main site', () => {
-  it('_redirects sends /en/* to /en/ and everything else to the home page, in that order', () => {
+  it('_redirects sends everything to the home page', () => {
     const lines = read('redirects/mentor/_redirects').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'))
     expect(lines).toEqual([
-      '/en/* https://mamaev.coach/en/ 301',
       '/* https://mamaev.coach/ 301',
     ])
   })

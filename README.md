@@ -16,7 +16,7 @@
 
 <div align="center">
 
-**mc_hub — личный контур `mamaev.coach`** · лендинг + блог + B2B · один git-репо, независимые деплои на Cloudflare · RU + EN
+**mc_hub — личный контур `mamaev.coach`** · лендинг + блог + B2B · один git-репо, независимые деплои на Cloudflare · EN + RU
 
 [![Deploy](https://img.shields.io/badge/deploy-Cloudflare-orange?style=flat-square&logo=cloudflare)](https://mamaev.coach)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
@@ -28,9 +28,9 @@
 
 ---
 
-Личные проекты Александра Мамаева (`mamaev.coach`). Один git-репозиторий, несколько независимых деплоев на Cloudflare.
+Авторский сайт Александра Мамаева (`mamaev.coach`): шесть линий его интересов на одной карте, эссе, события. Английский — в корне, русский — под `/ru/`. Лаборатория и её проекты — на [viberuler.dev](https://viberuler.dev/#lab). Один git-репозиторий, несколько независимых деплоев на Cloudflare.
 
-На [Colab](https://mamaev.coach/colab/) собраны ситуации, с которыми команды обращаются за агентским инжинирингом, кейсы ECHO и Vibe-Street и описание первого разговора. Страница доступна [на английском](https://mamaev.coach/en/colab/).
+На [Colab](https://mamaev.coach/colab/) собраны ситуации, с которыми команды обращаются за агентским инжинирингом, кейсы ECHO и Vibe-Street и описание первого разговора. Русская версия — [/ru/colab/](https://mamaev.coach/ru/colab/).
 
 > Курс «Точка Сборки» (`LMS/`), академия (`academy/`), зонтик `synergify/` и CF Worker API (`workers/`) переехали в отдельный репо **lms-engine** (`C:\telo\🚀-lms-engine`, GitHub `master5d/synergify-platform`; cutover 2026-08-06).
 

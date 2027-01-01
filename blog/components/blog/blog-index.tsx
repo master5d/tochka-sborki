@@ -1,3 +1,4 @@
+import { localeBase } from '@/lib/locale-path'
 import Link from 'next/link'
 import { getAllPosts, type Locale } from '@/lib/posts'
 import { toCardData } from '@/lib/blog-shell'
@@ -16,14 +17,14 @@ export function BlogIndex({ locale }: { locale: Locale }) {
     <main className={styles.page}>
       <BlogLd posts={posts} locale={locale} />
 
-      <Link href={locale === 'en' ? '/en/' : '/'} className={styles.backLink}>
+      <Link href={`${localeBase(locale)}/`} className={styles.backLink}>
         {d.blog.backToSite}
       </Link>
 
       <h1 className={styles.heading}>{d.blog.indexHeading}</h1>
       <p className={styles.lead}>{shell.indexLead}</p>
 
-      <Link href={locale === 'en' ? '/en/blog/graph/' : '/blog/graph/'} className={styles.graphLink}>
+      <Link href={`${localeBase(locale)}/blog/graph/`} className={styles.graphLink}>
         {locale === 'en' ? '⬡ Knowledge graph →' : '⬡ Граф знаний →'}
       </Link>
 

@@ -3,9 +3,9 @@ import { DesOpsHub } from '@/components/blog/posts/desops-hub'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Дизайн без рисования: Как инсталлировать «вкус» в AI-агентов'
+const title = 'Design without drawing: how to install "taste" into AI agents'
 const description =
-  'Дизайн всегда был узким горлышком для инженеров. Мой отчет о том, как превратить дизайн из «творческой муки» в исполняемую инженерную спецификацию через DesOps Hub.'
+  'Design has always been the bottleneck for engineers. My report on turning design from "creative agony" into an executable engineering spec through the DesOps Hub.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,29 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/desops-hub/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/desops-hub/',
-      'en-US': 'https://mamaev.coach/en/blog/desops-hub/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/desops-hub/',
+      'en-US': 'https://mamaev.coach/blog/desops-hub/',
       'x-default': 'https://mamaev.coach/blog/desops-hub/',
     },
   },
-  openGraph: {
-    title,
-    description,
-    url: 'https://mamaev.coach/blog/desops-hub/',
-    type: 'article',
-    locale: 'ru_RU',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/desops-hub/', type: 'article', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function DesOpsHubPage() {
+export default function DesOpsHubPageEn() {
   return (
-    <PostLayout post={getPost('desops-hub')!} locale="ru">
-      <DesOpsHub locale="ru" />
+    <PostLayout post={getPost('desops-hub')!} locale="en">
+      <DesOpsHub locale="en" />
     </PostLayout>
   )
 }

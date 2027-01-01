@@ -22,8 +22,8 @@ describe('covers registry', () => {
   })
 
   it('coverPath is hidden under /cover/ for both locales', () => {
-    expect(coverPath('trend-adweek-2026-09', 'ru')).toBe('/cover/trend-adweek-2026-09/')
-    expect(coverPath('trend-adweek-2026-09', 'en')).toBe('/en/cover/trend-adweek-2026-09/')
+    expect(coverPath('trend-adweek-2026-09', 'en')).toBe('/cover/trend-adweek-2026-09/')
+    expect(coverPath('trend-adweek-2026-09', 'ru')).toBe('/ru/cover/trend-adweek-2026-09/')
   })
 
   it('isKnownCover rejects anything outside the registry', () => {

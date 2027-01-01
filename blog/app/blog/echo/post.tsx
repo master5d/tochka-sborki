@@ -3,9 +3,9 @@ import { Echo } from '@/components/blog/posts/echo'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Echo: голос вместо клавиатуры — и как я собрал его сам'
+const title = 'Echo: voice instead of keyboard — and how I built it myself'
 const description =
-  'Печать всегда отставала от мысли. Я собрал офлайн-диктовку, которая понимает русский и английский вперемешку и даже сидит со мной на встречах — без команды разработки.'
+  "Typing always lagged behind the thought. I built an offline dictation app that understands Russian and English mixed together — and even sits in on my meetings. Without a dev team."
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,19 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/echo/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/echo/',
-      'en-US': 'https://mamaev.coach/en/blog/echo/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/echo/',
+      'en-US': 'https://mamaev.coach/blog/echo/',
       'x-default': 'https://mamaev.coach/blog/echo/',
     },
   },
-  openGraph: { title, description, url: 'https://mamaev.coach/blog/echo/', type: 'article', locale: 'ru_RU' },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/echo/', type: 'article', locale: 'en_US' },
   twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function EchoPage() {
+export default function EchoPageEn() {
   return (
-    <PostLayout post={getPost('echo')!} locale="ru">
-      <Echo locale="ru" />
+    <PostLayout post={getPost('echo')!} locale="en">
+      <Echo locale="en" />
     </PostLayout>
   )
 }

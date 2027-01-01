@@ -58,7 +58,7 @@ ${ru}
 export function routeSource(slug, locale) {
   const name = componentName(slug)
   const isEn = locale === 'en'
-  const url = isEn ? `https://mamaev.coach/en/blog/${slug}/` : `https://mamaev.coach/blog/${slug}/`
+  const url = isEn ? `https://mamaev.coach/blog/${slug}/` : `https://mamaev.coach/ru/blog/${slug}/`
   return `import type { Metadata } from 'next'
 import { ${name} } from '@/components/blog/posts/${slug}'
 import { PostLayout } from '@/components/blog/post-layout'
@@ -74,8 +74,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '${url}',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/${slug}/',
-      'en-US': 'https://mamaev.coach/en/blog/${slug}/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/${slug}/',
+      'en-US': 'https://mamaev.coach/blog/${slug}/',
       'x-default': 'https://mamaev.coach/blog/${slug}/',
     },
   },

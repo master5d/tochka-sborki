@@ -2,6 +2,7 @@
 // Single source of truth for blog posts. Every agent-ready artifact (index,
 // sitemap, llms.txt, RSS, JSON-LD) derives from here so they never drift.
 
+import { localeBase } from './locale-path.ts'
 import { siteDay } from './site-day.mjs'
 
 export type Locale = 'ru' | 'en'
@@ -299,10 +300,19 @@ export function formatDate(iso: string, locale: Locale = 'ru'): string {
   return `${d} ${months[m - 1]} ${y}`
 }
 
-/** Canonical post URL with trailing slash. en is served under /en/blog/. */
+/** Canonical post URL with trailing slash. ru is served under /ru/blog/. */
 export function postUrl(slug: string, locale: Locale = 'ru'): string {
-  const prefix = locale === 'en' ? '/en/blog/' : '/blog/'
-  return `${SITE.url}${prefix}${slug}/`
+  return `${SITE.url}${localeBase(locale)}/blog/${slug}/`
+}
+
+/** English moved to the root and Russian to /ru/ on this day. */
+const LANGUAGE_SWAP = '2027-01-01'
+
+/** The address a post first went out with. Feed readers and the publishing hub know it
+ *  by this string, so it must not change: a new one would show every old post as new. */
+export function firstUrl(post: Pick<Post, 'slug' | 'date'>, locale: Locale = 'ru'): string {
+  if (post.date >= LANGUAGE_SWAP) return postUrl(post.slug, locale)
+  return `${SITE.url}${locale === 'en' ? '/en' : ''}/blog/${post.slug}/`
 }
 
 /** Strip the site origin from an absolute URL → root-relative path. */

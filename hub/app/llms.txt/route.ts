@@ -3,26 +3,29 @@ import { SITE, manifestPosts, postUrl } from '@/lib/site'
 export const dynamic = 'force-static'
 
 export function GET() {
-  const posts = manifestPosts('ru')
-  const body = `# ${SITE.name}
+  const posts = manifestPosts('en')
+  const body = `# ${SITE.nameEn}
 
-Сайт self-directed neolab — независимой исследовательской лаборатории Александра Мамаева и его агентов (с декабря 2022). Проекты, wiki проектов, полевые заметки (блог), открытая школа «Точка Сборки» (ai.synergify.com) и агентский инжиниринг для команд.
+Site of Alexander Mamaev: autonomous vehicle operations, coaching practice, the open school "Tochka Sborki", voice tools, AI agents and collections, on one map. The lab, its record and its open source projects live at https://viberuler.dev/.
 
-## Разделы
-- Главная (лаба): ${SITE.url}/
-- Проекты: ${SITE.url}/projects/
-- Wiki Vibe-Street (публичная редакция): ${SITE.url}/projects/vibe-street/
-- Блог: ${SITE.url}/blog/
-- Курс «Точка Сборки» (внешний): https://ai.synergify.com/
+## Sections
+- Home (map of interests): ${SITE.url}/
+- About: ${SITE.url}/about/
+- Work with me: ${SITE.url}/colab/
+- Events: ${SITE.url}/events/
+- The lab (separate site): https://viberuler.dev/
+- Vibe-Street wiki (public edition): ${SITE.url}/projects/vibe-street/
+- Blog: ${SITE.url}/blog/
+- Course "Tochka Sborki" (external): https://ai.synergify.com/en/
 
-## Посты
-${posts.map(p => `- [${p.title}](${postUrl(p.slug)}) — ${p.description}`).join('\n')}
+## Posts
+${posts.map(p => `- [${p.en!.title}](${postUrl(p.slug, 'en')}) — ${p.en!.description}`).join('\n')}
 
-## Машиночитаемые слои
+## Machine-readable layers
 - ${SITE.url}/sitemap.xml
-- ${SITE.url}/blog/rss.xml
+- ${SITE.url}/blog/feed.xml
 - ${SITE.url}/.well-known/agent-description.md
-- ${SITE.url}/en/llms.txt (English)
+- ${SITE.url}/ru/llms.txt (Russian)
 `
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } })
 }

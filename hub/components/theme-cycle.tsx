@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
 import { usePathname } from 'next/navigation'
+import { localeOf } from '@/lib/locale-path'
 import { useTheme } from 'next-themes'
 import { nextTheme, themeButtonText } from '@/lib/theme-cycle'
 import { withThemeTransition } from '@/lib/page-motion'
@@ -27,7 +28,7 @@ export const themeButtonStyle: CSSProperties = {
 export function ThemeCycle() {
   const { theme, setTheme } = useTheme()
   const pathname = usePathname() || '/'
-  const locale = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ru'
+  const locale = localeOf(pathname)
   const [mounted, setMounted] = useState(false)
   // theme is only known on the client; render after mount to avoid a hydration mismatch
   useEffect(() => setMounted(true), [])

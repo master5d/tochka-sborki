@@ -4,16 +4,16 @@
 **отдельный Next.js App Router апп** (`output: 'export'`, `assetPrefix: '/blog'`).
 Служит смысловой мета-обвязкой для всех проектов, не только курса.
 
-Деплоится **не сам по себе**: при сборке его вывод (`out/blog`, `out/en/blog`,
+Деплоится **не сам по себе**: при сборке его вывод (`out/blog`, `out/ru/blog`,
 `out/_next`) вкладывается в вывод лендинга (`hub/out`) скриптом
 `scripts/merge-blog.mjs`, и весь сайт едет одним CF Pages проектом
-`mamaev-coach-hub`. Поэтому URL остаются `mamaev.coach/blog/*` и `/en/blog/*`
+`mamaev-coach-hub`. Поэтому URL — `mamaev.coach/blog/*` (EN) и `/ru/blog/*` (RU)
 (модель B). См. `docs/superpowers/specs/2026-06-02-blog-split-design.md`.
 
 ## Структура
 
 - **Реестр постов:** `lib/posts.ts` — единственный источник правды (`Post[]` + `getAllPosts`/`getPost`/`formatDate`/`postUrl` + `SITE`).
-- **Индекс:** `/blog` (`app/blog/page.tsx` + `components/blog/blog-index.tsx`); EN — `app/en/blog/`.
+- **Индекс:** `/blog` (`app/blog/page.tsx` + `components/blog/blog-index.tsx`); это английский; RU — `app/ru/blog/`.
 - **Пост:** `/blog/<slug>/` обёрнут в `components/blog/post-layout.tsx` (мастхед + «По теме» + JSON-LD). Тело поста — bespoke-компонент (как `components/prologue/`). Для Markdown из Logos Foundry используй `components/blog/published-markdown-post.tsx`: адаптер сохраняет canonical Markdown, но убирает совпадающий первый заголовок, который уже рендерит `PostLayout`.
 - **Манифест для hub:** `app/posts-manifest.json/route.ts` эмитит `out/posts-manifest.json` — лендинг читает его для whole-site sitemap/llms (данные, не импорт исходников). Не мёржится в публичный сайт.
 - **Общий chrome** (`app/layout.tsx`, `components/site-header.tsx`, `theme-*`, `lang-suggest-banner`, `lib/dictionaries.ts`, `lib/theme-pref.ts`, `app/globals.css`, `themes/model-kit.css`) — **копии из `hub/`**, помеченные `// SHARED CHROME — mirror of hub/...`. Меняешь шапку/тему — синхронь обе копии.
@@ -27,8 +27,8 @@
 ### Две колонки, FAQ, автор, меню «О нас» (с 2026-12-01)
 - **Пост ≥1024px** — две колонки (`.postGrid` в `blog-shell.module.css`): текст 680px + липкая колонка «На странице» (подсветка активного раздела, `activeSectionId`) и «Обсудить». Ниже 1024px — одна колонка.
 - **FAQ:** `Post.faq?: {q,a}[]` (EN — `en.faq`, RU-вопросы в EN не попадают); секция `post-faq.tsx` стоит внутри `#post-body` (входит в «На странице»), `FAQPage` JSON-LD — `buildFaqJsonLd`. Пусто — ничего не выводится. У трёх новейших постов черновые FAQ (`// DRAFT FAQ`) — владелец ревьюит.
-- **Автор:** заголовок «Об авторе / About the author», имя — ссылка на `/about/team/` (`/en/about/team/`), страница живёт в `hub/`.
-- **Меню «О нас»:** shared chrome — `components/about-menu.tsx`, `about-menu.module.css`, `lib/about-menu.ts` идентичны копиям в `hub/` (тест `hub/lib/about-menu.test.ts` ловит расхождение). Страницы `/about/`, `/about/team/`, `/contact/`, `/book/` (+ `/en/`) — в `hub/` (`lib/about.ts`, `components/about-pages.tsx`).
+- **Автор:** заголовок «Об авторе / About the author», имя — ссылка на `/about/` (`/ru/about/`), страница живёт в `hub/`.
+- **Меню «О нас»:** shared chrome — `components/about-menu.tsx`, `about-menu.module.css`, `lib/about-menu.ts` идентичны копиям в `hub/` (тест `hub/lib/about-menu.test.ts` ловит расхождение). Страницы `/about/`, `/contact/`, `/book/` (+ `/ru/`) — в `hub/` (`lib/about.ts`, `components/about-pages.tsx`).
 - **/book/:** запись — Google Calendar appointment schedule в iframe (`BOOKING.embedUrl`, форма `?gv=true`; короткая ссылка `calendar.app.google` отдаёт `X-Frame-Options: SAMEORIGIN` и не встраивается). Notion Calendar не используется: его страница запрещает встраивание. Отзывы — заглушка до наполнения владельцем.
 - **Favicon:** `metadata.icons.icon = '/icon.svg'` (файл отдаёт hub после merge-blog).
 - **Оглавление:** скроллится только список пунктов (`.postAside .tocList`: `max-height`, тонкий скроллбар в токенах), колонка целиком не скроллится; активный пункт `post-toc.tsx` прокручивает в видимую часть списка.
@@ -48,13 +48,13 @@ npm run newsletter:push -- ru               # ЧЕРНОВИК кампании 
 
 ### Добавить пост
 1. Добавить запись в `posts` (`lib/posts.ts`). `draft: true` скрывает из индекса/sitemap/llms/RSS.
-2. Создать тело поста и файл статьи `app/blog/<slug>/post.tsx`, обернув в `<PostLayout post={getPost('<slug>')!}>…</PostLayout>` (+ EN под `app/en/blog/<slug>/`).
+2. Создать тело поста и файл статьи `app/ru/blog/<slug>/post.tsx`, обернув в `<PostLayout post={getPost('<slug>')!}>…</PostLayout>` (+ EN под `app/blog/<slug>/`). Пост без EN: `scripts/merge-blog.mjs` сам добавит 302 с `/blog/<slug>/` на русскую страницу.
 3. (Опц.) заполнить `tags`/`related` — `related` рендерит блок «По теме».
 
 ## Agent-ready слои (блог-овладельческие)
 Всё дерёт из `lib/posts.ts`, поэтому не расходится:
 - **JSON-LD** `BlogPosting`/`Blog` — `components/blog/json-ld.tsx`.
-- **`/blog/rss.xml`** + **`/en/blog/rss.xml`** — `app/blog/rss.xml/route.ts` (+ en) (`force-static`).
+- **`/blog/rss.xml`** — русская лента (адрес прежний, подписчики не теряются), **`/blog/feed.xml`** — английская. `guid` = адрес первой публикации (`firstUrl`, граница `LANGUAGE_SWAP` в `lib/posts.ts`), иначе читалки показали бы старые посты как новые.
 - Whole-site `sitemap.xml` / `llms.txt` / `robots.txt` / `.well-known` живут в `hub/` и читают `posts-manifest.json`.
 
 **Правило:** агент пишет черновик (`draft: true` / PR), человек ревьюит и публикует. Агент не публикует и не удаляет контент сам.

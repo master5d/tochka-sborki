@@ -2,22 +2,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Locale } from '../lib/dictionaries'
-
-function otherLocalePath(pathname: string, locale: Locale): string {
-  if (locale === 'ru') {
-    if (pathname === '/') return '/en/'
-    return '/en' + pathname
-  }
-  if (pathname === '/en' || pathname === '/en/') return '/'
-  return pathname.replace(/^\/en(\/|$)/, '/') || '/'
-}
+import { twinPath } from '../lib/locale-path'
 
 interface Props { locale: Locale }
 
 export function LangSwitcher({ locale }: Props) {
   const pathname = usePathname() || '/'
   const otherLabel = locale === 'ru' ? 'EN' : 'RU'
-  const href = otherLocalePath(pathname, locale)
+  const href = twinPath(pathname)
 
   return (
     <Link

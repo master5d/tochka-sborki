@@ -5,9 +5,9 @@ import { PostLink } from '../components/blog/post-link'
 import { posts, type Post } from './posts'
 import { GET as manifest } from '../app/posts-manifest.json/route'
 import { GET as ruFeed } from '../app/blog/rss.xml/route'
-import { GET as enFeed } from '../app/en/blog/rss.xml/route'
-import * as ru from '../app/blog/[slug]/page'
-import * as en from '../app/en/blog/[slug]/page'
+import { GET as enFeed } from '../app/blog/feed.xml/route'
+import * as ru from '../app/ru/blog/[slug]/page'
+import * as en from '../app/blog/[slug]/page'
 
 // Resolve the Next alias to the real registry in Vitest as well.
 vi.mock('@/lib/posts', () => import('./posts'))
@@ -29,7 +29,7 @@ it('exports only visible direct routes, metadata, RSS and sitemap input', async 
       expect(slugs.filter(s => s.startsWith('test-'))).toEqual(['test-ready'])
       const locale = page === ru ? 'ru' : 'en'
       expect(PostLink({ locale, slug: 'test-ready', children: 'ref' })).toMatchObject({
-        props: { href: locale === 'ru' ? '/blog/test-ready/' : '/en/blog/test-ready/' },
+        props: { href: locale === 'ru' ? '/ru/blog/test-ready/' : '/blog/test-ready/' },
       })
       const xml = await feed().text()
       expect(xml).toContain('/blog/test-ready/')
@@ -49,10 +49,10 @@ it('exports only visible direct routes, metadata, RSS and sitemap input', async 
 
 it('post modules cannot bypass the publication gate with a literal page route', () => {
   for (const post of posts) {
-    for (const dir of ['app/blog', 'app/en/blog']) {
+    for (const dir of ['app/ru/blog', 'app/blog']) {
       const base = join(process.cwd(), dir, post.slug)
       expect(existsSync(join(base, 'page.tsx')), base + ': rename page.tsx to post.tsx').toBe(false)
-      if (dir === 'app/blog' || post.en) expect(existsSync(join(base, 'post.tsx')), base).toBe(true)
+      if (dir === 'app/ru/blog' || post.en) expect(existsSync(join(base, 'post.tsx')), base).toBe(true)
     }
   }
 })

@@ -42,8 +42,8 @@ export interface QuestContent {
 
 const COURSE_EN = 'https://ai.synergify.com/en/'
 const COURSE_RU = 'https://ai.synergify.com/'
-const MENTOR_EN = '/en/colab/'
-const MENTOR_RU = '/colab/'
+const MENTOR_EN = '/colab/'
+const MENTOR_RU = '/ru/colab/'
 
 const en: QuestContent = {
   seo: {
@@ -187,8 +187,8 @@ const en: QuestContent = {
       links: [
         { label: 'GitHub', href: 'https://github.com/master5d' },
         { label: 'Email', href: 'mailto:sasha@mamaev.coach' },
-        { label: 'Blog', href: '/en/blog/' },
-        { label: 'Events', href: '/en/events/' },
+        { label: 'Blog', href: '/blog/' },
+        { label: 'Events', href: '/events/' },
       ],
     },
     course: {
@@ -351,8 +351,8 @@ const ru: QuestContent = {
       links: [
         { label: 'GitHub', href: 'https://github.com/master5d' },
         { label: 'Email', href: 'mailto:sasha@mamaev.coach' },
-        { label: 'Блог', href: '/blog/' },
-        { label: 'События', href: '/events/' },
+        { label: 'Блог', href: '/ru/blog/' },
+        { label: 'События', href: '/ru/events/' },
       ],
     },
     course: {

@@ -5,8 +5,9 @@
 // meaning stated next to it (a "what this is / is not" note), never a vanity
 // counter. Private lab internals (hosts, paths, sums, positions) never appear.
 import type { Locale } from './dictionaries'
+import { localeBase } from './locale-path'
 
-export type ProjectField = 'cooperation' | 'research' | 'education' | 'services' | 'writing' | 'tools'
+export type ProjectField = 'cooperation' | 'research' | 'education' | 'services' | 'writing'
 
 export interface NeolabProject {
   slug: string
@@ -39,8 +40,8 @@ export interface Principle {
 }
 
 export interface NeolabContent {
-  nav: { lab: string; projects: string; blog: string; events: string; intent: string; colab: string }
-  mark: { name: string; sub: string }
+  nav: { lab: string; blog: string; events: string; colab: string }
+  mark: string
   hero: {
     eyebrow: string
     titleA: string
@@ -54,8 +55,7 @@ export interface NeolabContent {
   ascii: { command: string; steps: [string, string, string] }
   fields: string[]
   record: { label: string; range: string; stats: Stat[] }
-  /** items — главная и индекс; tools — только индекс /projects/ (кейсы бывшего mentor). */
-  projects: { label: string; count: string; all: string; items: NeolabProject[]; tools: NeolabProject[] }
+  projects: { label: string; count: string; all: string; items: NeolabProject[] }
   principles: { label: string; items: Principle[] }
   operator: { label: string; heading: string; paragraphs: string[] }
   channel: { label: string; heading: string; body: string; links: { label: string; href: string }[] }
@@ -72,112 +72,6 @@ export interface NeolabContent {
   }
 }
 
-const TOOLS_RU: NeolabProject[] = [
-  {
-    slug: 'viberuler',
-    index: '06',
-    title: 'VIBERULER',
-    field: 'tools',
-    years: 'опубликованный CLI-инструмент', // у инструментов в этом слоте — тип, а не период
-    blurb: 'Бенчмарк для тех, кто кодит с ИИ: читает локальные транскрипты сессий и считает, как на самом деле шла работа. По умолчанию — ноль сетевых вызовов; при отправке результата показывает точный JSON и спрашивает разрешение. Опубликован в npm, ставится одной командой.',
-    command: '$ TypeScript · npm · CF Worker_',
-    href: 'https://github.com/master5d/viberuler',
-    external: true,
-    cta: 'GitHub ↗',
-  },
-  {
-    slug: 'astrolabe',
-    index: '07',
-    title: 'ASTROLABE',
-    field: 'tools',
-    years: 'мультидвижковый монорепо', // у инструментов в этом слоте — тип, а не период
-    blurb: '16 независимых движков интерпретации под одним зонтиком: детерминированный расчёт отдельно, LLM-объяснение поверх него. Правило governance жёсткое — без найденных источников модель не вызывается вовсе, поэтому система не выдумывает доктрину. Общий RAG-слой и единый шлюз к моделям.',
-    command: '$ Python · RAG (BM25 + bge-m3) · uv-workspace_',
-    href: '',
-    external: false,
-    cta: '',
-    closed: true,
-  },
-  {
-    slug: 'echo',
-    index: '08',
-    title: 'ECHO',
-    field: 'tools',
-    years: 'локальная речь-в-текст', // у инструментов в этом слоте — тип, а не период
-    blurb: 'Двуязычная диктовка, работающая на своём железе: русский и английский, в том числе вперемешку в одной фразе. Распознавание идёт на устройстве и печатает текст прямо в активное приложение — без облака, аккаунта и телеметрии. Windows, macOS, Linux.',
-    command: '$ Whisper/Parakeet · GPU · desktop_',
-    href: 'https://github.com/master5d/Echo',
-    external: true,
-    cta: 'GitHub ↗',
-  },
-  {
-    slug: 'openyoga',
-    index: '09',
-    title: 'OPENYOGA',
-    field: 'tools',
-    years: 'desktop-тьютор по корпусу', // у инструментов в этом слоте — тип, а не период
-    blurb: 'Монорепо вокруг корпуса первоисточников: конвертация в чистый Markdown, типизированный SDK для валидации и поиска, и десктоп-тьютор, который ведёт практику и читает уроки поверх этого корпуса. Работает офлайн; архитектура развязана от конкретной традиции.',
-    command: '$ Tauri v2 · TypeScript · npm-workspaces_',
-    href: '',
-    external: false,
-    cta: '',
-    closed: true,
-  },
-]
-
-const TOOLS_EN: NeolabProject[] = [
-  {
-    slug: 'viberuler',
-    index: '06',
-    title: 'VIBERULER',
-    field: 'tools',
-    years: 'published CLI tool', // у инструментов в этом слоте — тип, а не период
-    blurb: 'A benchmark for people who code with AI: it reads local session transcripts and measures how the work actually went. The default run makes zero network calls; before anything is submitted it prints the exact JSON and asks. Published on npm, one command to run.',
-    command: '$ TypeScript · npm · CF Worker_',
-    href: 'https://github.com/master5d/viberuler',
-    external: true,
-    cta: 'GitHub ↗',
-  },
-  {
-    slug: 'astrolabe',
-    index: '07',
-    title: 'ASTROLABE',
-    field: 'tools',
-    years: 'multi-engine monorepo', // у инструментов в этом слоте — тип, а не период
-    blurb: 'Sixteen independent interpretation engines under one umbrella: deterministic calculation first, LLM explanation on top. The governance rule is strict — with no retrieved sources the model is never called, so the system cannot invent doctrine. Shared RAG layer, single gateway to the models.',
-    command: '$ Python · RAG (BM25 + bge-m3) · uv workspace_',
-    href: '',
-    external: false,
-    cta: '',
-    closed: true,
-  },
-  {
-    slug: 'echo',
-    index: '08',
-    title: 'ECHO',
-    field: 'tools',
-    years: 'local speech-to-text', // у инструментов в этом слоте — тип, а не период
-    blurb: 'Bilingual dictation that runs on your own hardware: Russian and English, including both mixed inside one sentence. Recognition happens on-device and types straight into whatever app is in front of you — no cloud, no account, no telemetry. Windows, macOS, Linux.',
-    command: '$ Whisper/Parakeet · GPU · desktop_',
-    href: 'https://github.com/master5d/Echo',
-    external: true,
-    cta: 'GitHub ↗',
-  },
-  {
-    slug: 'openyoga',
-    index: '09',
-    title: 'OPENYOGA',
-    field: 'tools',
-    years: 'desktop tutor over a corpus', // у инструментов в этом слоте — тип, а не период
-    blurb: 'A monorepo built around a source corpus: conversion into clean Markdown, a typed SDK for validating and querying it, and a desktop tutor that runs practices and reads lessons over that corpus. Works offline; the architecture is decoupled from any single tradition.',
-    command: '$ Tauri v2 · TypeScript · npm workspaces_',
-    href: '',
-    external: false,
-    cta: '',
-    closed: true,
-  },
-]
-
 const PROJECTS_RU: NeolabProject[] = [
   {
     slug: 'vibe-street',
@@ -187,7 +81,7 @@ const PROJECTS_RU: NeolabProject[] = [
     years: '2026 — сейчас',
     blurb: 'Исследовательский стол фин-агентов: детерминированные ядра, песочница с контрактом честности и кладбище гипотез, которые не прошли.',
     command: '$ judge(hypothesis, oos, placebo)_',
-    href: '/projects/vibe-street/',
+    href: '/ru/projects/vibe-street/',
     external: false,
     cta: 'Открыть wiki →',
     hasWiki: true,
@@ -224,7 +118,7 @@ const PROJECTS_RU: NeolabProject[] = [
     years: '2026 — сейчас',
     blurb: 'Те же правила, что держат лабу, — для команд: от спецификации до продакшн-агентов с журналом и проверкой.',
     command: '$ spec → build → observe_',
-    href: '/colab/',
+    href: '/ru/colab/',
     external: false,
     cta: 'colab →',
   },
@@ -236,7 +130,7 @@ const PROJECTS_RU: NeolabProject[] = [
     years: '2026 — сейчас',
     blurb: 'Блог: что лаба узнала, где ошиблась и какие правила из этого выросли.',
     command: '$ cat notes/*.md_',
-    href: '/blog/',
+    href: '/ru/blog/',
     external: false,
     cta: 'Блог →',
   },
@@ -251,7 +145,7 @@ const PROJECTS_EN: NeolabProject[] = [
     years: '2026 — present',
     blurb: 'A research desk for finance agents: deterministic cores, a sandbox bound by an honesty contract, and a graveyard of hypotheses that did not make it.',
     command: '$ judge(hypothesis, oos, placebo)_',
-    href: '/en/projects/vibe-street/',
+    href: '/projects/vibe-street/',
     external: false,
     cta: 'Open the wiki →',
     hasWiki: true,
@@ -288,7 +182,7 @@ const PROJECTS_EN: NeolabProject[] = [
     years: '2026 — present',
     blurb: 'The rules that keep the lab honest, applied to teams: from spec to production agents with a journal and checks.',
     command: '$ spec → build → observe_',
-    href: '/en/colab/',
+    href: '/colab/',
     external: false,
     cta: 'colab →',
   },
@@ -300,7 +194,7 @@ const PROJECTS_EN: NeolabProject[] = [
     years: '2026 — present',
     blurb: 'The blog: what the lab learned, where it was wrong, and which rules grew out of it.',
     command: '$ cat notes/*.md_',
-    href: '/en/blog/',
+    href: '/blog/',
     external: false,
     cta: 'Blog →',
   },
@@ -314,8 +208,8 @@ const SOCIALS = [
 
 export const neolab: Record<Locale, NeolabContent> = {
   ru: {
-    nav: { lab: 'Лаба', projects: 'Efforts', blog: 'Блог', events: 'События', intent: 'Intent', colab: 'Colab' },
-    mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
+    nav: { lab: 'Лаба ↗', blog: 'Тексты', events: 'События', colab: 'Работа со мной' },
+    mark: 'mamaev.coach',
     hero: {
       eyebrow: 'self-directed neolab · с декабря 2022',
       titleA: 'Своя лаба.',
@@ -338,7 +232,7 @@ export const neolab: Record<Locale, NeolabContent> = {
         { value: '37', label: 'гипотез на суде', note: 'Реестр Vibe-Street: 8 выжили, 29 — нет. Это проверки, а не доходность.' },
       ],
     },
-    projects: { label: 'Проекты', count: '05', all: 'Все проекты →', items: PROJECTS_RU, tools: TOOLS_RU },
+    projects: { label: 'Проекты', count: '05', all: 'Все проекты →', items: PROJECTS_RU },
     principles: {
       label: 'Как работает лаба',
       items: [
@@ -361,7 +255,7 @@ export const neolab: Record<Locale, NeolabContent> = {
       body: 'Независимые лабы, исследователи и команды, которым нужна та же дисциплина, — пишите.',
       links: SOCIALS,
     },
-    footer: { line: 'MAMAEV.COACH / SELF-DIRECTED NEOLAB', care: 'Служба заботы', colophon: 'Спроектировано и собрано лабой.' },
+    footer: { line: 'Александр Мамаев', care: 'Служба заботы', colophon: 'Спроектировано и собрано лабой.' },
     projectsPage: {
       title: 'Проекты — self-directed neolab',
       description: 'Проекты независимой лаборатории: исследования, кооперация, школа, услуги и полевые заметки.',
@@ -369,13 +263,13 @@ export const neolab: Record<Locale, NeolabContent> = {
       heading: 'Проекты',
       lead: 'Всё, что лаба показывает наружу. Внутренние контуры — шлюз, память, флот — работают на эти проекты и описаны в них, а не отдельными витринами.',
       filterLabel: 'По полям',
-      fieldNames: { cooperation: 'Кооперация', research: 'Исследование', education: 'Школа', services: 'Услуги', tools: 'Инструменты', writing: 'Тексты' },
+      fieldNames: { cooperation: 'Кооперация', research: 'Исследование', education: 'Школа', services: 'Услуги', writing: 'Тексты' },
       closedTag: 'закрытый репо',
     },
   },
   en: {
-    nav: { lab: 'Lab', projects: 'Efforts', blog: 'Blog', events: 'Events', intent: 'Intent', colab: 'Colab' },
-    mark: { name: 'MAMAEV.COACH', sub: 'NEOLAB / 2022' },
+    nav: { lab: 'The lab ↗', blog: 'Writing', events: 'Events', colab: 'Work with me' },
+    mark: 'mamaev.coach',
     hero: {
       eyebrow: 'self-directed neolab · since December 2022',
       titleA: 'Own lab.',
@@ -398,7 +292,7 @@ export const neolab: Record<Locale, NeolabContent> = {
         { value: '37', label: 'hypotheses judged', note: 'Vibe-Street registry: 8 survived, 29 did not. These are verdicts, not returns.' },
       ],
     },
-    projects: { label: 'Projects', count: '05', all: 'All projects →', items: PROJECTS_EN, tools: TOOLS_EN },
+    projects: { label: 'Projects', count: '05', all: 'All projects →', items: PROJECTS_EN },
     principles: {
       label: 'How the lab works',
       items: [
@@ -421,7 +315,7 @@ export const neolab: Record<Locale, NeolabContent> = {
       body: 'Independent labs, researchers and teams that need the same discipline — write.',
       links: SOCIALS,
     },
-    footer: { line: 'MAMAEV.COACH / SELF-DIRECTED NEOLAB', care: 'Care desk', colophon: 'Designed and built by the lab.' },
+    footer: { line: 'Alexander Mamaev', care: 'Care desk', colophon: 'Designed and built by the lab.' },
     projectsPage: {
       title: 'Projects — self-directed neolab',
       description: 'Projects of an independent lab: research, cooperation, a school, services and field notes.',
@@ -429,7 +323,7 @@ export const neolab: Record<Locale, NeolabContent> = {
       heading: 'Projects',
       lead: 'Everything the lab shows to the outside. The internal contours — gateway, memory, fleet — serve these projects and are described inside them, not as separate showcases.',
       filterLabel: 'By field',
-      fieldNames: { cooperation: 'Cooperation', research: 'Research', education: 'School', services: 'Services', tools: 'Tools', writing: 'Writing' },
+      fieldNames: { cooperation: 'Cooperation', research: 'Research', education: 'School', services: 'Services', writing: 'Writing' },
       closedTag: 'private repo',
     },
   },
@@ -439,16 +333,17 @@ export function getNeolab(locale: Locale): NeolabContent {
   return neolab[locale]
 }
 
-/** Top-bar section links in order: Lab (home) first, then Efforts, Intent, Events, Blog (About menu follows). */
+/** The lab itself: its record, rules and projects live there. */
+export const LAB_URL = 'https://viberuler.dev/'
+
+/** Top-bar section links. The wordmark is the home link; the About menu follows. */
 export function navItems(locale: Locale): { href: string; label: string }[] {
   const t = neolab[locale].nav
-  const base = locale === 'en' ? '/en' : ''
+  const base = localeBase(locale)
   return [
-    { href: `${base}/`, label: t.lab },
-    { href: `${base}/projects/`, label: t.projects },
-    { href: `${base}/intent/`, label: t.intent },
-    { href: `${base}/events/`, label: t.events },
     { href: `${base}/blog/`, label: t.blog },
+    { href: `${base}/events/`, label: t.events },
     { href: `${base}/colab/`, label: t.colab },
+    { href: LAB_URL, label: t.lab },
   ]
 }

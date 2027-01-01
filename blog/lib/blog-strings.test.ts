@@ -25,8 +25,8 @@ describe('shell strings', () => {
     expect(en.aboutAuthor.heading).toBe('About the author')
     expect(ru.faqLabel).toBe('Частые вопросы')
     expect(en.faqLabel).toBe('FAQ')
-    expect(ru.authorPath).toBe('/about/team/')
-    expect(en.authorPath).toBe('/en/about/team/')
+    expect(ru.authorPath).toBe('/ru/about/')
+    expect(en.authorPath).toBe('/about/')
   })
 
   it('AI-disclosure label is set for both locales', () => {

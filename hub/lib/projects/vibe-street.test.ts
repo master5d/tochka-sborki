@@ -52,13 +52,13 @@ describe('vibe-street public wiki', () => {
     }
   })
 
-  it('has routes in both locales and the projects index links the wiki', () => {
+  it('has routes in both locales and the lab home links the wiki', () => {
     const app = join(__dirname, '..', '..', 'app')
-    for (const p of ['projects/page.tsx', 'projects/vibe-street/page.tsx', 'en/projects/page.tsx', 'en/projects/vibe-street/page.tsx']) {
+    for (const p of ['projects/vibe-street/page.tsx', 'ru/projects/vibe-street/page.tsx']) {
       expect(existsSync(join(app, p)), p).toBe(true)
     }
-    expect(neolab.ru.projects.items.find((p) => p.slug === 'vibe-street')?.href).toBe('/projects/vibe-street/')
-    expect(neolab.en.projects.items.find((p) => p.slug === 'vibe-street')?.href).toBe('/en/projects/vibe-street/')
+    expect(neolab.ru.projects.items.find((p) => p.slug === 'vibe-street')?.href).toBe('/ru/projects/vibe-street/')
+    expect(neolab.en.projects.items.find((p) => p.slug === 'vibe-street')?.href).toBe('/projects/vibe-street/')
     expect(readFileSync(join(app, 'sitemap.ts'), 'utf8')).toContain('/projects/vibe-street/')
   })
 

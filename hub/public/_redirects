@@ -1,0 +1,15 @@
+# Order matters: the first match wins. English moved from /en/ to the root and Russian
+# to /ru/ on 2027-01-01; the lab moved to viberuler.dev the same day.
+/en/blog/rss.xml /blog/feed.xml 301
+/ru/blog/rss.xml /blog/rss.xml 301
+/projects/ https://viberuler.dev/#lab 301
+/en/projects/ https://viberuler.dev/#lab 301
+/ru/projects/ https://viberuler.dev/#lab 301
+/intent/ https://viberuler.dev/#lab 301
+/en/intent/ https://viberuler.dev/#lab 301
+/ru/intent/ https://viberuler.dev/#lab 301
+/about/team/ /about/ 301
+/en/about/team/ /about/ 301
+/ru/about/team/ /ru/about/ 301
+# ru-only posts
+/en/* /:splat 301

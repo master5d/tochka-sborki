@@ -1,5 +1,6 @@
-import { SITE, getAllPosts, postUrl } from '@/lib/posts'
+import { SITE, firstUrl, getAllPosts, postUrl } from '@/lib/posts'
 
+// The Russian feed stays at the address its readers already follow; English is feed.xml.
 export const dynamic = 'force-static'
 
 function esc(s: string): string {
@@ -15,7 +16,7 @@ export function GET() {
     .map(p => `    <item>
       <title>${esc(p.title)}</title>
       <link>${postUrl(p.slug)}</link>
-      <guid isPermaLink="true">${postUrl(p.slug)}</guid>
+      <guid isPermaLink="false">${firstUrl(p)}</guid>
       <description>${esc(p.description)}</description>
       <pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate>
     </item>`)
@@ -25,7 +26,7 @@ export function GET() {
 <rss version="2.0">
   <channel>
     <title>${esc(SITE.name)} — Блог</title>
-    <link>${SITE.url}/blog/</link>
+    <link>${SITE.url}/ru/blog/</link>
     <description>Эссе и лонгриды об AI, практике и агентском инжиниринге.</description>
     <language>ru</language>
 ${items}

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "hub" / "out"
-PAGES = ["/", "/en/", "/about/", "/intent/", "/blog/assembly-point/"]
+PAGES = ["/", "/ru/", "/about/", "/blog/assembly-point/"]
 THEMES = ["light", "dark"]
 VIEWPORTS = {"desktop": (1280, 800, 1), "mobile": (390, 844, 4)}  # w, h, cpu throttle
 MODES = ["motion", "reduce"]

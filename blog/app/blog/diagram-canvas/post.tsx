@@ -3,9 +3,9 @@ import { DiagramCanvas } from '@/components/blog/posts/diagram-canvas'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Канвас, который рисует схемы за меня'
+const title = 'A canvas that draws the diagrams for me'
 const description =
-  'Диаграммы съедали по часу: перетаскивать прямоугольники, воевать с выравниванием — и идея остывала. Я собрал холст, где двигаешь смысл, а схему рисуют генераторы в фоне.'
+  "Diagrams used to eat an hour each: dragging rectangles, fighting alignment — and the idea went cold. I built a canvas where you move meaning and generators draw the diagram in the background."
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,19 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/diagram-canvas/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/diagram-canvas/',
-      'en-US': 'https://mamaev.coach/en/blog/diagram-canvas/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/diagram-canvas/',
+      'en-US': 'https://mamaev.coach/blog/diagram-canvas/',
       'x-default': 'https://mamaev.coach/blog/diagram-canvas/',
     },
   },
-  openGraph: { title, description, url: 'https://mamaev.coach/blog/diagram-canvas/', type: 'article', locale: 'ru_RU' },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/diagram-canvas/', type: 'article', locale: 'en_US' },
   twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function DiagramCanvasPage() {
+export default function DiagramCanvasPageEn() {
   return (
-    <PostLayout post={getPost('diagram-canvas')!} locale="ru">
-      <DiagramCanvas locale="ru" />
+    <PostLayout post={getPost('diagram-canvas')!} locale="en">
+      <DiagramCanvas locale="en" />
     </PostLayout>
   )
 }

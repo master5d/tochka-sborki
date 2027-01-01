@@ -1,27 +1,30 @@
 import type { Metadata } from 'next'
 import { BlogIndex } from '@/components/blog/blog-index'
 
+const title = 'Blog — Alexander Mamaev'
+const description = 'Essays and longreads on AI, practice, and agent engineering.'
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
-  title: 'Блог · Александр Мамаев',
-  description: 'Эссе и лонгриды об AI, практике и агентском инжиниринге.',
+  title,
+  description,
   alternates: {
     canonical: 'https://mamaev.coach/blog/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/',
-      'en-US': 'https://mamaev.coach/en/blog/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/',
+      'en-US': 'https://mamaev.coach/blog/',
       'x-default': 'https://mamaev.coach/blog/',
     },
   },
   openGraph: {
-    title: 'Блог · Александр Мамаев',
-    description: 'Эссе и лонгриды об AI, практике и агентском инжиниринге.',
+    title,
+    description,
     url: 'https://mamaev.coach/blog/',
     type: 'website',
-    locale: 'ru_RU',
+    locale: 'en_US',
   },
 }
 
-export default function BlogPage() {
-  return <BlogIndex locale="ru" />
+export default function Page() {
+  return <BlogIndex locale="en" />
 }

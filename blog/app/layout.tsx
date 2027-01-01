@@ -45,8 +45,8 @@ const themeScript = `(function(){try{` +
   `}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`
 
 export const metadata: Metadata = {
-  title: 'Александр Мамаев — AI builder, vibe coder, coach',
-  description: 'Курсы по vibe-кодингу и услуги агентского инжиниринга для бизнеса',
+  title: 'Alexander Mamaev — Blog',
+  description: 'Essays on AI, practice and agent engineering.',
   // у hub иконку подбирает Next по app/icon.svg; в блоге файла нет, а /icon.svg отдаёт hub после merge-blog
   icons: { icon: '/icon.svg' },
 }
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="ru"
+      lang="en"
       data-theme="dark"
       suppressHydrationWarning
       className={`${medeoSans.variable} ${medeoMono.variable} ${medeoDisplay.variable} ${medeoSerif.variable}`}

@@ -20,7 +20,7 @@ id = "bf31826576e54a6b9912b68b1e3db9d0"
 # Preview deployments show the cover the design work is happening on.
 # COVER_DEFAULT is the fallback when the preview KV has no `config` key.
 [env.preview.vars]
-COVER_DEFAULT = "trend-adweek-2026-09"
+COVER_DEFAULT = "lines-2027"
 
 # Preview: KV mc-site-cover-preview.
 [[env.preview.kv_namespaces]]

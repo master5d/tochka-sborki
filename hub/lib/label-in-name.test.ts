@@ -19,7 +19,7 @@ describe.each(['hub', 'blog'])('%s language switch', (app) => {
 
 describe('hub wordmark link', () => {
   const src = read('hub', 'components', 'header-nav.tsx')
-  it('aria-label contains the visible wordmark and sub line', () => {
-    expect(src).toMatch(/aria-label=\{`\$\{t\.mark\.name\} \$\{t\.mark\.sub\}/)
+  it('aria-label contains the visible wordmark', () => {
+    expect(src).toMatch(/aria-label=\{`\$\{t\.mark\}/)
   })
 })

@@ -7,8 +7,8 @@ dials: {variance: 3, motion: 2, density: 2}
 palette:
   dark: {bg: '#0a0a0f', surface: '#16161f', text: '#f0f0f5', muted: '#8e8ea0', accent: '#00d1ff',
     border: '#242433'}
-  light: {bg: '#f4f1ea', surface: '#fbf9f4', text: '#15151a', muted: '#5a5a6a', accent: '#0063ab',
-    border: '#d8d2c6'}
+  light: {bg: '#f3f6f5', surface: '#fbfcfc', text: '#15151a', muted: '#5a5a6a', accent: '#0063ab',
+    border: '#cfd6d5'}
 tokens: inherit
 ---
 # blog — DESIGN.md

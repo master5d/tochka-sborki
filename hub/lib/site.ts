@@ -3,13 +3,14 @@
 // build emits at ../blog/out/posts-manifest.json (CI builds blog before hub).
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { localeBase } from './locale-path'
 
 export const SITE = {
   url: 'https://mamaev.coach',
   name: 'Александр Мамаев',
   nameEn: 'Alexander Mamaev',
   author: 'Александр Мамаев',
-  lang: 'ru',
+  lang: 'en',
 } as const
 
 export type ManifestPost = {
@@ -18,11 +19,12 @@ export type ManifestPost = {
   updated: string | null
   title: string
   description: string
+  category?: string | null
   en: { title: string; description: string } | null
 }
 
 export function postUrl(slug: string, locale: 'ru' | 'en' = 'ru'): string {
-  const prefix = locale === 'en' ? '/en/blog/' : '/blog/'
+  const prefix = `${localeBase(locale)}/blog/`
   return `${SITE.url}${prefix}${slug}/`
 }
 

@@ -28,8 +28,8 @@ describe('colab content', () => {
     expect(c.process).toHaveLength(5)
   })
   it('Practice OS links the manifesto in its own locale', () => {
-    expect(getColab('ru').services[3].href).toBe('https://mamaev.coach/blog/assembly-point/')
-    expect(getColab('en').services[3].href).toBe('https://mamaev.coach/en/blog/assembly-point/')
+    expect(getColab('ru').services[3].href).toBe('https://mamaev.coach/ru/blog/assembly-point/')
+    expect(getColab('en').services[3].href).toBe('https://mamaev.coach/blog/assembly-point/')
   })
   it('contact is a mailto draft to the lab address; course link per locale', () => {
     for (const loc of ['ru', 'en'] as const) {
@@ -39,7 +39,7 @@ describe('colab content', () => {
     expect(getColab('en').ctaSecondary.href).toBe('https://ai.synergify.com/en/')
   })
   it.each(['ru', 'en'] as const)('%s: cases link to public project evidence', loc => {
-    const prefix = loc === 'en' ? '/en' : ''
+    const prefix = loc === 'ru' ? '/ru' : ''
     expect(getColab(loc).cases.items.map(({ title, href }) => [title, href])).toEqual([
       ['ECHO', 'https://github.com/master5d/Echo'],
       ['Vibe-Street', `${prefix}/projects/vibe-street/`],

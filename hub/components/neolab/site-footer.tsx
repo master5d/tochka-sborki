@@ -1,21 +1,22 @@
+import { TELEGRAM_URL } from '@/lib/about'
 import type { Locale } from '@/lib/dictionaries'
-import { getNeolab } from '@/lib/neolab'
+import { localeBase } from '@/lib/locale-path'
+import { LAB_URL, getNeolab } from '@/lib/neolab'
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getNeolab(locale)
-  const year = new Date().getFullYear()
+  const base = localeBase(locale)
+  const feed = locale === 'ru' ? '/blog/rss.xml' : '/blog/feed.xml'
   return (
-    <footer className="nl nl-footer">
-      <div className="nl-wrap">
-        <div className="nl-footer__row">
-          <span className="nl-label">{t.footer.line} / {year}</span>
-          <span className="nl-label">
-            <a href={locale === 'en' ? '/en/care/' : '/care/'}>{t.footer.care}</a>
-          </span>
-        </div>
-        <p className="nl-label" style={{ marginTop: '0.75rem', textTransform: 'none', letterSpacing: '0.04em' }}>
-          © {year} Alexander Mamaev. {t.footer.colophon}
-        </p>
+    <footer className="ln-footer">
+      <div className="ln-wrap">
+        <span>© {new Date().getFullYear()} {t.footer.line}</span>
+        <a rel="me" href={LAB_URL}>viberuler.dev</a>
+        <a rel="me" href="https://github.com/master5d">GitHub</a>
+        <a rel="me" href="https://www.linkedin.com/in/sashamamaev/">LinkedIn</a>
+        <a rel="me" href={TELEGRAM_URL}>Telegram</a>
+        <a href={feed}>RSS</a>
+        <a href={`${base}/care/`}>{t.footer.care}</a>
       </div>
     </footer>
   )

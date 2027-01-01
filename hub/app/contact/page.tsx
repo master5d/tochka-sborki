@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { ContactPage } from '@/components/about-pages'
 import { pageMeta } from '@/lib/about'
 
-export const metadata: Metadata = pageMeta('ru', 'contact')
+export const metadata: Metadata = pageMeta('en', 'contact')
 
 export default function Page() {
-  return <ContactPage locale="ru" />
+  return <ContactPage locale="en" />
 }

@@ -1,14 +1,14 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { aboutMenuLinks, EMAIL, getAbout, TELEGRAM_URL } from '@/lib/about'
-import { getNeolab } from '@/lib/neolab'
-import { getIntent } from '@/lib/intent'
+import { getLines } from '@/lib/lines'
+import { LAB_URL } from '@/lib/neolab'
 import { SITE, manifestPosts, postUrl } from '@/lib/site'
 import { getColab } from '@/lib/colab'
 import type { Locale } from '@/lib/dictionaries'
 import { BookingEmbed } from '@/components/booking-embed'
 import { ContactForm } from '@/components/contact-form'
 
-// Static info pages: About, Team, Contact, Book (RU + EN share these components). Tokens only.
+// Static info pages: About, Contact, Book, Colab (RU + EN share these components). Tokens only.
 
 const eyebrow: CSSProperties = {
   fontFamily: 'var(--font-mono)',
@@ -62,76 +62,6 @@ const Section = ({ title, children, reveal }: { title: string; children: ReactNo
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = getAbout(locale).aboutPage
-  const n = getNeolab(locale)
-  const links = aboutMenuLinks(locale)
-  const projectsHref = locale === 'en' ? '/en/projects/' : '/projects/'
-  const body: CSSProperties = { color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }
-  return (
-    <Page wide>
-      <p style={eyebrow}>{t.eyebrow}</p>
-      <h1 style={{ ...h1, marginTop: '0.5rem' }}>{t.title}</h1>
-      <p style={lead}>{t.lead}</p>
-      <ul aria-label="fields" style={{ listStyle: 'none', padding: 0, margin: '1.5rem 0 0', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-        {n.fields.map(f => (
-          <li key={f} style={{ ...eyebrow, color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius)', padding: '0.25rem 0.6rem' }}>{f}</li>
-        ))}
-      </ul>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem' }}>
-        <a href={projectsHref} style={cta}>{n.hero.ctaPrimary}</a>
-        <a href={links.book} style={ghost}>{t.bookCta}</a>
-      </div>
-
-      <Section reveal title={n.principles.label}>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))' }}>
-          {n.principles.items.map(p => (
-            <li key={p.title} style={card}>
-              <h3 style={{ margin: '0 0 0.4rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{p.title}</h3>
-              <p style={{ ...body, fontSize: 'var(--text-sm)' }}>{p.body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section reveal title={`${n.record.label} · ${n.record.range}`}>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(11rem, 1fr))' }}>
-          {n.record.stats.map(st => (
-            <li key={st.label} style={card}>
-              <span style={{ display: 'block', fontFamily: 'var(--font-display), system-ui, sans-serif', fontWeight: 900, fontSize: 'var(--text-xl)', color: 'var(--text-primary)' }}>{st.value}</span>
-              <span style={{ display: 'block', fontWeight: 700, color: 'var(--text-primary)', fontSize: 'var(--text-sm)' }}>{st.label}</span>
-              <span style={{ display: 'block', marginTop: '0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{st.note}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section reveal title={n.projects.label}>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
-          {n.projects.items.map(p => (
-            <li key={p.slug} style={card}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                <h3 style={{ margin: 0, fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{p.index} · {p.title}</h3>
-                <a href={p.href} style={{ color: 'var(--text-accent)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-sm)' }} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>{p.cta}</a>
-              </div>
-              <p style={{ ...body, margin: '0.4rem 0 0', fontSize: 'var(--text-sm)' }}>{p.blurb}</p>
-            </li>
-          ))}
-        </ul>
-        <p style={{ margin: '1rem 0 0' }}><a href={projectsHref} style={{ color: 'var(--text-accent)' }}>{t.projectsCta}</a></p>
-      </Section>
-
-      <Section reveal title={`${n.operator.label}: ${n.operator.heading}`}>
-        {n.operator.paragraphs.map(p => <p key={p} style={{ ...body, marginBottom: '0.75rem' }}>{p}</p>)}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1rem' }}>
-          <a href={links.team} style={ghost}>{t.teamCta}</a>
-          <a href={links.book} style={cta}>{t.bookCta}</a>
-        </div>
-      </Section>
-    </Page>
-  )
-}
-
-export function TeamPage({ locale }: { locale: Locale }) {
-  const t = getAbout(locale).teamPage
   const links = aboutMenuLinks(locale)
   return (
     <Page>
@@ -139,11 +69,20 @@ export function TeamPage({ locale }: { locale: Locale }) {
       <h1 style={{ ...h1, marginTop: '0.5rem', marginBottom: '0.25rem' }}>{t.name}</h1>
       <p style={{ ...lead, marginTop: 0 }}>{t.role}</p>
       {t.paragraphs.map(p => (
-        <p key={p} style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{p}</p>
+        <p key={p} style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginTop: '1rem' }}>{p}</p>
       ))}
+      <dl style={{ margin: '2.5rem 0 0', display: 'grid', gap: '1.25rem' }}>
+        {getLines(locale).lines.map(l => (
+          <div key={l.id} className={`ln-${l.id}`} style={{ borderLeft: '6px solid var(--ln)', paddingLeft: '1.25rem' }}>
+            <dt style={{ ...h2, color: 'var(--ln)' }}>{l.name}</dt>
+            <dd style={{ margin: 0, color: 'var(--text-primary)', lineHeight: 1.6 }}>{l.text}</dd>
+          </div>
+        ))}
+      </dl>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem' }}>
         <a href={links.book} style={cta}>{t.bookCta}</a>
-        <a href={links.company[1].href} style={ghost}>{t.contactCta}</a>
+        <a href={links.company[0].href} style={ghost}>{t.contactCta}</a>
+        <a href={LAB_URL} rel="me" style={ghost}>viberuler.dev ↗</a>
       </div>
     </Page>
   )
@@ -243,44 +182,9 @@ export function BookPage({ locale }: { locale: Locale }) {
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
           <a href={TELEGRAM_URL} target="_blank" rel="noopener" style={{ color: 'var(--text-accent)' }}>{t.bottom.contact}</a>
           {' · '}
-          <a href={links.company[1].href} style={{ color: 'var(--text-accent)' }}>{getAbout(locale).menu.company.contact}</a>
+          <a href={links.company[0].href} style={{ color: 'var(--text-accent)' }}>{getAbout(locale).menu.company.contact}</a>
         </p>
       </Section>
-    </Page>
-  )
-}
-
-export function IntentPage({ locale }: { locale: Locale }) {
-  const t = getIntent(locale)
-  const links = aboutMenuLinks(locale)
-  const muted: CSSProperties = { color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }
-  return (
-    <Page wide>
-      <p style={eyebrow}>{t.eyebrow}</p>
-      <h1 style={{ ...h1, marginTop: '0.5rem' }}>{t.title}</h1>
-      <p style={lead}>{t.lead}</p>
-      <p style={{ ...muted, fontSize: 'var(--text-sm)', marginTop: '1rem' }}>{t.status}</p>
-
-      {t.sections.map(sec => (
-        <Section key={sec.id} title={sec.title}>
-          {sec.intro && <p style={{ ...muted, marginBottom: '1rem', color: 'var(--text-primary)' }}>{sec.intro}</p>}
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
-            {sec.items.map((it, i) => (
-              <li key={it.title ?? i} style={card}>
-                {it.title && <h3 style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>{it.title}</h3>}
-                <p style={{ ...muted, fontSize: 'var(--text-sm)' }}>{it.text}</p>
-              </li>
-            ))}
-          </ul>
-          {sec.note && <p style={{ ...muted, fontSize: 'var(--text-sm)', marginTop: '0.75rem', borderLeft: '2px solid var(--text-accent)', paddingLeft: '0.75rem' }}>{sec.note}</p>}
-        </Section>
-      ))}
-
-      <p style={{ ...muted, fontSize: 'var(--text-xs)', marginTop: '3rem' }}>{t.source}</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
-        <a href={links.company[0].href} style={ghost}>{t.aboutCta}</a>
-        <a href={links.book} style={cta}>{t.bookCta}</a>
-      </div>
     </Page>
   )
 }
@@ -289,7 +193,7 @@ export function ColabPage({ locale }: { locale: Locale }) {
   const t = getColab(locale)
   const published = new Set(manifestPosts(locale).map(post => postUrl(post.slug, locale)))
   const showLink = (href: string) =>
-    (!href.startsWith(`${SITE.url}/blog/`) && !href.startsWith(`${SITE.url}/en/blog/`)) || published.has(href)
+    (!href.startsWith(`${SITE.url}/blog/`) && !href.startsWith(`${SITE.url}/ru/blog/`)) || published.has(href)
   const caseDetail: CSSProperties = { margin: '0.2rem 0 0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }
   return (
     <Page wide>

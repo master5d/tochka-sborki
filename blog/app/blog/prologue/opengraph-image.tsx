@@ -4,16 +4,16 @@ import { ImageResponse } from 'next/og'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const alt = 'Точка Сборки. Пролог'
+export const alt = 'Tochka Sborki. Prologue'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const dynamic = 'force-static'
 
 export default async function Image() {
   const post = getPost('prologue')
-  if (!post || !visible(post, 'ru')) notFound()
-  const bold = readFileSync(join(process.cwd(), 'app/blog/prologue/pt-serif-700.woff'))
-  const regular = readFileSync(join(process.cwd(), 'app/blog/prologue/pt-serif-400.woff'))
+  if (!post || !visible(post, 'en')) notFound()
+  const bold = readFileSync(join(process.cwd(), 'app/ru/blog/prologue/pt-serif-700.woff'))
+  const regular = readFileSync(join(process.cwd(), 'app/ru/blog/prologue/pt-serif-400.woff'))
 
   return new ImageResponse(
     (
@@ -68,7 +68,7 @@ export default async function Image() {
               letterSpacing: -1,
             }}
           >
-            Точка Сборки
+            Tochka Sborki
           </div>
           <div
             style={{
@@ -78,7 +78,7 @@ export default async function Image() {
               marginTop: 8,
             }}
           >
-            Пролог
+            Prologue
           </div>
           <div
             style={{
@@ -96,7 +96,7 @@ export default async function Image() {
               lineHeight: 1.35,
             }}
           >
-            Великий переход · децентрализованный AI · собранность внутри
+            The great transition · decentralized AI · assembled within
           </div>
           <div
             style={{

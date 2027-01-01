@@ -3,9 +3,9 @@ import { Horizons } from '@/components/blog/posts/horizons'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Горизонты: что вообще можно делать с AI, если ты не технарь'
+const title = "Horizons: what you can actually do with AI if you're not a techie"
 const description =
-  'Ты пользуешься AI каждый день и не знаешь, что им вообще можно. Четыре двери в комнату, в которую ты не заглядывал — без единой строчки кода.'
+  "You use AI every day and still don't know what it's capable of. Four doors into a room you've never looked into — without a single line of code."
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,29 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/horizons/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/horizons/',
-      'en-US': 'https://mamaev.coach/en/blog/horizons/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/horizons/',
+      'en-US': 'https://mamaev.coach/blog/horizons/',
       'x-default': 'https://mamaev.coach/blog/horizons/',
     },
   },
-  openGraph: {
-    title,
-    description,
-    url: 'https://mamaev.coach/blog/horizons/',
-    type: 'article',
-    locale: 'ru_RU',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/horizons/', type: 'article', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function HorizonsPage() {
+export default function HorizonsPageEn() {
   return (
-    <PostLayout post={getPost('horizons')!} locale="ru">
-      <Horizons locale="ru" />
+    <PostLayout post={getPost('horizons')!} locale="en">
+      <Horizons locale="en" />
     </PostLayout>
   )
 }

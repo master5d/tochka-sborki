@@ -9,12 +9,12 @@ const COVER = 'trend-adweek-2026-09'
 const ROBOTS_NOINDEX = /<meta name="robots" content="noindex/
 
 const coverChecks = {
-  [`out/cover/${COVER}/index.html`]: ['Два года по side quest', 'Скроллер', 'open · бесплатно', '© 2026 · mamaev.coach · ⬡ vibe in motion'],
-  [`out/en/cover/${COVER}/index.html`]: ['Two years of side quests', 'the Scroller', 'open · free', '© 2026 · mamaev.coach · ⬡ vibe in motion'],
+  [`out/ru/cover/${COVER}/index.html`]: ['Два года по side quest', 'Скроллер', 'open · бесплатно', '© 2026 · mamaev.coach · ⬡ vibe in motion'],
+  [`out/cover/${COVER}/index.html`]: ['Two years of side quests', 'the Scroller', 'open · free', '© 2026 · mamaev.coach · ⬡ vibe in motion'],
 }
 const floorChecks = {
-  'out/index.html': ['Усиливать голос, не заменять', 'Точка Сборки', 'open · бесплатно'],
-  'out/en/index.html': ['Amplify the voice', 'Tochka Sborki', 'open · free'],
+  'out/ru/index.html': ['Усиливать голос, не заменять', 'Точка Сборки', 'open · бесплатно'],
+  'out/index.html': ['Amplify the voice', 'Tochka Sborki', 'open · free'],
 }
 let failed = 0
 const read = (file) => readFileSync(join(process.cwd(), file), 'utf8')
@@ -53,12 +53,12 @@ for (const [file, needles] of Object.entries(floorChecks)) {
   if (ROBOTS_NOINDEX.test(html)) { console.error(`${file}: floor must stay indexable`); failed++ }
 }
 
-for (const [file, lang] of [['out/index.html', 'ru'], ['out/en/index.html', 'en'], [`out/cover/${COVER}/index.html`, 'ru'], [`out/en/cover/${COVER}/index.html`, 'en']]) {
+for (const [file, lang] of [['out/index.html', 'en'], ['out/ru/index.html', 'ru'], [`out/cover/${COVER}/index.html`, 'en'], [`out/ru/cover/${COVER}/index.html`, 'ru']]) {
   if (!read(file).includes(`lang="${lang}"`)) { console.error(`${file}: missing lang="${lang}"`); failed++ }
 }
 
 // No visitor switcher: nothing outside the cover pages may link to a cover path.
-// (A cover page's own locale-twin link is rewritten to / and /en/ by the Function
+// (A cover page's own locale-twin link is rewritten to / and /ru/ by the Function
 // when it is served at home - lib/cover-middleware.test.ts holds that.)
 function walk(dir) {
   let files = []
@@ -69,9 +69,9 @@ function walk(dir) {
   }
   return files
 }
-const coverDirs = [join(process.cwd(), 'out', 'cover'), join(process.cwd(), 'out', 'en', 'cover')]
+const coverDirs = [join(process.cwd(), 'out', 'cover'), join(process.cwd(), 'out', 'ru', 'cover')]
 for (const file of walk(join(process.cwd(), 'out')).filter((f) => !coverDirs.some((d) => f.startsWith(d)))) {
-  if (/href="(\/en)?\/cover\//.test(readFileSync(file, 'utf8'))) { console.error(`${file}: links to a cover path`); failed++ }
+  if (/href="(\/ru)?\/cover\//.test(readFileSync(file, 'utf8'))) { console.error(`${file}: links to a cover path`); failed++ }
 }
 
 // The Function wakes only for the home documents and their RSC files (_routes.json;
@@ -79,12 +79,12 @@ for (const file of walk(join(process.cwd(), 'out')).filter((f) => !coverDirs.som
 if (!existsSync(join(process.cwd(), 'out/_routes.json'))) { console.error('out/_routes.json missing'); failed++ }
 else {
   const inc = JSON.parse(read('out/_routes.json')).include ?? []
-  for (const r of ['/', '/en/', '/index.txt', '/__next.*', '/en/index.txt', '/en/__next.*']) {
+  for (const r of ['/', '/ru/', '/index.txt', '/__next.*', '/ru/index.txt', '/ru/__next.*']) {
     if (!inc.includes(r)) { console.error(`out/_routes.json: missing include "${r}"`); failed++ }
   }
 }
 
-// What a visitor receives at / and /en/ when the cover is served there, over the
+// What a visitor receives at / and /ru/ when the cover is served there, over the
 // real build: no robots meta, no /cover/ link (lib/cover-build.test.ts).
 {
   const r = spawnSync('npx', ['vitest', 'run', 'lib/cover-build.test.ts'], { env: { ...process.env, COVER_BUILD: '1' }, encoding: 'utf8', shell: true })

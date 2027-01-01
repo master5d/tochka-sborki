@@ -118,11 +118,9 @@ describe('hero entrance and section reveal (CSS only; reading pages stay calm)',
     expect(supportsAt).toBeGreaterThan(mediaAt) // @supports вложен в no-preference
     expect(neolab).toContain('animation-timeline: view()')
   })
-  it('home sections and the About page reveal; reading pages do not', () => {
+  it('home sections reveal; reading pages do not', () => {
     expect(hub('components/neolab/neolab-home.tsx')).toContain('nl-reveal')
-    expect(hub('components/neolab/projects-index.tsx')).toContain('nl-reveal')
-    expect(fn('AboutPage')).toContain('reveal')
-    for (const name of ['TeamPage', 'ContactPage', 'BookPage', 'IntentPage', 'ColabPage']) expect(fn(name)).not.toMatch(/reveal/)
+    for (const name of ['ContactPage', 'BookPage', 'ColabPage']) expect(fn(name)).not.toMatch(/reveal/)
   })
   it('blog post body and layout carry no nl-reveal; only title and takeaways rise', () => {
     const layout = blog('components/blog/post-layout.tsx')

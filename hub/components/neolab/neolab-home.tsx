@@ -1,3 +1,4 @@
+import { localeBase } from '@/lib/locale-path'
 import type { Locale } from '@/lib/dictionaries'
 import { getNeolab } from '@/lib/neolab'
 import { AsciiPlate } from './ascii-plate'
@@ -9,7 +10,7 @@ import { SiteFooter } from './site-footer'
  *  hero → record → projects → principles → operator → open channel. */
 export function NeolabHome({ locale }: { locale: Locale }) {
   const t = getNeolab(locale)
-  const base = locale === 'en' ? '/en' : ''
+  const base = localeBase(locale)
   const wikiTag = 'wiki'
   const newTab = locale === 'en' ? 'opens in a new tab' : 'откроется в новой вкладке'
 

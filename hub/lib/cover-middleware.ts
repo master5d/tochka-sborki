@@ -5,6 +5,7 @@
 // (set only for preview deployments) → floor.
 import { chooseVariant } from './cover-select'
 import { FLOOR, coverPath } from './covers'
+import { localeBase } from './locale-path'
 
 export interface CoverEnv {
   SITE_COVER?: { get(key: string): Promise<string | null> }
@@ -17,7 +18,7 @@ const COOKIE = 'mc_variant'
 const ROBOTS_META = /<meta name="robots" content="[^"]*"\s*\/?>/g
 // The cover's own locale-twin link (header language switch) points at the hidden
 // path; served at the home page it must point at the home page.
-const COVER_HREF = /href="(\/en)?\/cover\/[a-z0-9-]+\/"/g
+const COVER_HREF = /href="(\/ru)?\/cover\/[a-z0-9-]+\/"/g
 
 function readCookie(header: string | null): string | null {
   if (!header) return null
@@ -39,15 +40,15 @@ async function readConfig(env: CoverEnv): Promise<string | null> {
   return env.COVER_CONFIG ?? null
 }
 
-// Which home a request belongs to. Besides the documents `/` and `/en/`, the
+// Which home a request belongs to. Besides the documents `/` and `/ru/`, the
 // client router fetches the home page as RSC files (`/index.txt`,
-// `/__next.<segment>.txt`, and their `/en/` twins) when a <Link> navigates
+// `/__next.<segment>.txt`, and their `/ru/` twins) when a <Link> navigates
 // there. Those files are the floor's; a cover visitor must never be handed them.
 export function homeOf(pathname: string): { locale: 'ru' | 'en'; rsc: boolean } | null {
-  if (pathname === '/') return { locale: 'ru', rsc: false }
-  if (pathname === '/en/') return { locale: 'en', rsc: false }
-  const m = /^(\/en)?\/(index\.txt|__next\.[^/]+\.txt)$/.exec(pathname)
-  return m ? { locale: m[1] ? 'en' : 'ru', rsc: true } : null
+  if (pathname === '/') return { locale: 'en', rsc: false }
+  if (pathname === '/ru/') return { locale: 'ru', rsc: false }
+  const m = /^(\/ru)?\/(index\.txt|__next\.[^/]+\.txt)$/.exec(pathname)
+  return m ? { locale: m[1] ? 'ru' : 'en', rsc: true } : null
 }
 
 export async function handleCover(
@@ -78,8 +79,8 @@ export async function handleCover(
   } else if (home.rsc) {
     // Answer the router's RSC fetch with a redirect to the home document: the
     // followed response is HTML, not a flight payload, so Next falls back to a
-    // full page load of `/` or `/en/` — which comes back through this function.
-    res = new Response(null, { status: 307, headers: { location: locale === 'en' ? '/en/' : '/' } })
+    // full page load of `/` or `/ru/` — which comes back through this function.
+    res = new Response(null, { status: 307, headers: { location: `${localeBase(locale)}/` } })
   } else {
     const asset = await env.ASSETS.fetch(new URL(coverPath(choice.variant, locale), url))
     // The cover lives at a noindex path; served at `/` it must not deindex home.

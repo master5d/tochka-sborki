@@ -3,19 +3,19 @@ import { PostGraph } from '@/components/blog/post-graph'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
-  title: 'Граф знаний · Блог · Александр Мамаев',
-  description: 'Как связаны эссе блога — карта родственных нитей.',
+  title: 'Knowledge graph · Blog · Alexander Mamaev',
+  description: 'How the blog essays connect — a map of related threads.',
   alternates: {
     canonical: 'https://mamaev.coach/blog/graph/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/graph/',
-      'en-US': 'https://mamaev.coach/en/blog/graph/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/graph/',
+      'en-US': 'https://mamaev.coach/blog/graph/',
       'x-default': 'https://mamaev.coach/blog/graph/',
     },
   },
-  openGraph: { title: 'Граф знаний · Блог', description: 'Как связаны эссе блога.', url: 'https://mamaev.coach/blog/graph/', type: 'website', locale: 'ru_RU' },
+  openGraph: { title: 'Knowledge graph · Blog', description: 'How the blog essays connect.', url: 'https://mamaev.coach/blog/graph/', type: 'website', locale: 'en_US' },
 }
 
-export default function GraphPage() {
-  return <PostGraph locale="ru" />
+export default function GraphPageEn() {
+  return <PostGraph locale="en" />
 }

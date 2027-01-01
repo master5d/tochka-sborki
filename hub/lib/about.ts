@@ -4,7 +4,7 @@
 // invented. DRAFT copy is marked so the owner can review it.
 import { dictionaries, type Locale } from './dictionaries'
 import { SITE } from './site'
-import { getNeolab } from './neolab'
+import { localeBase } from './locale-path'
 import { aboutMenu, aboutMenuLinks, type AboutMenuStrings } from './about-menu'
 
 export { aboutMenuLinks }
@@ -36,9 +36,7 @@ import { EMAIL } from './contact-mailto'
 
 export interface AboutContent {
   menu: AboutMenuStrings
-  /** Title, lead and eyebrow are the neolab hero; the page body (fields, principles, record, projects, operator) is rendered from lib/neolab.ts. */
-  aboutPage: { eyebrow: string; title: string; lead: string; teamCta: string; bookCta: string; projectsCta: string }
-  teamPage: { eyebrow: string; title: string; name: string; role: string; paragraphs: string[]; bookCta: string; contactCta: string }
+  aboutPage: { eyebrow: string; title: string; name: string; role: string; paragraphs: string[]; bookCta: string; contactCta: string }
   contactPage: {
     eyebrow: string
     title: string
@@ -73,15 +71,7 @@ const CONTENT: Record<Locale, AboutContent> = {
   ru: {
     menu: aboutMenu('ru'),
     aboutPage: {
-      eyebrow: getNeolab('ru').hero.eyebrow,
-      title: `${getNeolab('ru').hero.titleA} ${getNeolab('ru').hero.titleB}`,
-      lead: getNeolab('ru').hero.lead,
-      teamCta: 'Познакомиться с оператором →',
-      bookCta: 'Забронировать звонок',
-      projectsCta: 'Все проекты →',
-    },
-    teamPage: {
-      eyebrow: 'Команда',
+      eyebrow: 'Обо мне',
       title: SITE.name,
       name: SITE.name,
       role: 'AI Solution Architect, vibe coder, коуч',
@@ -150,22 +140,14 @@ const CONTENT: Record<Locale, AboutContent> = {
         fallbackText: 'Пока календарь не подключён, напишите в Telegram — договоримся о времени.',
         iframeTitle: 'Запись на звонок — Google Календарь',
       },
-      host: { title: 'С кем вы говорите', text: 'Александр Мамаев — AI Solution Architect, vibe coder, коуч. Строю agent-системы и учу делать то же самое.', link: 'Подробнее о команде →' },
+      host: { title: 'С кем вы говорите', text: 'Александр Мамаев — AI Solution Architect, vibe coder, коуч. Строю agent-системы и учу делать то же самое.', link: 'Подробнее обо мне →' },
       bottom: { title: 'Не готовы к звонку?', contact: 'Напишите в Telegram или на почту' },
     },
   },
   en: {
     menu: aboutMenu('en'),
     aboutPage: {
-      eyebrow: getNeolab('en').hero.eyebrow,
-      title: `${getNeolab('en').hero.titleA} ${getNeolab('en').hero.titleB}`,
-      lead: getNeolab('en').hero.lead,
-      teamCta: 'Meet the operator →',
-      bookCta: 'Book a call',
-      projectsCta: 'All projects →',
-    },
-    teamPage: {
-      eyebrow: 'Team',
+      eyebrow: 'About',
       title: SITE.nameEn,
       name: SITE.nameEn,
       role: 'AI Solution Architect, vibe coder, coach',
@@ -234,7 +216,7 @@ const CONTENT: Record<Locale, AboutContent> = {
         fallbackText: 'Until the calendar is connected, message me on Telegram and we will find a time.',
         iframeTitle: 'Book a call — Google Calendar',
       },
-      host: { title: 'Who you will talk to', text: 'Alexander Mamaev — AI Solution Architect, vibe coder, coach. I build agent systems and teach others to do the same.', link: 'More about the team →' },
+      host: { title: 'Who you will talk to', text: 'Alexander Mamaev — AI Solution Architect, vibe coder, coach. I build agent systems and teach others to do the same.', link: 'More about me →' },
       bottom: { title: 'Not ready for a call?', contact: 'Message me on Telegram or by email' },
     },
   },
@@ -244,26 +226,18 @@ export function getAbout(locale: Locale): AboutContent {
   return CONTENT[locale]
 }
 
-export type PageKey = 'about' | 'team' | 'contact' | 'book' | 'intent' | 'colab'
+export type PageKey = 'about' | 'contact' | 'book' | 'colab'
 
-const PATHS: Record<PageKey, string> = { about: '/about/', team: '/about/team/', contact: '/contact/', book: '/book/', intent: '/intent/', colab: '/colab/' }
+const PATHS: Record<PageKey, string> = { about: '/about/', contact: '/contact/', book: '/book/', colab: '/colab/' }
 
 const META: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
   about: {
-    ru: { title: 'О нас — mamaev.coach', description: 'Курс по vibe-кодингу, агентский инжиниринг, блог и события. AI усиливает ваш голос, а не заменяет его.' },
-    en: { title: 'About — mamaev.coach', description: 'A vibe-coding course, agent engineering, a blog and live events. AI amplifies your voice, it does not replace it.' },
-  },
-  team: {
-    ru: { title: 'Команда — Александр Мамаев', description: 'AI Solution Architect, vibe coder, коуч. Строю agent-системы и учу делать то же самое.' },
-    en: { title: 'Team — Alexander Mamaev', description: 'AI Solution Architect, vibe coder, coach. I build agent systems and teach others to do the same.' },
+    ru: { title: 'Обо мне — Александр Мамаев', description: 'AI Solution Architect, vibe coder, коуч. Строю agent-системы и учу делать то же самое.' },
+    en: { title: 'About — Alexander Mamaev', description: 'AI Solution Architect, vibe coder, coach. I build agent systems and teach others to do the same.' },
   },
   contact: {
     ru: { title: 'Контакты — mamaev.coach', description: 'Telegram, почта, LinkedIn, GitHub и бесплатный звонок на 30 минут.' },
     en: { title: 'Contact — mamaev.coach', description: 'Telegram, email, LinkedIn, GitHub and a free 30-minute call.' },
-  },
-  intent: {
-    ru: { title: 'Intent — зачем существует лаба — mamaev.coach', description: 'Публичный пересказ намерения лаборатории: зачем она существует, куда движется, что не должно ухудшаться и что побеждает при конфликте.' },
-    en: { title: 'Intent — why the lab exists — mamaev.coach', description: 'A public retelling of the lab’s intent: why it exists, where it is heading, what must not get worse and what wins in a conflict.' },
   },
   colab: {
     ru: { title: 'Colab — агентский инжиниринг — mamaev.coach', description: 'Проектирую и собираю production agent-системы: аудит и спецификация, сборка, embedded-инженер, Practice OS для частной практики.' },
@@ -277,22 +251,22 @@ const META: Record<PageKey, Record<Locale, { title: string; description: string 
 
 /** Next `metadata` for an info page: title, description, canonical and RU/EN alternates. */
 export function pageMeta(locale: Locale, key: PageKey) {
-  const url = (l: Locale) => `${SITE.url}${l === 'en' ? '/en' : ''}${PATHS[key]}`
+  const url = (l: Locale) => `${SITE.url}${localeBase(l)}${PATHS[key]}`
   return {
     title: META[key][locale].title,
     description: META[key][locale].description,
-    alternates: { canonical: url(locale), languages: { 'ru-RU': url('ru'), 'en-US': url('en'), 'x-default': url('ru') } },
+    alternates: { canonical: url(locale), languages: { 'ru-RU': url('ru'), 'en-US': url('en'), 'x-default': url('en') } },
   }
 }
 
-/** Public paths (RU) of the info pages, for the sitemap. */
+/** Public paths (EN) of the info pages, for the sitemap. */
 export const INFO_PATHS: string[] = Object.values(PATHS)
 
-/** Sitemap rows for the info pages (RU url + EN alternate). */
+/** Sitemap rows for the info pages (EN url + RU alternate). */
 export function infoSitemapEntries(lastModified: string) {
   return INFO_PATHS.map(p => ({
     url: `${SITE.url}${p}`,
     lastModified,
-    alternates: { languages: { en: `${SITE.url}/en${p}` } },
+    alternates: { languages: { ru: `${SITE.url}${localeBase('ru')}${p}` } },
   }))
 }

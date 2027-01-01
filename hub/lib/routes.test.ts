@@ -14,7 +14,7 @@ const matches = (rule: string, path: string) =>
 
 describe('_routes.json', () => {
   it('routes every home document and home RSC file to the Function', () => {
-    for (const path of ['/', '/en/', '/index.txt', '/__next._tree.txt', '/__next.__PAGE__.txt', '/en/index.txt', '/en/__next._full.txt']) {
+    for (const path of ['/', '/ru/', '/index.txt', '/__next._tree.txt', '/__next.__PAGE__.txt', '/ru/index.txt', '/ru/__next._full.txt']) {
       expect(homeOf(path), path).not.toBeNull()
       expect(routes.include.some((r) => matches(r, path)), path).toBe(true)
     }

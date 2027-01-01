@@ -6,7 +6,8 @@
 // --all replaces the CI step once Logos Foundry lives on the lab's own node, which GitHub cannot reach.
 //
 // The Foundry piece id and the public URL come from the post record in lib/posts.ts
-// (`foundryPiece`, `postUrl`), never derived from the slug: the blog slug and the Foundry
+// (`foundryPiece`, `firstUrl`: the address at first publication, so the language swap of
+// 2027-01-01 does not record every old post twice), never derived from the slug: the blog slug and the Foundry
 // slug may differ (piece #297: Foundry slug is length-truncated with a trailing dash).
 // Foundry's POST /api/distributions is idempotent on (piece, channel, url), so a re-run
 // returns the existing row instead of creating a duplicate.
@@ -20,7 +21,7 @@ export function planRecords(slugs, posts, postUrl) {
     if (!post) return { slug, action: 'skip', reason: 'no post record in lib/posts.ts' }
     if (!Number.isInteger(post.foundryPiece))
       return { slug, action: 'skip', reason: 'post has no foundryPiece — not born in Logos Foundry, nothing to record' }
-    return { slug, action: 'record', pieceId: post.foundryPiece, url: postUrl(slug, 'ru') }
+    return { slug, action: 'record', pieceId: post.foundryPiece, url: postUrl(post, 'ru') }
   })
 }
 
@@ -29,7 +30,7 @@ export async function homeSlugs(posts, postUrl, isLive) {
   const slugs = []
   for (const post of posts) {
     if (post.draft || !Number.isInteger(post.foundryPiece)) continue
-    if (await isLive(postUrl(post.slug, 'ru'))) slugs.push(post.slug)
+    if (await isLive(postUrl(post, 'ru'))) slugs.push(post.slug)
   }
   return slugs
 }
@@ -59,9 +60,9 @@ async function main() {
   const all = args.includes('--all')
   const named = args.filter((a) => a !== '--dry' && a !== '--all')
   const here = dirname(fileURLToPath(import.meta.url))
-  const { posts, postUrl } = await import(pathToFileURL(join(here, '..', 'lib', 'posts.ts')).href)
-  const slugs = all ? await homeSlugs(posts, postUrl, isLive) : named
-  const plan = planRecords(slugs, posts, postUrl)
+  const { posts, firstUrl } = await import(pathToFileURL(join(here, '..', 'lib', 'posts.ts')).href)
+  const slugs = all ? await homeSlugs(posts, firstUrl, isLive) : named
+  const plan = planRecords(slugs, posts, firstUrl)
   const base = process.env.LOGOS_BASE
   const token = process.env.LOGOS_INGEST_TOKEN
   if (!dry && plan.some((p) => p.action === 'record') && !base) {

@@ -8,9 +8,9 @@ const fixture: ManifestPost[] = [
 
 describe('postUrl', () => {
   it('builds ru + en URLs with trailing slash', () => {
-    expect(postUrl('a', 'ru')).toBe('https://mamaev.coach/blog/a/')
-    expect(postUrl('a', 'en')).toBe('https://mamaev.coach/en/blog/a/')
-    expect(postUrl('a')).toBe('https://mamaev.coach/blog/a/')
+    expect(postUrl('a', 'ru')).toBe('https://mamaev.coach/ru/blog/a/')
+    expect(postUrl('a', 'en')).toBe('https://mamaev.coach/blog/a/')
+    expect(postUrl('a')).toBe('https://mamaev.coach/ru/blog/a/')
   })
 })
 

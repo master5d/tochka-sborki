@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { aboutMenu, aboutMenuLinks } from '@/lib/about-menu'
+import { localeOf } from '@/lib/locale-path'
 import styles from './about-menu.module.css'
 
 /** Header "About / О нас" mega-menu: Team + Company columns and a Book card.
@@ -11,7 +12,7 @@ import styles from './about-menu.module.css'
  *  same origin, so client routing would not know them. */
 export function AboutMenu() {
   const pathname = usePathname() || '/'
-  const locale = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ru'
+  const locale = localeOf(pathname)
   const m = aboutMenu(locale)
   const links = aboutMenuLinks(locale)
   const [open, setOpen] = useState(false)

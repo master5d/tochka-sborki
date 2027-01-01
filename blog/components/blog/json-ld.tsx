@@ -1,3 +1,4 @@
+import { localeBase } from '@/lib/locale-path'
 import { SITE, localizedPost, langTag, type Post, type Locale } from '@/lib/posts'
 import { getShellStrings } from '@/lib/blog-strings'
 import { buildFaqJsonLd } from '@/lib/blog-shell'
@@ -38,7 +39,7 @@ export function BlogLd({ posts, locale }: { posts: Post[]; locale: Locale }) {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name,
-    url: locale === 'en' ? `${SITE.url}/en/blog/` : `${SITE.url}/blog/`,
+    url: `${SITE.url}${localeBase(locale)}/blog/`,
     inLanguage: langTag(locale),
     blogPost: posts.map(p => {
       const r = localizedPost(p, locale)

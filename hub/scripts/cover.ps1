@@ -17,7 +17,7 @@ param(
   [switch]$ConfirmProduction
 )
 $ErrorActionPreference = 'Stop'
-$known = @('floor', 'trend-adweek-2026-09') # mirror of hub/lib/covers.ts
+$known = @('floor', 'trend-adweek-2026-09', 'lines-2027') # mirror of hub/lib/covers.ts
 $toml = Join-Path $PSScriptRoot '..\wrangler.toml'
 
 # Minimal reader for the two shapes this file uses: [section] / [[array]] headers

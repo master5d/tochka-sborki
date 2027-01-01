@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CARE_FALLBACK, careCopy, loadCareConfig, parseCareConfig, submitCare, validateCareFields, type CareFields } from './care'
 
@@ -47,19 +47,18 @@ describe('care desk — form logic', () => {
 })
 
 describe('care desk — pages and link', () => {
-  it('has /care/ and /en/care/ routes', () => {
-    expect(existsSync(join(HUB, 'app', 'care', 'page.tsx'))).toBe(true)
-    expect(readFileSync(join(HUB, 'app', 'en', 'care', 'page.tsx'), 'utf8')).toContain('<CareDesk locale="en" />')
+  it('has /care/ and /ru/care/ routes', () => {
+    expect(readFileSync(join(HUB, 'app', 'care', 'page.tsx'), 'utf8')).toContain('<CareDesk locale="en" />')
+    expect(readFileSync(join(HUB, 'app', 'ru', 'care', 'page.tsx'), 'utf8')).toContain('<CareDesk locale="ru" />')
   })
 
   it('site footer links the care desk in both locales', () => {
     const home = readFileSync(join(HUB, 'components', 'neolab', 'site-footer.tsx'), 'utf8')
-    expect(home).toContain("locale === 'en' ? '/en/care/' : '/care/'")
+    expect(home).toContain('href={`${base}/care/`}')
   })
 
-  it('sitemap lists /care/ with its en pair', () => {
+  it('sitemap lists /care/ with its ru pair', () => {
     const sm = readFileSync(join(HUB, 'app', 'sitemap.ts'), 'utf8')
-    expect(sm).toContain('${SITE.url}/care/')
-    expect(sm).toContain('${SITE.url}/en/care/')
+    expect(sm).toContain("page('/care/')")
   })
 })

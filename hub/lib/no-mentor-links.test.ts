@@ -18,7 +18,7 @@ describe('the mentor subdomain is retired: nothing links to it', () => {
     expect(hits).toEqual([])
   })
   it('the agent-engineering project card opens /colab/ in the same tab', () => {
-    for (const [loc, href] of [['ru', '/colab/'], ['en', '/en/colab/']] as const) {
+    for (const [loc, href] of [['ru', '/ru/colab/'], ['en', '/colab/']] as const) {
       const card = getNeolab(loc).projects.items.find(p => p.slug === 'agent-engineering')!
       expect(card.href).toBe(href)
       expect(card.external).toBeFalsy()

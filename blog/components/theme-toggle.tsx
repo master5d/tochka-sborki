@@ -2,6 +2,7 @@
 // One header button: cycles light → dark → system. Blog copy of hub/components/theme-cycle.tsx (blog uses its own ThemeProvider).
 import { useEffect, useState, type CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
+import { localeOf } from '@/lib/locale-path'
 import { useTheme } from '@/components/theme-provider'
 import { nextTheme, themeButtonText } from '@/lib/theme-cycle'
 import { withThemeTransition } from '@/lib/page-motion'
@@ -25,7 +26,7 @@ const buttonStyle: CSSProperties = {
 export function ThemeToggle() {
   const { pref, setPref } = useTheme()
   const pathname = usePathname() || '/'
-  const locale = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ru'
+  const locale = localeOf(pathname)
   const [mounted, setMounted] = useState(false)
   // pref is corrected from storage in an effect; render after mount to avoid a hydration mismatch
   useEffect(() => setMounted(true), [])

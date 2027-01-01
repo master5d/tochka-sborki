@@ -96,14 +96,14 @@ describe('relatedCards', () => {
 describe('toCardData', () => {
   it('ru: root-relative href with trailing slash, plain serialisable fields', () => {
     const c = toCardData(f('abc', { category: 'ai', cover: '/c.png' }), 'ru')
-    expect(c.href).toBe('/blog/abc/')
+    expect(c.href).toBe('/ru/blog/abc/')
     expect(c).toMatchObject({ slug: 'abc', category: 'ai', cover: '/c.png', title: 'abc' })
     expect(JSON.parse(JSON.stringify(c))).toEqual(c)
   })
-  it('en: href under /en/blog/ and en title', () => {
+  it('en: href under /blog/ and en title', () => {
     const p = f('abc', { en: { title: 'EN title', description: 'd', readingTime: '2 min' } })
     const c = toCardData(p, 'en')
-    expect(c.href).toBe('/en/blog/abc/')
+    expect(c.href).toBe('/blog/abc/')
     expect(c.title).toBe('EN title')
     expect(c.readingTime).toBe('2 min')
   })

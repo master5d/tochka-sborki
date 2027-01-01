@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/en/", "/index.txt", "/__next.*", "/en/index.txt", "/en/__next.*"],
+  "include": ["/", "/ru/", "/index.txt", "/__next.*", "/ru/index.txt", "/ru/__next.*"],
   "exclude": []
 }

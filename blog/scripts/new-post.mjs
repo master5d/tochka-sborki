@@ -26,7 +26,7 @@ if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
 const targets = [
   { path: join(BLOG, 'components/blog/posts', `${slug}.tsx`), body: componentSource(slug, kind) },
   { path: join(BLOG, 'app/blog', slug, 'post.tsx'), body: routeSource(slug, 'ru') },
-  { path: join(BLOG, 'app/en/blog', slug, 'post.tsx'), body: routeSource(slug, 'en') },
+  { path: join(BLOG, 'app/blog', slug, 'post.tsx'), body: routeSource(slug, 'en') },
 ]
 
 for (const t of targets) {

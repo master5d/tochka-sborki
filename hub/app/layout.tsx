@@ -36,14 +36,14 @@ const medeoMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
-  title: 'mamaev.coach — self-directed neolab',
-  description: 'Независимая исследовательская лаборатория одного человека и его агентов: проекты, полевые заметки, открытая школа.',
+  title: 'Alexander Mamaev',
+  description: 'Autonomous vehicles, coaching, an open school, voice, AI agents and shelves of collected things: everything I work on, on one map.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="ru"
+      lang="en"
       suppressHydrationWarning
       className={`${medeoSans.variable} ${medeoMono.variable} ${medeoDisplay.variable} ${medeoSerif.variable}`}
     >

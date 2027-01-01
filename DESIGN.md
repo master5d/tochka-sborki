@@ -2,20 +2,20 @@
 desops: contract/v1
 status: ok
 descriptor: 'Model kit: конструктивистский чертёж — гигантский гротеск, mono-микролейблы,
-  резкие углы, cyan-акцент; двухтемный (графит + тёплая «модельная бумага»).'
+  резкие углы, cyan-акцент; двухтемный (графит + холодная «модельная бумага»).'
 dials: {variance: 4, motion: 2, density: 3}
 palette:
   dark: {bg: '#0a0a0f', surface: '#16161f', text: '#f0f0f5', muted: '#8e8ea0', accent: '#00d1ff',
     border: '#242433'}
-  light: {bg: '#f4f1ea', surface: '#fbf9f4', text: '#15151a', muted: '#5a5a6a', accent: '#0063ab',
-    border: '#d8d2c6'}
+  light: {bg: '#f3f6f5', surface: '#fbfcfc', text: '#15151a', muted: '#5a5a6a', accent: '#0063ab',
+    border: '#cfd6d5'}
 tokens: inherit
 ---
 # mc_hub — DESIGN.md
 
 ## Что это за интерфейс
 
-Model kit: конструктивистский чертёж — гигантский гротеск, mono-микролейблы, резкие углы, cyan-акцент; двухтемный (графит + тёплая «модельная бумага»).
+Model kit: конструктивистский чертёж — гигантский гротеск, mono-микролейблы, резкие углы, cyan-акцент; двухтемный (графит + холодная «модельная бумага»).
 
 ## Решения
 

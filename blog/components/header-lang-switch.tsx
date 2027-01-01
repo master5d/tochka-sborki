@@ -2,20 +2,17 @@
 // SHARED CHROME — mirror of hub/components/header-lang-switch.tsx. Keep in sync; see docs/superpowers/specs/2026-06-02-blog-split-design.md
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { localeOf, twinPath } from '@/lib/locale-path'
 
 /**
  * Inline EN/RU switch for the top bar. Infers the current locale from the path
  * (so the shared header needs no locale prop), and links to the mirrored route.
- * trailingSlash-safe: '/' ↔ '/en/', '/blog/x/' ↔ '/en/blog/x/'.
+ * trailingSlash-safe: '/' ↔ '/ru/', '/blog/x/' ↔ '/ru/blog/x/'.
  */
 export function HeaderLangSwitch() {
   const pathname = usePathname() || '/'
-  const isEn = pathname === '/en' || pathname.startsWith('/en/')
-  const href = isEn
-    ? pathname.replace(/^\/en(\/|$)/, '/') || '/'
-    : pathname === '/'
-      ? '/en/'
-      : '/en' + pathname
+  const isEn = localeOf(pathname) === 'en'
+  const href = twinPath(pathname)
   const label = isEn ? 'RU' : 'EN'
 
   return (

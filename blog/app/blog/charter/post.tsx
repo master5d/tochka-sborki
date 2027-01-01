@@ -3,9 +3,9 @@ import { Charter } from '@/components/blog/posts/charter'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Твой AI знакомится с тобой заново каждое утро'
+const title = 'Your AI meets you from scratch every morning'
 const description =
-  'Каждый раз объяснять AI, кто ты, — выматывает. Один лист на семь блоков превращает разовый инструмент в напарника, который помнит твой метод, голос и красные линии.'
+  'Re-explaining who you are to an AI every time is exhausting. One seven-block sheet turns a throwaway tool into a partner that remembers your method, your voice, and your red lines.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,29 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/charter/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/charter/',
-      'en-US': 'https://mamaev.coach/en/blog/charter/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/charter/',
+      'en-US': 'https://mamaev.coach/blog/charter/',
       'x-default': 'https://mamaev.coach/blog/charter/',
     },
   },
-  openGraph: {
-    title,
-    description,
-    url: 'https://mamaev.coach/blog/charter/',
-    type: 'article',
-    locale: 'ru_RU',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/charter/', type: 'article', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function CharterPage() {
+export default function CharterPageEn() {
   return (
-    <PostLayout post={getPost('charter')!} locale="ru">
-      <Charter locale="ru" />
+    <PostLayout post={getPost('charter')!} locale="en">
+      <Charter locale="en" />
     </PostLayout>
   )
 }

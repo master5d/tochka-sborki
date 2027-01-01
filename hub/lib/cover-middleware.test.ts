@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { handleCover, type CoverEnv } from './cover-middleware'
 
 const COVER = 'trend-adweek-2026-09'
-const COVER_HTML = '<html><head><title>q</title><meta name="robots" content="noindex, nofollow"/></head><body>quest <a href="/en/cover/trend-adweek-2026-09/">EN</a> <a href="/cover/trend-adweek-2026-09/">RU</a></body></html>'
+const COVER_HTML = '<html><head><title>q</title><meta name="robots" content="noindex, nofollow"/></head><body>quest <a href="/cover/trend-adweek-2026-09/">EN</a> <a href="/ru/cover/trend-adweek-2026-09/">RU</a></body></html>'
 
 function env(opts: { raw?: string | null; throws?: boolean; defaultCover?: string; kv?: boolean } = {}): CoverEnv & { fetched: string[] } {
   const fetched: string[] = []
@@ -37,7 +37,7 @@ describe('handleCover', () => {
   it('serves the floor on the first expired request even with a sticky cookie', async () => {
     vi.setSystemTime(new Date('2026-12-02T06:00Z'))
     const e = env({ raw: JSON.stringify({ active: 'floor', ab: { cover: COVER, share: 20 } }) })
-    const res = await handleCover(req('/en/', `mc_variant=${COVER}.20`), e, floor)
+    const res = await handleCover(req('/ru/', `mc_variant=${COVER}.20`), e, floor)
     expect(res.headers.get('x-mc-cover')).toBe('floor')
     expect(res.headers.get('set-cookie')).toBeNull()
     expect(e.fetched).toEqual([])
@@ -55,15 +55,15 @@ describe('handleCover', () => {
     expect(html).toContain('quest')
     expect(html).not.toMatch(/name="robots"/)
     expect(html).not.toMatch(/\/cover\//)
-    expect(html).toContain('href="/en/"')
+    expect(html).toContain('href="/ru/"')
     expect(html).toContain('href="/"')
     expect(res.headers.get('x-mc-cover')).toBe(COVER)
     expect(res.headers.get('vary')).toMatch(/cookie/i)
   })
-  it('/en/ maps to the EN cover path', async () => {
+  it('/ru/ maps to the RU cover path', async () => {
     const e = env({ defaultCover: COVER })
-    await handleCover(req('/en/'), e, floor)
-    expect(e.fetched).toEqual([`/en/cover/${COVER}/`])
+    await handleCover(req('/ru/'), e, floor)
+    expect(e.fetched).toEqual([`/ru/cover/${COVER}/`])
   })
   it('KV throwing → floor', async () => {
     const res = await handleCover(req('/'), env({ throws: true, defaultCover: COVER }), floor)
@@ -79,7 +79,7 @@ describe('handleCover', () => {
     const broken = { ...env({ kv: false, defaultCover: COVER }), COVER_CONFIG: '{bad' }
     expect((await handleCover(req('/'), broken, floor)).headers.get('x-mc-cover')).toBe('floor')
   })
-  it('paths other than / and /en/ are untouched', async () => {
+  it('paths other than / and /ru/ are untouched', async () => {
     const e = env({ defaultCover: COVER })
     const res = await handleCover(req('/store/'), e, floor)
     expect(e.fetched).toEqual([])
@@ -139,7 +139,7 @@ describe('handleCover', () => {
   it('cover visitor: home RSC fetches redirect to the home document (both locales)', async () => {
     for (const [path, target] of [
       ['/index.txt', '/'], ['/__next._tree.txt', '/'], ['/__next.__PAGE__.txt', '/'],
-      ['/en/index.txt', '/en/'], ['/en/__next._tree.txt', '/en/'],
+      ['/ru/index.txt', '/ru/'], ['/ru/__next._tree.txt', '/ru/'],
     ]) {
       const e = env({ defaultCover: COVER })
       const res = await handleCover(req(path), e, floor)
@@ -152,7 +152,7 @@ describe('handleCover', () => {
   })
   it('floor visitor: home RSC fetches pass through untouched', async () => {
     const rsc = async () => new Response('0:rsc', { headers: { 'content-type': 'text/x-component' } })
-    const res = await handleCover(req('/en/__next._tree.txt'), env({ kv: false }), rsc)
+    const res = await handleCover(req('/ru/__next._tree.txt'), env({ kv: false }), rsc)
     expect(res.status).toBe(200)
     expect(await res.text()).toBe('0:rsc')
     expect(res.headers.get('x-mc-cover')).toBe('floor')

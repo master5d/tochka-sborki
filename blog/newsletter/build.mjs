@@ -87,7 +87,7 @@ export function validateIssue(issue, lang) {
 const utm = number => `?utm_source=newsletter&utm_medium=email&utm_campaign=issue-${pad3(number)}`
 
 function postLink(slug, lang, number) {
-  const base = lang === 'en' ? `${SITE.url}/en/blog/${slug}/` : `${SITE.url}/blog/${slug}/`
+  const base = `${SITE.url}${lang === 'en' ? '' : '/ru'}/blog/${slug}/`
   return base + utm(number)
 }
 
@@ -109,7 +109,7 @@ export function buildIssue(issue) {
     url: postLink(slug, lang, issue.number),
   }))
   const numbers = issue.numbers ?? []
-  const blogUrl = lang === 'en' ? `${SITE.url}/en/blog/` : `${SITE.url}/blog/`
+  const blogUrl = `${SITE.url}${lang === 'en' ? '' : '/ru'}/blog/`
   const head = `${L.issue} ${pad3(issue.number)} · ${weekdayDate(issue.date, lang)}`
   const subject = `${L.name} ${L.sign}${pad3(issue.number)}: ${lead.title}`
 

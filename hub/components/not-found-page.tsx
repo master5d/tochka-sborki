@@ -2,13 +2,14 @@
 
 import { usePathname } from 'next/navigation'
 import { getDictionary, type Locale } from '../lib/dictionaries'
+import { localeBase, localeOf } from '../lib/locale-path'
 import { LangSwitcher } from './lang-switcher'
 
 export function NotFoundPage() {
   const pathname = usePathname() || '/'
-  const locale: Locale = pathname.startsWith('/en') ? 'en' : 'ru'
+  const locale: Locale = localeOf(pathname)
   const t = getDictionary(locale).notFound
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = `${localeBase(locale)}/`
 
   return (
     <main>

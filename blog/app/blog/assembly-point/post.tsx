@@ -3,9 +3,9 @@ import { AssemblyPoint } from '@/components/blog/posts/assembly-point'
 import { PostLayout } from '@/components/blog/post-layout'
 import { getPost } from '@/lib/posts'
 
-const title = 'Точка сборки: от чужих инструментов к суверенной практике'
+const title = 'The Assembly Point: from borrowed tools to a sovereign practice'
 const description =
-  'Три позы работы с AI — чужие инструменты, личная практика, суверенная практика. Practice OS, правило «сначала черновик» и почему учитель растит учителей, а не последователей.'
+  'Three postures of working with AI — borrowed tools, personal practice, sovereign practice. The Practice OS, the rough-draft-first rule, and why a teacher grows teachers, not followers.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mamaev.coach'),
@@ -14,19 +14,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://mamaev.coach/blog/assembly-point/',
     languages: {
-      'ru-RU': 'https://mamaev.coach/blog/assembly-point/',
-      'en-US': 'https://mamaev.coach/en/blog/assembly-point/',
+      'ru-RU': 'https://mamaev.coach/ru/blog/assembly-point/',
+      'en-US': 'https://mamaev.coach/blog/assembly-point/',
       'x-default': 'https://mamaev.coach/blog/assembly-point/',
     },
   },
-  openGraph: { title, description, url: 'https://mamaev.coach/blog/assembly-point/', type: 'article', locale: 'ru_RU' },
+  openGraph: { title, description, url: 'https://mamaev.coach/blog/assembly-point/', type: 'article', locale: 'en_US' },
   twitter: { card: 'summary_large_image', title, description },
 }
 
-export default function AssemblyPointPage() {
+export default function AssemblyPointPageEn() {
   return (
-    <PostLayout post={getPost('assembly-point')!} locale="ru">
-      <AssemblyPoint locale="ru" />
+    <PostLayout post={getPost('assembly-point')!} locale="en">
+      <AssemblyPoint locale="en" />
     </PostLayout>
   )
 }

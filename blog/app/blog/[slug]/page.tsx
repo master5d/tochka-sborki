@@ -6,13 +6,13 @@ type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getGraphEntries('ru').map(({ slug }) => ({ slug }))
+  return getGraphEntries('en').map(({ slug }) => ({ slug }))
 }
 
 async function article({ params }: Props) {
   const { slug } = await params
   const post = getPost(slug)
-  if (!post || !visible(post, 'ru')) notFound()
+  if (!post || !visible(post, 'en')) notFound()
   return import(`../${slug}/post.tsx`)
 }
 
