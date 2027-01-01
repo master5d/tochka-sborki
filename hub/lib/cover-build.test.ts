@@ -24,21 +24,23 @@ describe.skipIf(!build)('cover served at home, over the built out/', () => {
   afterEach(() => { vi.useRealTimers() })
 
   it('out/ exists', () => expect(existsSync(join(OUT, 'cover', COVER, 'index.html'))).toBe(true))
-  for (const [path, lang] of [['/', 'en'], ['/ru/', 'ru']] as const) {
-    it(`${path}: no robots meta, no /cover/ link, still the quest`, async () => {
-      const res = await handleCover(new Request(`https://x.test${path}`), { ASSETS: assets, COVER_DEFAULT: COVER }, async () => new Response('floor'))
+  for (const [path, lang, cover, mark] of [
+    ['/', 'en', COVER, 'quest-'], ['/ru/', 'ru', COVER, 'quest-'], ['/', 'en', 'lines-2027', 'ln-track'], ['/ru/', 'ru', 'lines-2027', 'ln-track'],
+  ] as const) {
+    it(`${path} ${cover}: no noindex, no /cover/ link, still the cover`, async () => {
+      const res = await handleCover(new Request(`https://x.test${path}`), { ASSETS: assets, COVER_DEFAULT: cover }, async () => new Response('floor'))
       const html = await res.text()
-      expect(res.headers.get('x-mc-cover')).toBe(COVER)
+      expect(res.headers.get('x-mc-cover')).toBe(cover)
       expect(html).toContain(`lang="${lang}"`)
-      expect(html).toContain('quest-')
-      expect(html.match(/<meta name="robots"/g) ?? []).toHaveLength(0)
+      expect(html).toContain(mark)
+      // Anywhere, page data included: the script rebuilds <head> from it (live defect, 2026-12-31).
+      expect(html).not.toContain('noindex')
       expect(html.match(/href="(\/ru)?\/cover\//g) ?? []).toHaveLength(0)
     })
   }
   it('the hidden cover pages themselves stay noindex', () => {
-    for (const f of [join(OUT, 'cover', COVER, 'index.html'), join(OUT, 'ru', 'cover', COVER, 'index.html')]) {
-      expect(readFileSync(f, 'utf8')).toMatch(/<meta name="robots" content="noindex/)
-    }
+    const headers = readFileSync(join(OUT, '_headers'), 'utf8')
+    for (const p of ['/cover/*', '/ru/cover/*']) expect(headers).toContain(`${p}\n  X-Robots-Tag: noindex`)
   })
   it('floor pages carry no robots meta at all', () => {
     for (const f of [join(OUT, 'index.html'), join(OUT, 'ru', 'index.html')]) {

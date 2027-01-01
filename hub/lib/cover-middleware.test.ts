@@ -137,11 +137,12 @@ describe('handleCover', () => {
   it('rewritten cover body drops the asset validators and length', async () => {
     const e = env({ defaultCover: COVER })
     e.ASSETS.fetch = async () =>
-      new Response(COVER_HTML, { headers: { 'content-type': 'text/html', etag: '"abc"', 'last-modified': 'x', 'content-length': '999' } })
+      new Response(COVER_HTML, { headers: { 'content-type': 'text/html', etag: '"abc"', 'last-modified': 'x', 'content-length': '999', 'x-robots-tag': 'noindex, nofollow' } })
     const res = await handleCover(req('/'), e, floor)
     expect(res.headers.get('etag')).toBeNull()
     expect(res.headers.get('last-modified')).toBeNull()
     expect(res.headers.get('content-length')).toBeNull()
+    expect(res.headers.get('x-robots-tag')).toBeNull() // noindex stays on the hidden path
   })
   // Client-side <Link> navigation to home fetches RSC files, not the document.
   // Before the fix these bypassed the choice and handed a cover visitor the floor.

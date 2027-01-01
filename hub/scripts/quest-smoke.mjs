@@ -43,8 +43,8 @@ for (const [file, needles] of Object.entries(coverChecks)) {
   const detours = new Set((html.match(/\/quest\/detours\/(boulder|temple|gates)-day(@1x)?\.webp/g) ?? []).map((m) => m.replace('@1x', '')))
   if (detours.size !== 3) { console.error(`${file}: ${detours.size} detour curtains, expected 3`); failed++ }
   if (/Outcome of the (habit|detour)|Detour world at the|\bthe Builder on top of\b/i.test(html)) { console.error(`${file}: generation mark leaked`); failed++ }
-  // The cover is a showcase at a hidden path: never indexable there.
-  if (!ROBOTS_NOINDEX.test(html)) { console.error(`${file}: cover page lacks robots noindex`); failed++ }
+  // noindex of the hidden path is a header (public/_headers); in the page it would reach `/`.
+  if (html.includes('noindex')) { console.error(`${file}: noindex inside a cover page`); failed++ }
 }
 
 for (const [file, needles] of Object.entries(floorChecks)) {

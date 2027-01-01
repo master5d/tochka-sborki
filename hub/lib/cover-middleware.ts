@@ -93,8 +93,8 @@ export async function handleCover(
     // The cover lives at a noindex path; served at `/` it must not deindex home.
     const html = (await cover.text()).replace(ROBOTS_META, '').replace(COVER_HREF, 'href="$1/"')
     res = new Response(request.method === 'HEAD' ? null : html, cover)
-    // The body was rewritten: the asset's validators and length no longer describe it.
-    for (const h of ['etag', 'last-modified', 'content-length']) res.headers.delete(h)
+    // noindex belongs to the hidden path only. The body was rewritten: the asset's validators and length no longer describe it.
+    for (const h of ['etag', 'last-modified', 'content-length', 'x-robots-tag']) res.headers.delete(h)
   }
   res.headers.set('x-mc-cover', served)
   res.headers.set('vary', 'Cookie')

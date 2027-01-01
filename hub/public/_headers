@@ -1,0 +1,6 @@
+# Hidden homes of the covers. A header, not a robots meta: the page's own script would put
+# the meta back into <head> when the cover is served at `/`, and deindex the home page.
+/cover/*
+  X-Robots-Tag: noindex, nofollow
+/ru/cover/*
+  X-Robots-Tag: noindex, nofollow

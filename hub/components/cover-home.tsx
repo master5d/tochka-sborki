@@ -18,13 +18,12 @@ export function CoverHome({ id, locale }: { id: string; locale: Locale }) {
   }
 }
 
-/** noindex belongs to the hidden path; the cover function strips it when it serves `/`. */
+/** No robots here: the hidden path gets noindex from public/_headers, never from the page itself. */
 export function coverMeta(id: string, locale: Locale): Metadata {
   const { title, description } = id === 'lines-2027' ? getLines(locale).seo : quest[locale].seo
   return {
     title,
     description,
     alternates: { canonical: `${localeBase(locale)}/`, languages: { en: '/', ru: '/ru/', 'x-default': '/' } },
-    robots: { index: false, follow: false },
   }
 }
