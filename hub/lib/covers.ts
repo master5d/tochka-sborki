@@ -3,7 +3,7 @@
 // The floor is the base system theme; a trend cover is the owner's authored
 // synthesis inspired by a DesOps trend (`trend` = provenance id, not a clone).
 
-import { localeBase } from './locale-path'
+import { localeBase } from './locale-path.ts' // .ts: plain node loads this file (scripts/cover-status.mjs)
 
 export type CoverLocale = 'ru' | 'en'
 

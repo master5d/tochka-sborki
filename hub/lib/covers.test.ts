@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { coverWarnings } from '../scripts/cover-status.mjs'
@@ -5,6 +6,11 @@ import { describe, it, expect } from 'vitest'
 import { COVERS, COVER_IDS, FLOOR, coverPath, isKnownCover, trendCovers } from './covers'
 
 describe('covers registry', () => {
+  // `cover.ps1 status` runs this script with plain node, where an import without an extension fails.
+  it('cover-status.mjs runs under plain node', () => {
+    const r = spawnSync(process.execPath, [join(__dirname, '..', 'scripts', 'cover-status.mjs')], { encoding: 'utf8' })
+    expect(r.status, r.stderr).toBe(0)
+  })
   it('has exactly one floor, and it is the floor id', () => {
     const floors = COVERS.filter((c) => c.kind === 'floor')
     expect(floors).toHaveLength(1)

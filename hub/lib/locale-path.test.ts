@@ -30,6 +30,7 @@ describe('_redirects: every address of the old site still leads somewhere', () =
     return null
   }
   it.each([
+    ['/en', '/'], ['/projects', 'https://viberuler.dev/#lab'], ['/en/intent', 'https://viberuler.dev/#lab'], ['/about/team', '/about/'],
     ['/en/', '/'], ['/en/blog/echo/', '/blog/echo/'], ['/en/events/ai-for-healers/', '/events/ai-for-healers/'],
     ['/en/projects/vibe-street/', '/projects/vibe-street/'], ['/en/llms.txt', '/llms.txt'],
     ['/en/blog/rss.xml', '/blog/feed.xml'], ['/en/about/team/', '/about/'], ['/about/team/', '/about/'],
