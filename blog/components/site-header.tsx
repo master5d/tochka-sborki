@@ -5,7 +5,7 @@ import { HomeLink } from '@/components/home-link'
 import { AboutMenu } from '@/components/about-menu'
 
 /** Thin top bar: wordmark home-link + About menu + EN/RU switch + theme toggle. */
-export function SiteHeader() {
+export function SiteHeader({ russianOnly }: { russianOnly: string[] }) {
   return (
     <header
       style={{
@@ -29,7 +29,7 @@ export function SiteHeader() {
       <AboutMenu />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-        <HeaderLangSwitch />
+        <HeaderLangSwitch russianOnly={russianOnly} />
         <ThemeToggle />
       </div>
     </header>

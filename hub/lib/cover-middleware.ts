@@ -72,24 +72,31 @@ export async function handleCover(
     rand: rand(),
   })
 
+  // A cover that is missing or fails must not take the home page down: serve the floor.
+  let cover: Response | null = null
+  if (choice.variant !== FLOOR && !home.rsc) {
+    cover = await env.ASSETS.fetch(new URL(coverPath(choice.variant, locale), url)).catch(() => null)
+    if (!cover?.ok) cover = null
+  }
+  const served = choice.variant !== FLOOR && (home.rsc || cover) ? choice.variant : FLOOR
+
   let res: Response
-  if (choice.variant === FLOOR) {
+  if (served === FLOOR) {
     const passthrough = await next()
     res = new Response(passthrough.body, passthrough)
-  } else if (home.rsc) {
+  } else if (!cover) {
     // Answer the router's RSC fetch with a redirect to the home document: the
     // followed response is HTML, not a flight payload, so Next falls back to a
     // full page load of `/` or `/ru/` — which comes back through this function.
     res = new Response(null, { status: 307, headers: { location: `${localeBase(locale)}/` } })
   } else {
-    const asset = await env.ASSETS.fetch(new URL(coverPath(choice.variant, locale), url))
     // The cover lives at a noindex path; served at `/` it must not deindex home.
-    const html = (await asset.text()).replace(ROBOTS_META, '').replace(COVER_HREF, 'href="$1/"')
-    res = new Response(request.method === 'HEAD' ? null : html, asset)
+    const html = (await cover.text()).replace(ROBOTS_META, '').replace(COVER_HREF, 'href="$1/"')
+    res = new Response(request.method === 'HEAD' ? null : html, cover)
     // The body was rewritten: the asset's validators and length no longer describe it.
     for (const h of ['etag', 'last-modified', 'content-length']) res.headers.delete(h)
   }
-  res.headers.set('x-mc-cover', choice.variant)
+  res.headers.set('x-mc-cover', served)
   res.headers.set('vary', 'Cookie')
   res.headers.set('cache-control', 'private, max-age=0, must-revalidate')
   if (choice.setCookie) {

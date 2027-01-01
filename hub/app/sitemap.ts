@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { localeBase } from '@/lib/locale-path'
 import { SITE, manifestPosts, postUrl } from '@/lib/site'
 import { infoSitemapEntries } from '@/lib/about'
+import { listEvents } from '@/lib/events'
 
 export const dynamic = 'force-static'
 
@@ -18,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/projects/vibe-street/'),
     page('/store/'),
     page('/care/'),
+    page('/events/'),
+    ...listEvents('en').filter((e) => !e.ended).map((e) => page(`/events/${e.slug}/`)),
     page('/blog/', posts[0]?.date ?? today),
   ]
   entries.push(...infoSitemapEntries(today))

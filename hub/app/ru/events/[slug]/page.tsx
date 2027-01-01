@@ -1,5 +1,6 @@
 import { EventContent } from '@/components/event-content'
 import type { Metadata } from 'next'
+import { alternatesFor } from '@/lib/alternates'
 import { notFound } from 'next/navigation'
 import { CaptureForm } from '@/components/capture-form'
 import { getEvent, EVENTS } from '@/lib/events'
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const e = getEvent(slug, 'ru')
   if (!e) return { title: 'Событие — Александр Мамаев' }
-  return { title: `${e.title} — ${e.format}`, description: e.summary }
+  return { title: `${e.title} — ${e.format}`, description: e.summary, alternates: alternatesFor('ru', `/events/${slug}/`) }
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

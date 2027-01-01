@@ -85,7 +85,7 @@ interface Made { key: string; when: 'now' | string; lines: LineId[]; kind: keyof
 
 /** `when` is the month the thing became public. */
 export const MADE: readonly Made[] = [
-  { key: 'av', when: 'now', lines: ['road'], kind: 'job', title: { en: 'Autonomous vehicle operations', ru: 'Работа с беспилотными автомобилями' }, note: { en: 'Rotating shifts. The work itself is confidential.', ru: 'Сменный график. Сама работа конфиденциальна.' } },
+  { key: 'av', when: 'now', lines: ['road'], kind: 'job', title: { en: 'Autonomous vehicle operations', ru: 'Работа с беспилотными автомобилями' }, note: { en: 'My day job. The work itself is confidential.', ru: 'Моя основная работа. Её детали конфиденциальны.' } },
   { key: 'pitch', when: 'now', lines: ['agents'], kind: 'app', title: 'pitch', note: { en: 'Rooms for people and their agents: invite tickets, consent first, signed receipts.', ru: 'Комнаты для людей и их агентов: вход по приглашению, сначала согласие, подписанные квитанции.' }, href: 'https://ptch.dev' },
   { key: 'mindmap', when: '2026-12', lines: ['agents', 'shelves'], kind: 'tool', title: 'MindMap', note: { en: 'A visual editor and project boards that live on your own computer.', ru: 'Визуальный редактор и доски проектов, которые живут на твоём компьютере.' }, href: 'https://master5d.github.io/sovern-mindmap/' },
   { key: 'melori', when: '2026-12', lines: ['practice', 'voice'], kind: 'app', title: 'Melori', note: { en: 'A copilot for one-to-one sessions: live transcript on your device, recorded consent, client notes.', ru: 'Помощник на сессиях один на один: расшифровка на твоём устройстве, записанное согласие, заметки по клиенту.' }, href: 'https://github.com/master5d/melori' },
@@ -122,8 +122,6 @@ const ESSAY_LINES: Record<string, LineId[]> = {
 export const essayLines = (p: Pick<ManifestPost, 'slug' | 'category'>): LineId[] =>
   ESSAY_LINES[p.slug] ?? CATEGORY_LINES[p.category ?? ''] ?? ['school']
 
-const ESSAYS_SHOWN = 8
-
 const MONTHS: Record<Locale, string[]> = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   ru: ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
@@ -132,7 +130,7 @@ const MONTHS: Record<Locale, string[]> = {
 const pick = (v: Bi | string, locale: Locale): string => (typeof v === 'string' ? v : v[locale])
 const rank = (when: string): string => (when === 'next' ? '~2' : when === 'now' ? '~1' : when)
 
-/** Pure: build and order the stations. `label` is empty when it repeats the row above. */
+/** Pure: build and order the stations. `repeat` marks a label equal to the row above. */
 export function stationsFrom(
   locale: Locale,
   posts: ManifestPost[],
@@ -140,7 +138,7 @@ export function stationsFrom(
 ): Station[] {
   const t = COPY[locale]
   const base = localeBase(locale)
-  const all: Omit<Station, 'label'>[] = [
+  const all: Omit<Station, 'label' | 'repeat'>[] = [
     ...events.filter((e) => !e.ended).map((e) => ({
       key: `event-${e.slug}`, when: 'next', lines: EVENT_LINES[e.slug] ?? [], kind: t.kinds.event, title: e.title,
       note: `${e.locationLabel}. ${e.whenLabel}`, href: `${base}/events/${e.slug}/`,
@@ -149,7 +147,7 @@ export function stationsFrom(
       key: m.key, when: m.when, lines: m.lines, kind: t.kinds[m.kind], title: pick(m.title, locale),
       note: m.note[locale], href: m.href === undefined ? undefined : pick(m.href, locale),
     })),
-    ...posts.slice(0, ESSAYS_SHOWN).map((p) => ({
+    ...posts.map((p) => ({
       key: `essay-${p.slug}`, when: p.date.slice(0, 7), lines: essayLines(p), kind: t.kinds.essay,
       title: locale === 'en' ? p.en!.title : p.title, href: `${base}/blog/${p.slug}/`,
     })),
@@ -157,7 +155,7 @@ export function stationsFrom(
   all.sort((a, b) => (rank(a.when) < rank(b.when) ? 1 : rank(a.when) > rank(b.when) ? -1 : 0))
   return all.map((s, i) => {
     const label = s.when === 'next' ? t.next : s.when === 'now' ? t.now : `${MONTHS[locale][Number(s.when.slice(5)) - 1]} ${s.when.slice(0, 4)}`
-    return { ...s, label: i > 0 && all[i - 1].when === s.when ? '' : label }
+    return { ...s, label, repeat: i > 0 && all[i - 1].when === s.when }
   })
 }
 

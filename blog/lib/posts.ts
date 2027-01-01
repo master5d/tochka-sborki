@@ -301,6 +301,9 @@ export function formatDate(iso: string, locale: Locale = 'ru'): string {
 }
 
 /** Canonical post URL with trailing slash. ru is served under /ru/blog/. */
+/** Posts that exist only in Russian: no English twin to switch to. */
+export const russianOnly = (): string[] => posts.filter((p) => !p.draft && !p.en).map((p) => p.slug)
+
 export function postUrl(slug: string, locale: Locale = 'ru'): string {
   return `${SITE.url}${localeBase(locale)}/blog/${slug}/`
 }

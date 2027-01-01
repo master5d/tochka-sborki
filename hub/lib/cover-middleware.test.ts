@@ -69,6 +69,15 @@ describe('handleCover', () => {
     const res = await handleCover(req('/'), env({ throws: true, defaultCover: COVER }), floor)
     expect(res.headers.get('x-mc-cover')).toBe('floor')
   })
+  it('a missing or failing cover page → floor, not a broken home', async () => {
+    for (const fetch of [async () => new Response('nope', { status: 404 }), async () => { throw new Error('assets down') }]) {
+      const e = { ...env({ defaultCover: COVER }), ASSETS: { fetch } }
+      const res = await handleCover(req('/'), e, floor)
+      expect(res.status).toBe(200)
+      expect(await res.text()).toContain('floor')
+      expect(res.headers.get('x-mc-cover')).toBe('floor')
+    }
+  })
   it('broken config → floor', async () => {
     const res = await handleCover(req('/'), env({ raw: '{bad', defaultCover: COVER }), floor)
     expect(res.headers.get('x-mc-cover')).toBe('floor')

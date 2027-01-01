@@ -9,10 +9,11 @@ import { localeOf, twinPath } from '@/lib/locale-path'
  * (so the shared header needs no locale prop), and links to the mirrored route.
  * trailingSlash-safe: '/' ↔ '/ru/', '/blog/x/' ↔ '/ru/blog/x/'.
  */
-export function HeaderLangSwitch() {
+export function HeaderLangSwitch({ russianOnly = [] }: { russianOnly?: string[] }) {
   const pathname = usePathname() || '/'
   const isEn = localeOf(pathname) === 'en'
-  const href = twinPath(pathname)
+  // Blog only: a post without a translation sends the reader to the English index.
+  const href = russianOnly.some((s) => pathname.startsWith(`/ru/blog/${s}`)) ? '/blog/' : twinPath(pathname)
   const label = isEn ? 'RU' : 'EN'
 
   return (

@@ -1,8 +1,8 @@
 import { HomePage } from '../../components/home-page'
 
 export const metadata = {
-  title: 'Александр Мамаев',
-  description: 'Беспилотные автомобили, коучинг, открытая школа, голос, AI-агенты и полки собранного: всё, чем я занимаюсь, на одной карте.',
+  title: 'mamaev.coach — self-directed neolab',
+  description: 'Независимая исследовательская лаборатория одного человека и его агентов: проекты, полевые заметки, открытая школа.',
   alternates: { canonical: '/ru/', languages: { en: '/', ru: '/ru/', 'x-default': '/' } },
 }
 

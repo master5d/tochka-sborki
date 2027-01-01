@@ -47,7 +47,7 @@ describe('stations', () => {
   })
   it('a date label shows once per group', () => {
     expect(s[1].label).toBe('Now')
-    expect(s[2].label).toBe('')
+    expect(s[2]).toMatchObject({ label: 'Now', repeat: true }) // blank for the eye, read by a screen reader
     expect(s[3].label).toBe('Mar 2027')
   })
   it('links follow the language', () => {

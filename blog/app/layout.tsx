@@ -6,6 +6,7 @@ import { ThemeProvider } from '../components/theme-provider'
 import { PAGEREVEAL_SCRIPT } from '../lib/page-motion'
 import { SiteHeader } from '../components/site-header'
 import { AnalyticsProvider } from '../components/analytics-provider'
+import { russianOnly } from '../lib/posts'
 import './globals.css'
 
 const medeoSans = localFont({
@@ -66,8 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider>
           <AnalyticsProvider />
-          <LangSuggestBanner />
-          <SiteHeader />
+          <LangSuggestBanner russianOnly={russianOnly()} />
+          <SiteHeader russianOnly={russianOnly()} />
           {children}
         </ThemeProvider>
       </body>

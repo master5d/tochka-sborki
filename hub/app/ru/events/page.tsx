@@ -1,9 +1,11 @@
 import { EventContent } from '@/components/event-content'
 import type { Metadata } from 'next'
+import { alternatesFor } from '@/lib/alternates'
 import Link from 'next/link'
 import { listEvents } from '@/lib/events'
 
 export const metadata: Metadata = {
+  alternates: alternatesFor('ru', '/events/'),
   title: 'События — Александр Мамаев',
   description: 'Оффлайн-ретриты, буткемпы и воркшопы.',
 }

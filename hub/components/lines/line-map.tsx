@@ -55,7 +55,7 @@ export function LineMap({ label, showLabel, lines, stations, newTab }: Props) {
                 {last > first && <i className="ln-cap" style={{ '--a': first, '--b': last } as CSSProperties} />}
                 {on.map((i) => <i key={i} className={`ln-dot ln-${LINE_IDS[i]}`} style={at(i)} />)}
               </div>
-              <span className="ln-when">{s.label}</span>
+              <span className="ln-when">{s.repeat ? <span className="sr-only">{s.label}</span> : s.label}</span>
               <div className="ln-body">
                 <h3>
                   {s.href

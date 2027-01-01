@@ -14,7 +14,7 @@ function browserPrefersRussian(): boolean {
   return langs.some(l => l?.toLowerCase().startsWith('ru'))
 }
 
-export function LangSuggestBanner() {
+export function LangSuggestBanner({ russianOnly = [] }: { russianOnly?: string[] }) {
   const pathname = usePathname() || '/'
   const locale = localeOf(pathname)
   const otherLocale: Locale = locale === 'ru' ? 'en' : 'ru'
@@ -44,7 +44,8 @@ export function LangSuggestBanner() {
     setShow(false)
   }
 
-  if (!show) return null
+  // Blog only: never offer a translation that does not exist.
+  if (!show || russianOnly.some((s) => pathname.startsWith(`/ru/blog/${s}`))) return null
 
   return (
     <div

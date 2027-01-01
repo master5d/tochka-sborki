@@ -33,7 +33,7 @@ for (const [from, to] of moves) {
 // A post that exists only in Russian has no English page at /blog/<slug>/, and its old
 // address was exactly that. 302, not 301: the day a translation appears the rule is gone.
 const posts = JSON.parse(await readFile(join(blogOut, 'posts-manifest.json'), 'utf8'))
-const ruOnly = posts.filter(p => !p.en).map(p => `/blog/${p.slug}/ /ru/blog/${p.slug}/ 302`)
+const ruOnly = posts.filter(p => !p.en).flatMap(p => ['/', ''].map(end => `/blog/${p.slug}${end} /ru/blog/${p.slug}/ 302`))
 const file = join(hubOut, '_redirects')
 const rules = await readFile(file, 'utf8')
 const mark = '# ru-only posts'

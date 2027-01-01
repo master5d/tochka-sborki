@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import { alternatesFor } from '@/lib/alternates'
 import { StoreGrid } from '@/components/store/store-grid'
 import { buildStoreContent } from '@/lib/store/store-content'
 
-export const metadata: Metadata = { title: 'Магазин — Александр Мамаев', description: 'Цифровые товары от автора.' }
+export const metadata: Metadata = { alternates: alternatesFor('ru', '/store/'), title: 'Магазин — Александр Мамаев', description: 'Цифровые товары от автора.' }
 
 export default function Page() {
   const c = buildStoreContent('ru')

@@ -24,7 +24,7 @@ describe('_redirects: every address of the old site still leads somewhere', () =
   const rules = read('hub/public/_redirects').split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split(' '))
   const go = (path: string): string | null => {
     for (const [from, to, code] of rules) {
-      expect(code).toBe('301')
+      expect(code).toBe('302') // a cached 301 would outlive a rollback
       if (from.endsWith('*') ? path.startsWith(from.slice(0, -1)) : path === from) return to.replace(':splat', path.slice(from.length - 1))
     }
     return null

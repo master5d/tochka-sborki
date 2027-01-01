@@ -15,4 +15,6 @@ export interface Station {
   /** 'next' and 'now' go first, then months, newest on top. */
   when: 'next' | 'now' | string
   label: string
+  /** True when the row above shows the same label: hidden for the eye, kept for a screen reader. */
+  repeat: boolean
 }

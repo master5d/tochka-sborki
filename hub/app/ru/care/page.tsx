@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import { alternatesFor } from '@/lib/alternates'
 import { CareDesk } from '@/components/care-form'
 import { careCopy } from '@/lib/care'
 
 const c = careCopy('ru')
 
-export const metadata: Metadata = { title: 'Служба заботы — Александр Мамаев', description: c.lead }
+export const metadata: Metadata = { alternates: alternatesFor('ru', '/care/'), title: 'Служба заботы — Александр Мамаев', description: c.lead }
 
 export default function Page() {
   return (
