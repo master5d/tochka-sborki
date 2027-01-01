@@ -37,7 +37,7 @@ mc_hub/                   — корень монорепо
 ├── skills/               — Claude Code skills (triage, tochka-sborki-update)
 ├── feedback/             — triage-конвейер: feedback.jsonl + board.canvas (skill /triage, дэшборд sovern-mindmap)
 ├── scripts/              — merge-blog.mjs (blog/out → hub/out), sync-desops-kit.mjs
-└── .github/workflows/    — deploy.yml: 2 jobs (deploy-hub = blog+hub, deploy-mentor = редирект) → CF Pages
+└── .github/workflows/    — deploy.yml: 2 jobs (deploy-hub = blog+hub, затем `hub/scripts/check-index.mjs`: noindex на публичной странице = красный; deploy-mentor = редирект) → CF Pages
 ```
 
 ## Дизайн-контур (проход 2026-08-02: hub, mentor, blog; academy и курс — теперь в lms-engine)

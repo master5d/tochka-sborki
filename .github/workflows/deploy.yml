@@ -88,6 +88,12 @@ jobs:
           done
           exit 1
 
+      # Rendered in Chrome, as Google sees it: the HTML alone hid a noindex once (2026-12-31).
+      # Red here = the deploy is already live; fix or roll back.
+      - name: No public page is closed to search engines
+        working-directory: hub
+        run: sleep 20 && node scripts/check-index.mjs https://mamaev.coach
+
   # ── mentor.mamaev.coach: припаркован, один общий редирект на mamaev.coach (redirects/mentor/_redirects) ──
   deploy-mentor:
     runs-on: ubuntu-latest
